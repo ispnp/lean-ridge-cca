@@ -1,0 +1,63 @@
+{
+ "format": 1,
+ "imports": [
+  "GaussianModeWeightInputs",
+  "PencilCountInputs",
+  "Mathlib.Tactic"
+ ],
+ "sources": [
+  {
+   "module": "RidgeCCA.EdgeTruncationSum",
+   "path": "RidgeCCA/EdgeTruncationSum.lean",
+   "ranges": [
+    [
+     8,
+     101
+    ]
+   ],
+   "close_sections": 1,
+   "sha256_lf": "eda523c37413d00723de3e86ff4ea8ae78dc8251e1625396bd29b4b7d9bc009a"
+  },
+  {
+   "module": "RidgeCCA.EdgeTruncation",
+   "path": "RidgeCCA/EdgeTruncation.lean",
+   "ranges": [
+    [
+     10,
+     17
+    ],
+    [
+     25,
+     89
+    ]
+   ],
+   "close_sections": 1,
+   "sha256_lf": "8ed722d6759a45598924774025fb5be5a5ca9385e983ece6646cf1bc1d0536a6"
+  },
+  {
+   "module": "RidgeCCA.LocalEdgeCountBasis",
+   "path": "RidgeCCA/LocalEdgeCountBasis.lean",
+   "ranges": [
+    [
+     8,
+     26
+    ]
+   ],
+   "close_sections": 1,
+   "sha256_lf": "e4af764e0bb66c7e0029fe229b6716bfd46c25450a605d62eca4db13ea37e75f"
+  },
+  {
+   "module": "RidgeCCA.SelectedEdgeTruncation",
+   "path": "RidgeCCA/SelectedEdgeTruncation.lean",
+   "ranges": [
+    [
+     8,
+     51
+    ]
+   ],
+   "close_sections": 1,
+   "sha256_lf": "d32fe7455a2a420581df416ac0cfc6f88315728d2ef6043ee508d74e0e586d38"
+  }
+ ],
+ "output_sha256_lf": "c5bc19d335bc2148a7eedf6da9a76da0995d319ee268b471b6eef5cb5d80f632"
+}

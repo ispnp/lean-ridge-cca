@@ -1,0 +1,384 @@
+{
+  "format": 1,
+  "imports": [
+    "RidgeCCA.GaussianCanonicalGramLimits",
+    "RidgeCCA.ConditionalDyadicSchurCount",
+    "RidgeCCA.LocalCountRadiusRestriction",
+    "RidgeCCA.LocalPencilCount",
+    "RidgeCCA.FixedOffsetConfinement",
+    "RidgeCCA.EdgeTruncationSupremum",
+    "RidgeCCA.PowerEdgeBandwidth",
+    "RidgeCCA.QuarticEdgeBandwidth",
+    "Mathlib.Tactic",
+    "RidgeCCA.RandomLevelTraceLimit"
+  ],
+  "all_imports": [
+    "RidgeCCA.ConditionalDyadicSchurCount"
+  ],
+  "sources": [
+    {
+      "module": "GaussianTruncationBandwidths",
+      "path": "GaussianTruncationBandwidths.lean",
+      "sha256_lf": "13f95206a9156eea158c274aa079281aed72583cc1329baa45e4eb703e84701f",
+      "ranges": [
+        [
+          8,
+          23
+        ],
+        [
+          40,
+          50
+        ]
+      ],
+      "close_sections": 1,
+      "compatibility_edits": []
+    },
+    {
+      "module": "SchurCenterConfinement",
+      "path": "SchurCenterConfinement.lean",
+      "sha256_lf": "dc0e611ae283bf3b6eece799a185f0ae2c40ebf084056263860541daf6fb9161",
+      "ranges": [
+        [
+          8,
+          84
+        ]
+      ],
+      "close_sections": 1,
+      "compatibility_edits": []
+    },
+    {
+      "module": "GaussianSchurCenter",
+      "path": "GaussianSchurCenter.lean",
+      "sha256_lf": "261c0aefd63d678b7e01d2cbaf87528f6f7ab3fe4fbe98e3c2c8092fffc2a050",
+      "ranges": [
+        [
+          8,
+          72
+        ]
+      ],
+      "close_sections": 1,
+      "compatibility_edits": [
+        {
+          "before": "canonicalBulk_conditionalSchurCenter_regular",
+          "after": "canonicalBulk_conditionalSchurCenter_regular_of_standardGram hGram",
+          "occurrences": 1
+        },
+        {
+          "before": "theorem canonicalBulk_conditionalSchurCenter_regular_of_standardGram hGram",
+          "after": "theorem canonicalBulk_conditionalSchurCenter_regular_of_standardGram (hGram : StandardGaussianFeatureGramLimits)",
+          "occurrences": 1
+        },
+        {
+          "before": "canonicalGaussianGramLimits ",
+          "after": "canonicalGaussianGramLimits_of_standard hGram ",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "module": "GaussianRootConfinement",
+      "path": "GaussianRootConfinement.lean",
+      "sha256_lf": "b25630192b57f06bfbe8e9ca46c3010264bb3a582e8578dd6c0bf7b60861ae8a",
+      "ranges": [
+        [
+          9,
+          65
+        ]
+      ],
+      "close_sections": 1,
+      "compatibility_edits": [
+        {
+          "before": "canonicalBulk_conditionalSchurCenter_regular",
+          "after": "canonicalBulk_conditionalSchurCenter_regular_of_standardGram hGram",
+          "occurrences": 1
+        },
+        {
+          "before": "canonicalBulk_leadingRoot_confinement",
+          "after": "canonicalBulk_leadingRoot_confinement_of_standardGram hGram",
+          "occurrences": 1
+        },
+        {
+          "before": "theorem canonicalBulk_leadingRoot_confinement_of_standardGram hGram",
+          "after": "theorem canonicalBulk_leadingRoot_confinement_of_standardGram (hGram : StandardGaussianFeatureGramLimits)",
+          "occurrences": 1
+        },
+        {
+          "before": "canonicalBulk_schurMinEigenvalue_fixedOffset ",
+          "after": "canonicalBulk_schurMinEigenvalue_fixedOffset_of_standardGram hGram ",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "module": "GaussianAveragedLocalLaw",
+      "path": "GaussianAveragedLocalLaw.lean",
+      "sha256_lf": "d1021d2758d5c04f66823535ff31972bfa097b5d53502bc71f21d04c1997cf07",
+      "ranges": [
+        [
+          10,
+          14
+        ],
+        [
+          63,
+          98
+        ],
+        [
+          128,
+          129
+        ]
+      ],
+      "close_sections": 1,
+      "compatibility_edits": [
+        {
+          "before": "canonicalBulk_conditionalSchur_dyadic_count",
+          "after": "canonicalBulk_conditionalSchur_dyadic_count_of_standardGram hGram",
+          "occurrences": 1
+        },
+        {
+          "before": "theorem canonicalBulk_conditionalSchur_dyadic_count_of_standardGram hGram",
+          "after": "theorem canonicalBulk_conditionalSchur_dyadic_count_of_standardGram (hGram : StandardGaussianFeatureGramLimits)",
+          "occurrences": 1
+        },
+        {
+          "before": "canonicalGaussianGramLimits ",
+          "after": "canonicalGaussianGramLimits_of_standard hGram ",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "module": "GaussianPencilIncrements",
+      "path": "GaussianPencilIncrements.lean",
+      "sha256_lf": "517d4b72b1f57301288705f5af5bb55d48454dff916f417c1f6ee47cdd52bd27",
+      "ranges": [
+        [
+          8,
+          98
+        ]
+      ],
+      "close_sections": 1,
+      "compatibility_edits": [
+        {
+          "before": "canonicalBulk_schur_increment",
+          "after": "canonicalBulk_schur_increment_of_standardGram hGram",
+          "occurrences": 1
+        },
+        {
+          "before": "theorem canonicalBulk_schur_increment_of_standardGram hGram",
+          "after": "theorem canonicalBulk_schur_increment_of_standardGram (hGram : StandardGaussianFeatureGramLimits)",
+          "occurrences": 1
+        },
+        {
+          "before": "canonicalGaussianGramLimits ",
+          "after": "canonicalGaussianGramLimits_of_standard hGram ",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "module": "GaussianSchurWindows",
+      "path": "GaussianSchurWindows.lean",
+      "sha256_lf": "4c6a1eaa4f69354b25aeb7f1a4e1c89a34e76e1bd1977495342f29d9e4963290",
+      "ranges": [
+        [
+          10,
+          76
+        ]
+      ],
+      "close_sections": 1,
+      "compatibility_edits": [
+        {
+          "before": "canonicalBulk_conditionalSchur_dyadic_count",
+          "after": "canonicalBulk_conditionalSchur_dyadic_count_of_standardGram hGram",
+          "occurrences": 1
+        },
+        {
+          "before": "canonicalBulk_schurCount_uniformRadii",
+          "after": "canonicalBulk_schurCount_uniformRadii_of_standardGram hGram",
+          "occurrences": 1
+        },
+        {
+          "before": "theorem canonicalBulk_schurCount_uniformRadii_of_standardGram hGram",
+          "after": "theorem canonicalBulk_schurCount_uniformRadii_of_standardGram (hGram : StandardGaussianFeatureGramLimits)",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "module": "GaussianLocalPencilCount",
+      "path": "GaussianLocalPencilCount.lean",
+      "sha256_lf": "711ed124e03f424b66beb2e92186920fa72bd0c88bd337c33f5e7d8fb1beb5b2",
+      "ranges": [
+        [
+          12,
+          153
+        ]
+      ],
+      "close_sections": 1,
+      "compatibility_edits": [
+        {
+          "before": "canonicalBulk_conditionalSchurCenter_regular",
+          "after": "canonicalBulk_conditionalSchurCenter_regular_of_standardGram hGram",
+          "occurrences": 1
+        },
+        {
+          "before": "canonicalBulk_leadingRoot_confinement",
+          "after": "canonicalBulk_leadingRoot_confinement_of_standardGram hGram",
+          "occurrences": 1
+        },
+        {
+          "before": "canonicalBulk_schur_increment",
+          "after": "canonicalBulk_schur_increment_of_standardGram hGram",
+          "occurrences": 1
+        },
+        {
+          "before": "canonicalBulk_schurCount_uniformRadii",
+          "after": "canonicalBulk_schurCount_uniformRadii_of_standardGram hGram",
+          "occurrences": 1
+        },
+        {
+          "before": "canonicalBulk_localPencilCount",
+          "after": "canonicalBulk_localPencilCount_of_standardGram hGram",
+          "occurrences": 1
+        },
+        {
+          "before": "theorem canonicalBulk_localPencilCount_of_standardGram hGram",
+          "after": "theorem canonicalBulk_localPencilCount_of_standardGram (hGram : StandardGaussianFeatureGramLimits)",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "module": "GaussianWeightedTruncation",
+      "path": "GaussianWeightedTruncation.lean",
+      "sha256_lf": "56b952d2cd16468259a95342a094fee319cd940060ddd72bda296fb6d58686ad",
+      "ranges": [
+        [
+          10,
+          108
+        ]
+      ],
+      "close_sections": 1,
+      "compatibility_edits": [
+        {
+          "before": "canonicalBulk_localPencilCount",
+          "after": "canonicalBulk_localPencilCount_of_standardGram hGram",
+          "occurrences": 1
+        },
+        {
+          "before": "canonicalBulk_weightedEdgeTruncation",
+          "after": "canonicalBulk_weightedEdgeTruncation_of_standardGram hGram",
+          "occurrences": 1
+        },
+        {
+          "before": "theorem canonicalBulk_weightedEdgeTruncation_of_standardGram hGram",
+          "after": "theorem canonicalBulk_weightedEdgeTruncation_of_standardGram (hGram : StandardGaussianFeatureGramLimits)",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "module": "GaussianEdgeLimits",
+      "path": "GaussianEdgeLimits.lean",
+      "sha256_lf": "975a49424f04000119d60c338564af6204af101ab04b442249fdadec683103d8",
+      "ranges": [
+        [
+          9,
+          174
+        ]
+      ],
+      "close_sections": 1,
+      "compatibility_edits": [
+        {
+          "before": "canonicalBulk_leadingRoot_confinement",
+          "after": "canonicalBulk_leadingRoot_confinement_of_standardGram hGram",
+          "occurrences": 1
+        },
+        {
+          "before": "canonicalBulk_localPencilCount",
+          "after": "canonicalBulk_localPencilCount_of_standardGram hGram",
+          "occurrences": 1
+        },
+        {
+          "before": "canonicalBulk_conditionalEdge_tendsTo",
+          "after": "canonicalBulk_conditionalEdge_tendsTo_of_standardGram hGram",
+          "occurrences": 3
+        },
+        {
+          "before": "theorem canonicalBulk_conditionalEdge_tendsTo_of_standardGram hGram",
+          "after": "theorem canonicalBulk_conditionalEdge_tendsTo_of_standardGram (hGram : StandardGaussianFeatureGramLimits)",
+          "occurrences": 1
+        },
+        {
+          "before": "canonicalBulk_leadingRoot_tendsTo",
+          "after": "canonicalBulk_leadingRoot_tendsTo_of_standardGram hGram",
+          "occurrences": 1
+        },
+        {
+          "before": "theorem canonicalBulk_leadingRoot_tendsTo_of_standardGram hGram",
+          "after": "theorem canonicalBulk_leadingRoot_tendsTo_of_standardGram (hGram : StandardGaussianFeatureGramLimits)",
+          "occurrences": 1
+        },
+        {
+          "before": "canonicalBulk_fixedWindow_rootCount",
+          "after": "canonicalBulk_fixedWindow_rootCount_of_standardGram hGram",
+          "occurrences": 1
+        },
+        {
+          "before": "theorem canonicalBulk_fixedWindow_rootCount_of_standardGram hGram",
+          "after": "theorem canonicalBulk_fixedWindow_rootCount_of_standardGram (hGram : StandardGaussianFeatureGramLimits)",
+          "occurrences": 1
+        },
+        {
+          "before": "canonicalGaussianGramLimits ",
+          "after": "canonicalGaussianGramLimits_of_standard hGram ",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "module": "GaussianRandomLevelTrace",
+      "path": "GaussianRandomLevelTrace.lean",
+      "sha256_lf": "8ba6228afc28ece14576b053942b22b0122f375ca7b29f06b1d0fc1aca86923e",
+      "ranges": [
+        [
+          10,
+          59
+        ],
+        [
+          113,
+          113
+        ]
+      ],
+      "close_sections": 1,
+      "compatibility_edits": [
+        {
+          "before": "canonicalBulk_weightedEdgeTruncation",
+          "after": "canonicalBulk_weightedEdgeTruncation_of_standardGram hGram",
+          "occurrences": 1
+        },
+        {
+          "before": "canonicalBulk_leadingRoot_tendsTo",
+          "after": "canonicalBulk_leadingRoot_tendsTo_of_standardGram hGram",
+          "occurrences": 1
+        },
+        {
+          "before": "canonicalBulk_fixedWindow_rootCount",
+          "after": "canonicalBulk_fixedWindow_rootCount_of_standardGram hGram",
+          "occurrences": 1
+        },
+        {
+          "before": "canonicalBulk_randomLevelEdgeEstimates",
+          "after": "canonicalBulk_randomLevelEdgeEstimates_of_standardGram hGram",
+          "occurrences": 1
+        },
+        {
+          "before": "theorem canonicalBulk_randomLevelEdgeEstimates_of_standardGram hGram",
+          "after": "theorem canonicalBulk_randomLevelEdgeEstimates_of_standardGram (hGram : StandardGaussianFeatureGramLimits)",
+          "occurrences": 1
+        }
+      ]
+    }
+  ],
+  "output_sha256_lf": "3811acb1ec1071f101d7030f756f86042630cc8b5e2397cb6d347612880fe557"
+}

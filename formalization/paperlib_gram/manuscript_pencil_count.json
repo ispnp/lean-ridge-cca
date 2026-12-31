@@ -1,0 +1,144 @@
+{
+ "format": 1,
+ "imports": [
+  "ManuscriptSchur",
+  "RidgeCCA.EdgeTruncationGrid",
+  "Mathlib.LinearAlgebra.Matrix.Rank",
+  "Mathlib.Algebra.Polynomial.Roots",
+  "Mathlib.Tactic"
+ ],
+ "all_imports": [
+  "ManuscriptSchur"
+ ],
+ "sources": [
+  {
+   "module": "RidgeCCA.EdgeConfinementRate",
+   "path": "RidgeCCA/EdgeConfinementRate.lean",
+   "ranges": [
+    [
+     8,
+     13
+    ],
+    [
+     20,
+     53
+    ]
+   ],
+   "close_sections": 1,
+   "sha256_lf": "df157cdfe311b236fa2c25c1a1ed3034d559f5b83a921a0f39d58e0f326626f2"
+  },
+  {
+   "module": "RidgeCCA.LocalPencilCount",
+   "path": "RidgeCCA/LocalPencilCount.lean",
+   "ranges": [
+    [
+     10,
+     30
+    ],
+    [
+     123,
+     123
+    ]
+   ],
+   "close_sections": 1,
+   "sha256_lf": "8da7ac16d72df90df1a2cb2d09eeeb0c183b47a64fd9f18f76d792c086e5fcaf"
+  },
+  {
+   "module": "RidgeCCA.EdgeTruncation",
+   "path": "RidgeCCA/EdgeTruncation.lean",
+   "ranges": [
+    [
+     10,
+     15
+    ],
+    [
+     18,
+     23
+    ],
+    [
+     89,
+     89
+    ]
+   ],
+   "close_sections": 1,
+   "sha256_lf": "8ed722d6759a45598924774025fb5be5a5ca9385e983ece6646cf1bc1d0536a6"
+  },
+  {
+   "module": "RidgeCCA.BranchZeroCount",
+   "path": "RidgeCCA/BranchZeroCount.lean",
+   "ranges": [
+    [
+     8,
+     53
+    ]
+   ],
+   "close_sections": 1,
+   "sha256_lf": "899f285f1032464276077bda2de6856c07220197b9d04abbf6685e6f2afcc637"
+  },
+  {
+   "module": "RidgeCCA.PencilDetMultiplicity",
+   "path": "RidgeCCA/PencilDetMultiplicity.lean",
+   "ranges": [
+    [
+     9,
+     45
+    ]
+   ],
+   "close_sections": 1,
+   "sha256_lf": "9ecc323c2a2f954e48505a46689a467dec62f97dbc342ceb18f803a8d5fa2f4b"
+  },
+  {
+   "module": "RidgeCCA.PencilRootNullity",
+   "path": "RidgeCCA/PencilRootNullity.lean",
+   "ranges": [
+    [
+     10,
+     82
+    ]
+   ],
+   "close_sections": 1,
+   "sha256_lf": "6d7c6ba7910ea0a85f41872b9ddc1a8df50c2bc852d8e46469030ecea89f1783"
+  },
+  {
+   "module": "RidgeCCA.SignedSchurNullity",
+   "path": "RidgeCCA/SignedSchurNullity.lean",
+   "ranges": [
+    [
+     8,
+     90
+    ]
+   ],
+   "close_sections": 1,
+   "sha256_lf": "1ace93a58de3911d5fb35dde697f0966fdb5efd85391587ac617ee9466fb3c50"
+  },
+  {
+   "module": "RidgeCCA.SignedSchurEigenvalue",
+   "path": "RidgeCCA/SignedSchurEigenvalue.lean",
+   "ranges": [
+    [
+     9,
+     17
+    ],
+    [
+     52,
+     75
+    ]
+   ],
+   "close_sections": 1,
+   "sha256_lf": "eb31435f6603412342df210524211e159ae56f82536e855d9b53339e5c1ecdf0"
+  },
+  {
+   "module": "RidgeCCA.SignedSchurRootCount",
+   "path": "RidgeCCA/SignedSchurRootCount.lean",
+   "ranges": [
+    [
+     12,
+     89
+    ]
+   ],
+   "close_sections": 1,
+   "sha256_lf": "36ffa774f5cc97dd4c89e3f54b5e6f1d488f50f238c3cb56cafaa6699359569e"
+  }
+ ],
+ "output_sha256_lf": "57fd8b75791cf84985309dbbea6713e33ab36c65135ac25dc9e799e74d577fbe"
+}

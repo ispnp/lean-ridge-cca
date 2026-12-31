@@ -1,0 +1,79 @@
+{
+ "format": 1,
+ "imports": [
+  "ManuscriptSchur",
+  "Mathlib.Data.Matrix.Block",
+  "Mathlib.LinearAlgebra.Matrix.Notation",
+  "Mathlib.Tactic"
+ ],
+ "all_imports": [
+  "ManuscriptSchur"
+ ],
+ "sources": [
+  {
+   "module": "RidgeCCA.Population",
+   "path": "RidgeCCA/Population.lean",
+   "sha256_lf": "51797b2f21714a8027a12d1d948cbadd56b1064c4c1006510f344d69f4ff3928",
+   "ranges": [
+    [
+     15,
+     21
+    ],
+    [
+     34,
+     39
+    ],
+    [
+     97,
+     97
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.ScoreCovarianceNorm",
+   "path": "RidgeCCA/ScoreCovarianceNorm.lean",
+   "sha256_lf": "acdf2a0ab12e0f878714e625b743f1f0fc3391e024e551d0e9e161eedc6bf5eb",
+   "ranges": [
+    [
+     14,
+     39
+    ],
+    [
+     113,
+     113
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.SeparatedSmoothing",
+   "path": "RidgeCCA/SeparatedSmoothing.lean",
+   "sha256_lf": "af3517440ad9d265e088cb8f7694855a292e085bd2e65fe1f3400914b02c5898",
+   "ranges": [
+    [
+     8,
+     24
+    ],
+    [
+     257,
+     257
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.EdgeModeWeights",
+   "path": "RidgeCCA/EdgeModeWeights.lean",
+   "sha256_lf": "c78bd47f3827344da09a67560dc8d55723594909c2c4175456bc31478cd2c49b",
+   "ranges": [
+    [
+     8,
+     117
+    ]
+   ],
+   "close_sections": 1
+  }
+ ],
+ "output_sha256_lf": "aebd30b5c318b1b9c96103e2c80be94b23f1e0468399e624d1974a7e3087a849"
+}

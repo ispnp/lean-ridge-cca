@@ -1,0 +1,4254 @@
+import RidgeCCA
+
+#check RidgeCCA.spherical_scoreCorrSq
+#print axioms RidgeCCA.spherical_scoreCorrSq
+#print axioms RidgeCCA.overlapSq_mem_unitInterval
+#print axioms RidgeCCA.spherical_optimum
+#print axioms RidgeCCA.spherical_null
+#print axioms RidgeCCA.selected_error_le
+#print axioms RidgeCCA.tuningRegret_bounds
+#print axioms RidgeCCA.finite_tuningRegret_bounds
+#print axioms RidgeCCA.tendsToZeroInProbability_iff_tendstoInMeasure
+#print axioms RidgeCCA.selected_error_tendsToZero
+#print axioms RidgeCCA.approximate_maximizer_tendsToZero
+#print axioms RidgeCCA.covarianceCorrSq_scoreCovariance
+#print axioms RidgeCCA.covarianceCorrSq_of_zero_variance
+#print axioms RidgeCCA.covarianceCorrSq_stability
+#print axioms RidgeCCA.uniform_covarianceCorrSq_consistency
+#print axioms RidgeCCA.uniform_covarianceCorrSq_of_moment_errors
+#print axioms RidgeCCA.ridge_direction_normSq_bounds
+#print axioms RidgeCCA.ridge_scoreVariance_lower_bound
+#print axioms RidgeCCA.ridge_scoreCovariance_variance_floor
+#print axioms RidgeCCA.scoreCovariance_eq_congruence
+#print axioms RidgeCCA.scoreMap_opNorm_sq
+#print axioms RidgeCCA.scoreCovariance_opNorm_le
+#print axioms RidgeCCA.ridge_scoreCovariance_opNorm_bound
+#print axioms RidgeCCA.ridge_scoreCovariance_uniform_opNorm_bound
+#print axioms RidgeCCA.exists_ball_net
+#print axioms RidgeCCA.opNorm_le_of_ball_nets
+#print axioms RidgeCCA.gaussian_bilinear_tail
+#print axioms RidgeCCA.sampleCenter_mul_apply
+#print axioms RidgeCCA.sampleCenter_add_mean
+#print axioms RidgeCCA.sampleCenter_opNorm_le_one
+#print axioms RidgeCCA.empiricalGram_opNorm
+#print axioms RidgeCCA.empiricalGram_posSemidef
+#print axioms RidgeCCA.empiricalGram_select_columns
+#print axioms RidgeCCA.centered_empiricalGram_opNorm_le
+#print axioms RidgeCCA.marginal_opNorm_le
+#print axioms RidgeCCA.gaussian_design_opNorm_tail
+#print axioms RidgeCCA.gaussian_sampleCovariance_tail
+#print axioms RidgeCCA.gaussian_sampleCovariance_tendsto_one
+#print axioms RidgeCCA.gaussian_marginal_sampleCovariances_tendsto_one
+#print axioms RidgeCCA.dot_self_eq_normSq
+#print axioms RidgeCCA.quadratic_le_opNorm
+#print axioms RidgeCCA.ridgeMatrix_lower_bound
+#print axioms RidgeCCA.posDef_and_inverse_norm_of_lower_bound
+#print axioms RidgeCCA.ridgeMatrix_uniform_bounds
+#print axioms RidgeCCA.empirical_ridgeMatrix_uniform_bounds
+#print axioms RidgeCCA.gaussian_ridgeMatrix_uniform_bounds_tendsto_one
+#print axioms RidgeCCA.ridgeMatrix_add_sub_cross_posDef
+#print axioms RidgeCCA.ridgeRoot_mem_Ioo
+#print axioms RidgeCCA.ridgeRoot_mem_Icc
+#print axioms RidgeCCA.empirical_ridgeRoot_mem_Icc
+#print axioms RidgeCCA.rowScore_eq
+#print axioms RidgeCCA.sum_rowScore_normSq
+#print axioms RidgeCCA.ridge_quadratic_eq_sum_rowScore_normSq
+#print axioms RidgeCCA.sum_rowScore_normSq_le_one
+#print axioms RidgeCCA.spherical_projection_tail
+#print axioms RidgeCCA.spherical_maxCoordinate_tail
+#print axioms RidgeCCA.uniformSphere_maxCoordinate_tail
+#print axioms RidgeCCA.gaussian_columns_rotationInvariant
+#print axioms RidgeCCA.empiricalGram_rotateRows
+#print axioms RidgeCCA.measurable_jointGram
+#print axioms RidgeCCA.measurable_fittedRowScore
+#print axioms RidgeCCA.measurable_ridgeFitNormSq
+#print axioms RidgeCCA.fittedRowScore_max_tail
+#print axioms RidgeCCA.fittedRowScore_max_tail_given_gram
+#print axioms RidgeCCA.gaussian_fittedRowScore_max_tail
+#print axioms RidgeCCA.gaussian_fittedRowScore_log_bound
+#print axioms RidgeCCA.gaussian_fittedRowScore_max_tendsto_zero
+#print axioms RidgeCCA.gaussian_projection_mgf
+#print axioms RidgeCCA.retainedGram_posSemidef
+#print axioms RidgeCCA.omittedScore_eq_rowScore
+#print axioms RidgeCCA.retained_direction_normSq_bound
+#print axioms RidgeCCA.omittedScore_fixed_tail
+#print axioms RidgeCCA.gaussian_omittedScore_tail_given_retained
+#print axioms RidgeCCA.gaussian_omittedScore_family_tail
+#print axioms RidgeCCA.gaussian_leaveOneOutScore_log_bound
+#print axioms RidgeCCA.gaussian_leaveTwoOutScore_log_bound
+#print axioms RidgeCCA.generalizedRayleighQuotient_sub_update
+#print axioms RidgeCCA.leaveOneOutGram_apply
+#print axioms RidgeCCA.leaveOneOut_pencil_eq_sub
+#print axioms RidgeCCA.leaveOneOut_rayleighQuotient_sub
+#print axioms RidgeCCA.ridgeRayleighQuotient_abs_lt_one
+#print axioms RidgeCCA.deletionScoreMatrix_opNorm
+#print axioms RidgeCCA.leaveOneOut_abs_rayleighQuotient_sub_le
+#print axioms RidgeCCA.score_normSq_le_on_orthonormal_span
+#print axioms RidgeCCA.leaveOneOut_denominator_eq_sub_score
+#print axioms RidgeCCA.leaveOneOut_rayleigh_on_full_span
+#print axioms RidgeCCA.leaveOneOut_rayleigh_on_deleted_span
+#print axioms RidgeCCA.OrderedPencilBasis.ofPosDef
+#print axioms RidgeCCA.OrderedPencilBasis.leading_orth
+#print axioms RidgeCCA.OrderedPencilBasis.leading_finrank
+#print axioms RidgeCCA.OrderedPencilBasis.courantFischer
+#print axioms RidgeCCA.OrderedPencilBasis.compare
+#print axioms RidgeCCA.OrderedPencilBasis.root_eq
+#print axioms RidgeCCA.orderedRidgeBasis
+#print axioms RidgeCCA.isRidgeRoot_iff_exists_ordered_root
+#print axioms RidgeCCA.leaveOneOut_ordered_root_comparison
+#print axioms RidgeCCA.leaveOneOut_ordered_roots
+#print axioms RidgeCCA.OrderedPencilBasis.leading_eq_basis
+#print axioms RidgeCCA.exists_measurable_selection_of_isClosed
+#print axioms RidgeCCA.measurable_selectedRidgeRoot
+#print axioms RidgeCCA.measurable_selectedRidgeDirection
+#print axioms RidgeCCA.selectedRidgeBasis_spec
+#print axioms RidgeCCA.measurable_fullRidgeDirection
+#print axioms RidgeCCA.measurable_retainedRidgeDirection
+#print axioms RidgeCCA.fullRidgeDirection_normalized
+#print axioms RidgeCCA.retainedRidgeDirection_normalized
+#print axioms RidgeCCA.measurableSet_topTwoRootChangeExceeds
+#print axioms RidgeCCA.gaussian_topTwoRootDeletion_bound
+#print axioms RidgeCCA.gaussian_topTwoRootDeletion_tendsto_zero
+#print axioms RidgeCCA.measurable_leaveOneOutGram_rows
+#print axioms RidgeCCA.IsRidgeRoot.neg
+#print axioms RidgeCCA.measurable_leadingRidgeGap
+#print axioms RidgeCCA.half_leadingRidgeGap_le_root
+#print axioms RidgeCCA.measurableSet_allDeletedRidgeBounds
+#print axioms RidgeCCA.allDeletedRidgeBounds_of_gap
+#print axioms RidgeCCA.gaussian_allDeletedRidgeBounds_prob_ge
+#print axioms RidgeCCA.gaussian_allDeletedRidgeBounds_tendsto_one
+#print axioms RidgeCCA.OrderedPencilBasis.residual_energy_eq
+#print axioms RidgeCCA.OrderedPencilBasis.off_direction_energy_le_residual
+#print axioms RidgeCCA.OrderedPencilBasis.exists_sign_energy_le_residual
+#print axioms RidgeCCA.leaveOneOut_pencilResidual_eq
+#print axioms RidgeCCA.leaveOneOut_pencilResidual_norm_le
+#print axioms RidgeCCA.leaveOneOut_selectedResidual_norm_le
+#print axioms RidgeCCA.leaveOneOut_direction_distance_le
+#print axioms RidgeCCA.measurable_leaveOneOutDirectionDistance
+#print axioms RidgeCCA.rowDeletionMatrix_opNorm_le_design
+#print axioms RidgeCCA.gaussian_leaveOneOutDirectionDistance_tail
+#print axioms RidgeCCA.gaussian_leaveOneOutDirectionDistance_tendsto_zero
+#print axioms RidgeCCA.normalizedBlocksWithin_of_distance
+#print axioms RidgeCCA.leadingDirection_block_norm_floor
+#print axioms RidgeCCA.measurableSet_allNormalizedDeletedDirectionsWithin
+#print axioms RidgeCCA.gaussian_normalizedDeletedDirections_tendsto_one
+#print axioms RidgeCCA.leaveTwoOutGram_apply
+#print axioms RidgeCCA.leaveTwoOutGram_comm
+#print axioms RidgeCCA.leaveTwoOut_rayleigh_bounds
+#print axioms RidgeCCA.leaveTwoOut_ordered_root_comparison
+#print axioms RidgeCCA.OrderedPencilBasis.topTwo_leading_score_sum_le
+#print axioms RidgeCCA.measurableSet_twoDeletionRootChangeExceeds
+#print axioms RidgeCCA.gaussian_twoDeletion_topTwoRoots_bound
+#print axioms RidgeCCA.gaussian_twoDeletion_topTwoRoots_tendsto_zero
+#print axioms RidgeCCA.twoDeletedRidgeBounds_of_gap
+#print axioms RidgeCCA.selectedDirection_distance_of_residual
+#print axioms RidgeCCA.leaveTwoOut_pencil_eq_sub
+#print axioms RidgeCCA.leaveTwoOut_pencilResidual_eq
+#print axioms RidgeCCA.leaveTwoOut_selectedResidual_norm_le
+#print axioms RidgeCCA.leaveTwoOut_direction_distance_le
+#print axioms RidgeCCA.commonSignDirectionsWithin_of_distance
+#print axioms RidgeCCA.measurable_leaveTwoOutGram_rows
+#print axioms RidgeCCA.measurableSet_commonSignDirectionsWithin
+#print axioms RidgeCCA.measurableSet_normalizedBlocksWithin
+#print axioms RidgeCCA.measurableSet_allTwoDeletedDirectionsWithin
+#print axioms RidgeCCA.gaussian_twoDeletedDirections_prob_ge
+#print axioms RidgeCCA.gaussian_twoDeletedDirections_tendsto_one
+#print axioms RidgeCCA.OrderedPencilBasis.compression_quadratic_le
+#print axioms RidgeCCA.inverse_norm_of_negative_upper_bound
+#print axioms RidgeCCA.measurableSet_allDeletedCompressionBounds
+#print axioms RidgeCCA.allDeletedCompressionBounds_of_gap
+#print axioms RidgeCCA.rowCorrection_inverse
+#print axioms RidgeCCA.OrderedPencilBasis.nonleading_shift_eq_diagonal
+#print axioms RidgeCCA.rowCorrectionMatrix_inverse_eq_and_bound
+#print axioms RidgeCCA.measurableSet_allDeletedInverseBounds
+#print axioms RidgeCCA.gaussian_allDeletedInverseBounds_tendsto_one
+#print axioms RidgeCCA.stabilizer_projection_tail
+#print axioms RidgeCCA.rotated_diagonal_difference_tail
+#print axioms RidgeCCA.fittedScoreColumn_rotate
+#print axioms RidgeCCA.OrderedPencilBasis.nonleading_energy
+#print axioms RidgeCCA.rowCorrectionMatrix_eq_rowResolventGram
+#print axioms RidgeCCA.nonleadingScores_eq_projectedDeletion
+#print axioms RidgeCCA.nonleadingScores_opNorm_le_one
+#print axioms RidgeCCA.boundedReducedWeight_eq_inverse
+#print axioms RidgeCCA.symmetricRowKernel_properties
+#print axioms RidgeCCA.symmetricRowKernel_diagonal
+#print axioms RidgeCCA.measurable_rowResolventGram
+#print axioms RidgeCCA.measurableSet_rowResolventDeviationExceeds
+#print axioms RidgeCCA.gaussian_rowResolventDeviation_tail
+#print axioms RidgeCCA.gaussian_rowResolventDeviation_tendsto_zero
+#print axioms RidgeCCA.reducedRidgeInverse_entry
+#print axioms RidgeCCA.meanRowResolventGram_eq_normalizedTraceMatrix
+#print axioms RidgeCCA.correction_inverse_perturbation
+#print axioms RidgeCCA.traceCorrectionBounds_of_row_bounds
+#print axioms RidgeCCA.measurableSet_traceCorrectionBounds
+#print axioms RidgeCCA.gaussian_traceCorrectionBounds_tendsto_one
+#print axioms RidgeCCA.projectedDeletion_opNorm_le_one
+#print axioms RidgeCCA.measurable_traceCorrection_factors
+#print axioms RidgeCCA.reducedRidgeInverseAt_entry
+#print axioms RidgeCCA.rowCorrectionAt_eq_sandwich
+#print axioms RidgeCCA.rowCorrectionAt_full_root
+#print axioms RidgeCCA.rowCorrectionAt_sub_bound
+#print axioms RidgeCCA.exactDeletedCorrectionBounds_of_root_change
+#print axioms RidgeCCA.measurable_deletedRootCorrectionMatrix
+#print axioms RidgeCCA.measurableSet_exactDeletedCorrectionBounds
+#print axioms RidgeCCA.gaussian_exactDeletedCorrectionBounds_tendsto_one
+#print axioms RidgeCCA.OrderedPencilBasis.metric_coordinate
+#print axioms RidgeCCA.OrderedPencilBasis.reducedInverse_mulVec_residual
+#print axioms RidgeCCA.leaveOneOut_normalized_score_equations
+#print axioms RidgeCCA.allDeletedScoreIdentities_iff
+#print axioms RidgeCCA.measurableSet_allDeletedScoreIdentities
+#print axioms RidgeCCA.allDeletedScoreIdentities_of_correctionBounds
+#print axioms RidgeCCA.gaussian_allDeletedScoreIdentities_tendsto_one
+#print axioms RidgeCCA.trace_pooledScoreMoment
+#print axioms RidgeCCA.pooledScoreMoment_mulVec
+#print axioms RidgeCCA.pooledScore_error_bounds
+#print axioms RidgeCCA.sum_fullLeadingScore_normSq_le_one
+#print axioms RidgeCCA.rescaledDeletedScore_error_le
+#print axioms RidgeCCA.sum_fullLeadingScore_outer_eq_trainingScoreCovariance
+#print axioms RidgeCCA.trainingScoreCovariance_eq_of_pos_root
+#print axioms RidgeCCA.measurable_pooledSquaredScoreError
+#print axioms RidgeCCA.measurable_pooledCovarianceError
+#print axioms RidgeCCA.pooledErrors_of_correctionBounds
+#print axioms RidgeCCA.gaussian_pooledCovariance_rate
+#print axioms RidgeCCA.gaussian_pooledCovariance_tendsto_zero
+#print axioms RidgeCCA.gaussianReal_fourth_moment
+#print axioms RidgeCCA.gaussian_projection_product_moment
+#print axioms RidgeCCA.gaussian_projection_product_mean
+#print axioms RidgeCCA.gaussian_projection_product_mean_change
+#print axioms RidgeCCA.gaussian_projection_product_change
+#print axioms RidgeCCA.scoreMomentEntry_neg_neg
+#print axioms RidgeCCA.gaussian_scoreMomentEntry_mean
+#print axioms RidgeCCA.gaussian_scoreMomentEntry_memLp_two
+#print axioms RidgeCCA.gaussian_scoreMomentEntry_bounds
+#print axioms RidgeCCA.gaussian_scoreMomentEntry_sq_change_up_to_sign
+#print axioms RidgeCCA.blockScoreDirection_eq_of_unit
+#print axioms RidgeCCA.blockScoreDirection_norm_le_one
+#print axioms RidgeCCA.blockScoreDirection_norm_eq_one
+#print axioms RidgeCCA.measurable_blockScoreDirection
+#print axioms RidgeCCA.measurable_oneDeletedScoreDirection
+#print axioms RidgeCCA.measurable_twoDeletedScoreDirection
+#print axioms RidgeCCA.deletedScoreDirections_indep_row
+#print axioms RidgeCCA.measurable_scoreMomentEntry
+#print axioms RidgeCCA.gaussian_independent_scoreMomentEntry_sq_change
+#print axioms RidgeCCA.retainedMean_centered_sq_le
+#print axioms RidgeCCA.measurable_fullScoreDirection
+#print axioms RidgeCCA.gaussian_deletedScoreDirectionDistance_mean_bound
+#print axioms RidgeCCA.gaussian_deletedFullScoreDirectionDistance_mean_bound
+#print axioms RidgeCCA.gaussian_scoreMeanChange_bound
+#print axioms RidgeCCA.gaussian_deletedScoreMomentChange_bounds
+#print axioms RidgeCCA.gaussian_deletedScoreMomentChange_tendsto_zero
+#print axioms RidgeCCA.gaussian_deletedFullScoreMeanChange_tendsto_zero
+#print axioms RidgeCCA.twoDeletedScoreDirection_comm
+#print axioms RidgeCCA.twoDeletedScoreDirection_hasLaw_pair
+#print axioms RidgeCCA.measurable_centeredScoreMomentEntry
+#print axioms RidgeCCA.gaussian_centeredScoreMomentEntry_mean_zero
+#print axioms RidgeCCA.gaussian_deletedResidual_moments
+#print axioms RidgeCCA.sharedFit_centered_cross_eq_zero
+#print axioms RidgeCCA.gaussian_twoDeletedResidual_cross
+#print axioms RidgeCCA.residualCrossMoment_abs_le
+#print axioms RidgeCCA.residualAverage_sq_le
+#print axioms RidgeCCA.gaussian_leaveOneOutResidual_bounds
+#print axioms RidgeCCA.gaussian_leaveOneOutResidualAverage_tendsto_zero
+#print axioms RidgeCCA.gaussian_pooledUnitScoreMoments_tendsto_zero
+#print axioms RidgeCCA.measurable_pooledDeletedScoreMoment
+#print axioms RidgeCCA.measurable_traceCovarianceProduct
+#print axioms RidgeCCA.measurable_traceCorrectedScoreCorrSq
+#print axioms RidgeCCA.gaussian_traceCorrectedScoreCorrSq_consistent
+#print axioms RidgeCCA.gaussian_finiteGrid_covariance_consistent
+#print axioms RidgeCCA.gaussian_finiteGrid_correlation_consistent
+#print axioms RidgeCCA.gaussian_finiteGrid_correlation_tuning
+#print axioms RidgeCCA.fittedScorePopulation_bounds_of_pos_root
+#print axioms RidgeCCA.gaussian_fittedScore_bad_tendsto_zero
+#print axioms RidgeCCA.blockScale_nonneg
+#print axioms RidgeCCA.measurable_fittedScorePopulation
+#print axioms RidgeCCA.pooledScoreMoment_eq_scaled_sum
+#print axioms RidgeCCA.fittedScorePopulation_eq_scaled
+#print axioms RidgeCCA.pooledScore_scaleTransfer_le
+#print axioms RidgeCCA.gaussian_pooledScorePopulation_consistent
+#print axioms RidgeCCA.gaussian_traceCorrectedScoreCovariance_consistent
+#print axioms RidgeCCA.abs_fullUnitEntry_le
+#print axioms RidgeCCA.gaussian_pooledUnit_bad_tendsto_zero
+#print axioms RidgeCCA.allDeletedBlockScalesWithin_diag_norm_le
+#print axioms RidgeCCA.measurableSet_allDeletedBlockScalesWithin
+#print axioms RidgeCCA.gaussian_deletedBlockScales_tendsto_one
+#print axioms RidgeCCA.measurable_pooledUnitEntry
+#print axioms RidgeCCA.measurable_fullUnitEntry
+#print axioms RidgeCCA.traceCorrectedScoreCovariance_eq_zero_of_singular
+#print axioms RidgeCCA.measurable_sampleRidgeGap
+#print axioms RidgeCCA.measurable_traceCorrectedScoreCovariance
+#print axioms RidgeCCA.scoreMatrix_small_of_small_entries
+#print axioms RidgeCCA.shiftedInverseSqrt_norm_le
+#print axioms RidgeCCA.shiftedInverseSqrt_sub_norm_le
+#print axioms RidgeCCA.ridgeWhitening_eq_fromBlocks
+#print axioms RidgeCCA.ridgeWhitening_opNorm_le
+#print axioms RidgeCCA.ridgeWhitening_sub_opNorm_le
+#print axioms RidgeCCA.ridgeCrossMatrix_opNorm_le
+#print axioms RidgeCCA.whitenedRidgePencil_sub_opNorm_le
+#print axioms RidgeCCA.whitenedRidgePencil_sub_opNorm_le_of_gram_bound
+#print axioms RidgeCCA.OrderedPencilBasis.exists_whitened
+#print axioms RidgeCCA.OrderedPencilBasis.root_sub_le_opNorm
+#print axioms RidgeCCA.selectedRidgeRoot_sub_le_whitened
+#print axioms RidgeCCA.leadingRidgeGap_sub_le_whitened
+#print axioms RidgeCCA.selectedRidgeRoot_sub_le_penalty
+#print axioms RidgeCCA.leadingRidgeGap_ge_half_of_penalty_dist
+#print axioms RidgeCCA.OrderedPencilBasis.exists_whitened_with_basis
+#print axioms RidgeCCA.unitVectorProjector_mulVec
+#print axioms RidgeCCA.unitVectorProjector_isHermitian
+#print axioms RidgeCCA.unitVectorProjector_mul_self
+#print axioms RidgeCCA.unitVectorProjector_neg
+#print axioms RidgeCCA.rank_unitVectorProjector_sub_le_two
+#print axioms RidgeCCA.unitVectorProjector_sub_opNorm_le
+#print axioms RidgeCCA.unitVectorProjector_sub_opNorm_eq
+#print axioms RidgeCCA.OrderedPencilBasis.repr_eq_dotProduct
+#print axioms RidgeCCA.OrderedPencilBasis.leading_orthogonal_component_le_residual
+#print axioms RidgeCCA.OrderedPencilBasis.leading_orthogonal_component_le
+#print axioms RidgeCCA.whitenedRidgeDirection_eq_sqrt_mulVec
+#print axioms RidgeCCA.selectedWhitenedRidgeBasis_spec
+#print axioms RidgeCCA.exists_selectedWhitenedBasis
+#print axioms RidgeCCA.ridgeWhitening_mulVec_whitenedLeadingDirection
+#print axioms RidgeCCA.ridgeLeadingProjector_mulVec_whitenedRidgeDirection
+#print axioms RidgeCCA.OrderedPencilBasis.leadingProjector_sub_opNorm_le
+#print axioms RidgeCCA.ridgeLeadingProjector_isStarProjection
+#print axioms RidgeCCA.ridgeLeadingProjector_mulVec_eq_self_iff
+#print axioms RidgeCCA.ridgeLeadingProjector_sub_opNorm_le_whitened
+#print axioms RidgeCCA.ridgeLeadingProjector_sub_opNorm_le_penalty
+#print axioms RidgeCCA.ridgeLeadingProjector_lipschitzOnWith
+#print axioms RidgeCCA.rank_ridgeLeadingProjector_sub_le_two
+#print axioms RidgeCCA.inverse_sub_opNorm_le
+#print axioms RidgeCCA.sandwich_sub_opNorm_le
+#print axioms RidgeCCA.shifted_projector_sub_opNorm_le
+#print axioms RidgeCCA.OrderedPencilBasis.shiftedLeadingMatrix_mulVec_basis
+#print axioms RidgeCCA.OrderedPencilBasis.shiftedLeadingMatrix_isUnit
+#print axioms RidgeCCA.OrderedPencilBasis.shiftedLeadingMatrix_inv_mulVec_basis
+#print axioms RidgeCCA.OrderedPencilBasis.shiftedLeadingMatrix_inv_opNorm_le
+#print axioms RidgeCCA.OrderedPencilBasis.shiftedLeadingMatrix_inv_sub_projector_mulVec_basis
+#print axioms RidgeCCA.OrderedPencilBasis.shiftedLeadingMatrix_inv_sub_projector_opNorm_le
+#print axioms RidgeCCA.OrderedPencilBasis.shiftedLeadingMatrix_inv_opNorm_eq
+#print axioms RidgeCCA.OrderedPencilBasis.shiftedLeadingMatrix_inv_sub_projector_opNorm_eq
+#print axioms RidgeCCA.ridgeShiftedLeadingMatrix_isUnit
+#print axioms RidgeCCA.ridgeShiftedLeadingMatrix_inv_opNorm_le
+#print axioms RidgeCCA.ridgeShiftedLeadingMatrix_inv_sub_projector_opNorm_le
+#print axioms RidgeCCA.ridgeShiftedLeadingMatrix_inv_opNorm_eq
+#print axioms RidgeCCA.ridgeShiftedLeadingMatrix_inv_sub_projector_opNorm_eq
+#print axioms RidgeCCA.reducedRidgeInverse_eq_whitened_sandwich
+#print axioms RidgeCCA.reducedRidgeInverse_opNorm_le
+#print axioms RidgeCCA.whitenedReducedInverse_sub_opNorm_le
+#print axioms RidgeCCA.reducedRidgeInverse_sub_opNorm_le_penalty
+#print axioms RidgeCCA.reducedRidgeInverse_lipschitzOnWith
+#print axioms RidgeCCA.OrderedPencilBasis.shiftedLeadingMatrix_isUnit_iff
+#print axioms RidgeCCA.ridgeShiftedLeadingMatrix_isUnit_iff
+#print axioms RidgeCCA.exists_finset_uniform_inverse
+#print axioms RidgeCCA.normalizedTraceMatrix_entry_le
+#print axioms RidgeCCA.normalizedTraceMatrix_sub
+#print axioms RidgeCCA.normalizedTraceMatrix_sub_entry_le
+#print axioms RidgeCCA.normalizedTraceMatrix_opNorm_le
+#print axioms RidgeCCA.normalizedTraceMatrix_sub_opNorm_le
+#print axioms RidgeCCA.gaussian_traceCorrection_uniform_inverse
+#print axioms RidgeCCA.ridgeTraceFactor_empiricalGram
+#print axioms RidgeCCA.traceFactorLipschitzBound_nonneg
+#print axioms RidgeCCA.ridgeTraceMatrix_opNorm_le
+#print axioms RidgeCCA.ridgeTraceMatrix_sub_entry_le_penalty
+#print axioms RidgeCCA.ridgeTraceMatrix_sub_opNorm_le_penalty
+#print axioms RidgeCCA.ridgeTraceMatrix_lipschitzOnWith
+#print axioms RidgeCCA.deletionScoreMatrix_sub_opNorm_eq
+#print axioms RidgeCCA.ridgeTraceFactor_sub_opNorm_le_penalty
+#print axioms RidgeCCA.ridgeTraceFactor_lipschitzOnWith
+#print axioms RidgeCCA.measurableSet_uniform_sampleRidgeGap
+#print axioms RidgeCCA.gaussian_traceCorrectionBounds_explicit
+#print axioms RidgeCCA.gaussian_compact_covariance_uniform_tail
+#print axioms RidgeCCA.gaussian_compact_covariance_consistent
+#print axioms RidgeCCA.trainingScoreCovariance_eq_scoreCovariance
+#print axioms RidgeCCA.trainingScoreCovariance_opNorm_le_one
+#print axioms RidgeCCA.covarianceCongruence_sub_opNorm_le
+#print axioms RidgeCCA.abs_trace_mul_le_rank_opNorm
+#print axioms RidgeCCA.scoreCovariance_eq_outer_trace
+#print axioms RidgeCCA.scoreCovariance_sub_opNorm_le_outer
+#print axioms RidgeCCA.compact_uniform_error_of_lipschitz
+#print axioms RidgeCCA.iSup_error_tendsToZero_of_uniform_tail
+#print axioms RidgeCCA.ridgeCoefficientOuter_eq_whitened_sandwich
+#print axioms RidgeCCA.rank_ridgeCoefficientOuter_sub_le_two
+#print axioms RidgeCCA.ridgeCoefficientOuter_opNorm_le
+#print axioms RidgeCCA.ridgeCoefficientOuter_sub_opNorm_le_penalty
+#print axioms RidgeCCA.ridgeCoefficientOuter_lipschitzOnWith
+#print axioms RidgeCCA.fittedScoreCovariance_sub_opNorm_le_penalty
+#print axioms RidgeCCA.fittedScoreCovariances_lipschitzOnWith
+#print axioms RidgeCCA.viewProjection_opNorm_le
+#print axioms RidgeCCA.projected_trace_entry
+#print axioms RidgeCCA.two_opNorm_le_of_entries
+#print axioms RidgeCCA.gaussian_traceCorrection_uniform_controls
+#print axioms RidgeCCA.gaussian_compact_correlation_uniform_control
+#print axioms RidgeCCA.gaussian_compact_correlation_consistent
+#print axioms RidgeCCA.gaussian_compact_correlation_tuning
+#print axioms RidgeCCA.covarianceCorrSq_mem_Icc
+#print axioms RidgeCCA.fittedScoreCorrSq_mem_Icc
+#print axioms RidgeCCA.traceCorrectedScoreCorrSq_mem_Icc
+#print axioms RidgeCCA.traceCorrectedScoreCovariance_posSemidef
+#print axioms RidgeCCA.exists_centeringContrast
+#print axioms RidgeCCA.IsCenteringContrast.scatter_eq
+#print axioms RidgeCCA.IsCenteringContrast.empiricalGram_eq
+#print axioms RidgeCCA.OrderedPencilBasis.exists_scaled
+#print axioms RidgeCCA.OrderedPencilBasis.leading_eq_sign
+#print axioms RidgeCCA.ridgePencil_smul
+#print axioms RidgeCCA.exists_scaled_ridgeBasis
+#print axioms RidgeCCA.selectedRidgeRoot_smul
+#print axioms RidgeCCA.selectedRidgeDirection_smul_of_gap
+#print axioms RidgeCCA.IsCenteringContrast.ridgePencil_eq
+#print axioms RidgeCCA.IsCenteringContrast.leadingDirection_eq
+#print axioms RidgeCCA.covarianceCorrSq_smul
+#print axioms RidgeCCA.IsCenteringContrast.fittedScoreCovariances_eq
+#print axioms RidgeCCA.reducedRidgeInverse_smul
+#print axioms RidgeCCA.normalizedTraceMatrix_inv_smul_smul
+#print axioms RidgeCCA.IsCenteringContrast.reducedInverse_trace_eq
+#print axioms RidgeCCA.traceEstimatesWithDivisor_eq_knownMeans
+#print axioms RidgeCCA.IsCenteringContrast.traceEstimates_eq
+#print axioms RidgeCCA.IsCenteringContrast.transpose_mul_const
+#print axioms RidgeCCA.IsCenteringContrast.empiricalGram_scaledContrast
+#print axioms RidgeCCA.IsCenteringContrast.measurePreserving_gaussianRows
+#print axioms RidgeCCA.IsCenteringContrast.hasLaw_gaussianContrastRows
+#print axioms RidgeCCA.IsCenteringContrast.independent_gaussianContrastRows
+#print axioms RidgeCCA.IsCenteringContrast.hasLaw_scaledGaussianContrastRows
+#print axioms RidgeCCA.traceEstimates_eq_of_gram_eq
+#print axioms RidgeCCA.fittedScorePopulation_smul_of_gram_eq
+#print axioms RidgeCCA.fittedScorePopulation_opNorm_le
+#print axioms RidgeCCA.traceCorrSqWithDivisor_mem_Icc
+#print axioms RidgeCCA.gaussian_centered_compact_covariance_consistent
+#print axioms RidgeCCA.gaussian_centered_compact_correlation_consistent
+#print axioms RidgeCCA.gaussian_centered_compact_correlation_tuning
+#print axioms RidgeCCA.smoothedInverseWeight_zero
+#print axioms RidgeCCA.abs_smoothedInverseWeight_le
+#print axioms RidgeCCA.abs_smoothedInverseWeight_sub_inv
+#print axioms RidgeCCA.abs_smoothedInverseWeight_sub_inv_le
+#print axioms RidgeCCA.smoothedReducedRidgeInverse_entry
+#print axioms RidgeCCA.smoothedReducedRidgeInverse_sub_opNorm_le
+#print axioms RidgeCCA.smoothedRidgeTraceMatrix_uniform_le
+#print axioms RidgeCCA.smoothedRidgeTraceFactor_inverse_stable
+#print axioms RidgeCCA.gaussian_smoothedRidgeTraceMatrix_tail
+#check @RidgeCCA.gaussian_smoothed_compact_covariance_consistent
+#check @RidgeCCA.gaussian_centered_smoothed_compact_covariance_consistent
+#print axioms RidgeCCA.smoothedTraceCovariance_eq_zero_of_singular
+#print axioms RidgeCCA.smoothedTraceCovariance_eq_of_gram_eq
+#print axioms RidgeCCA.smoothedTraceCovariance_sub_opNorm_le
+#print axioms RidgeCCA.gaussian_smoothed_compact_covariance_uniform_tail
+#print axioms RidgeCCA.gaussian_smoothed_compact_covariance_consistent
+#print axioms RidgeCCA.gaussian_centered_smoothed_compact_covariance_uniform_tail
+#print axioms RidgeCCA.gaussian_centered_smoothed_compact_covariance_consistent
+#check @RidgeCCA.gaussian_smoothed_compact_correlation_consistent
+#check @RidgeCCA.gaussian_compact_separated_consistency
+#check @RidgeCCA.gaussian_centered_smoothed_compact_correlation_consistent
+#check @RidgeCCA.gaussian_centered_compact_separated_consistency
+#print axioms RidgeCCA.smoothedTraceCorrSq_eq_of_gram_eq
+#print axioms RidgeCCA.gaussian_smoothed_compact_correlation_uniform_control
+#print axioms RidgeCCA.gaussian_smoothed_compact_correlation_consistent
+#print axioms RidgeCCA.gaussian_compact_separated_consistency
+#print axioms RidgeCCA.gaussian_centered_smoothed_compact_correlation_consistent
+#print axioms RidgeCCA.gaussian_centered_compact_separated_consistency
+#check @RidgeCCA.gaussian_smoothed_compact_correlation_tuning
+#check @RidgeCCA.gaussian_centered_smoothed_compact_correlation_tuning
+#print axioms RidgeCCA.unitInterval_criterion_tuning
+#print axioms RidgeCCA.trainingScoreCovariance_posSemidef
+#print axioms RidgeCCA.smoothedTraceCovarianceWithDivisor_posSemidef
+#print axioms RidgeCCA.smoothedTraceCorrSqWithDivisor_mem_Icc
+#print axioms RidgeCCA.gaussian_smoothed_compact_correlation_tuning
+#print axioms RidgeCCA.gaussian_centered_smoothed_compact_correlation_tuning
+#check @RidgeCCA.trialObjective_le_leadingRidgeRoot
+#check @RidgeCCA.cappedTrialObjective_le_leadingRidgeRoot
+#check @RidgeCCA.gaussian_uniform_leadingRidgeRoot_lower_bound
+#print axioms RidgeCCA.trialObjective_le_leadingRidgeRoot
+#print axioms RidgeCCA.cappedTrialObjective_le_leadingRidgeRoot
+#print axioms RidgeCCA.gaussian_uniform_leadingRidgeRoot_lower_bound
+#check @RidgeCCA.secondRidgeRoot_le_ordinary
+#print axioms RidgeCCA.selectedRidgeBasis_spec_of_basis
+#print axioms RidgeCCA.ridgeWhiteningFactor_norm_le_one
+#print axioms RidgeCCA.ridge_crossCovariance_factorization
+#print axioms RidgeCCA.selectedRidgeRoot_antitone_penalties
+#print axioms RidgeCCA.secondRidgeRoot_le_ordinary
+#check @RidgeCCA.ordinaryCCASq_interlace_deleteXColumn
+#check @RidgeCCA.secondRidgeRoot_le_ordinary_deleteXColumn
+#print axioms RidgeCCA.exists_orderedRidgeBasis_of_definite_marginals
+#print axioms RidgeCCA.OrderedPencilBasis.ridgeRoot_nonneg_of_lt_max
+#print axioms RidgeCCA.OrderedPencilBasis.interlace_principal_subpencil
+#print axioms RidgeCCA.ordinaryCCARoots_interlace_deleteXColumn
+#print axioms RidgeCCA.ordinaryCCASq_interlace_deleteXColumn
+#print axioms RidgeCCA.secondRidgeRoot_le_ordinary_deleteXColumn
+#check @RidgeCCA.gaussian_deleteXColumn_row_indepFun
+#check @RidgeCCA.gaussian_deleteXColumn_data_indepFun
+#check @RidgeCCA.gaussian_deleteXColumn_indepFun_both_centerings
+#print axioms RidgeCCA.gaussian_deleteXColumn_row_indepFun
+#print axioms RidgeCCA.gaussian_deleteXColumn_data_indepFun
+#print axioms RidgeCCA.gaussian_deleteXColumn_indepFun_both_centerings
+#check @RidgeCCA.OrderedPencilBasis.exists_congruence
+#check @RidgeCCA.ordinaryCCARoots_invariant
+#check @RidgeCCA.empirical_ordinaryCCARoots_invariant
+#print axioms RidgeCCA.OrderedPencilBasis.exists_congruence
+#print axioms RidgeCCA.ordinaryCCARoots_invariant
+#print axioms RidgeCCA.empirical_ordinaryCCARoots_invariant
+#check @RidgeCCA.exists_isUnit_transpose_mulVec_eq_first
+#check @RidgeCCA.exists_rankOne_signal_coordinates_delete_first
+#check @RidgeCCA.covariance_delete_first_eq_zero_of_rankOne
+#print axioms RidgeCCA.exists_isUnit_transpose_mulVec_eq_first
+#print axioms RidgeCCA.exists_rankOne_signal_coordinates_delete_first
+#print axioms RidgeCCA.covariance_delete_first_eq_zero_of_rankOne
+#check @RidgeCCA.secondRidgeRoot_le_ordinary_delete_first_transformed
+#check @RidgeCCA.exists_signal_coordinates_secondRidgeRoot_le_ordinary_delete_first
+#print axioms RidgeCCA.secondRidgeRoot_le_ordinary_delete_first_transformed
+#print axioms RidgeCCA.exists_signal_coordinates_secondRidgeRoot_le_ordinary_delete_first
+#check @RidgeCCA.rankOne_crossBlock_after_transform
+#check @RidgeCCA.measurePreserving_gaussian_transpose
+#check @RidgeCCA.gaussian_transformed_delete_first_indepFun_both_centerings
+#print axioms RidgeCCA.rankOne_crossBlock_after_transform
+#print axioms RidgeCCA.measurePreserving_gaussian_transpose
+#print axioms RidgeCCA.gaussian_transformed_delete_first_indepFun_both_centerings
+#check @RidgeCCA.gaussian_empiricalGram_posDef_ae
+#check @RidgeCCA.gaussian_knownMean_gram_posDef_ae
+#check @RidgeCCA.gaussian_sampleCentered_gram_posDef_ae
+#check @RidgeCCA.gram_posDef_dimension_bounds
+#check @RidgeCCA.gaussian_knownMean_marginalGrams_posDef_ae
+#check @RidgeCCA.gaussian_sampleCentered_marginalGrams_posDef_ae
+#print axioms RidgeCCA.gaussian_empiricalGram_posDef_ae
+#print axioms RidgeCCA.gaussian_knownMean_gram_posDef_ae
+#print axioms RidgeCCA.gaussian_sampleCentered_gram_posDef_ae
+#print axioms RidgeCCA.gram_posDef_dimension_bounds
+#print axioms RidgeCCA.gaussian_knownMean_marginalGrams_posDef_ae
+#print axioms RidgeCCA.gaussian_sampleCentered_marginalGrams_posDef_ae
+#check @RidgeCCA.gaussian_shift_to_zero
+#check @RidgeCCA.gaussian_uniform_separation_of_null_edge
+#print axioms RidgeCCA.gaussian_shift_to_zero
+#print axioms RidgeCCA.gaussian_uniform_separation_of_null_edge
+#check @RidgeCCA.gaussian_coordinate_law
+#check @RidgeCCA.gaussian_blockDiagonal_ordinaryRoot_tail
+#check @RidgeCCA.ordinaryNullEdgeTail_eq_standardGaussian
+#check @RidgeCCA.gaussian_null_edges_of_standard_upper_edge
+#print axioms RidgeCCA.gaussian_coordinate_law
+#print axioms RidgeCCA.gaussian_blockDiagonal_ordinaryRoot_tail
+#print axioms RidgeCCA.ordinaryNullEdgeTail_eq_standardGaussian
+#print axioms RidgeCCA.gaussian_null_edges_of_standard_upper_edge
+#check @RidgeCCA.rowData_transpose
+#check @RidgeCCA.measurable_ordinaryLeadingRootOfPair
+#check @RidgeCCA.nullTail_eq
+#check @RidgeCCA.eventual_sample_dimensions
+#print axioms RidgeCCA.rowData_transpose
+#print axioms RidgeCCA.measurable_ordinaryLeadingRootOfPair
+#print axioms RidgeCCA.nullTail_eq
+#print axioms RidgeCCA.eventual_sample_dimensions
+#check @RidgeCCA.ordinaryLeadingRootOfPair_swap
+#check @RidgeCCA.ordinaryLeadingRootOfPair_le_append
+#check @RidgeCCA.standardGaussianCCATail_swap
+#check @RidgeCCA.standardGaussianCCA_append_column_law
+#check @RidgeCCA.standardGaussianCCA_append_measurePreserving
+#check @RidgeCCA.standardGaussianCCA_append_ae
+#check @RidgeCCA.standardGaussianCCATail_le_append
+#check @RidgeCCA.standardGaussianCCATail_le_strictOrder
+#check @RidgeCCA.standardGaussianCCATail_equalDims_of_append
+#print axioms RidgeCCA.ordinaryLeadingRootOfPair_swap
+#print axioms RidgeCCA.ordinaryLeadingRootOfPair_le_append
+#print axioms RidgeCCA.standardGaussianCCATail_swap
+#print axioms RidgeCCA.standardGaussianCCA_append_column_law
+#print axioms RidgeCCA.standardGaussianCCA_append_measurePreserving
+#print axioms RidgeCCA.standardGaussianCCA_append_ae
+#print axioms RidgeCCA.standardGaussianCCATail_le_append
+#print axioms RidgeCCA.standardGaussianCCATail_le_strictOrder
+#print axioms RidgeCCA.standardGaussianCCATail_equalDims_of_append
+#check @RidgeCCA.ordinary_positive_root_iff_sq_mem_spectrum
+#check @RidgeCCA.ccaMatrixYX_ordered_diagonal
+#check @RidgeCCA.ordinaryLeadingRootOfPair_sq_isGreatest_spectrum
+#check @RidgeCCA.ordinaryLeadingRootOfPair_sq_eq_sSup_spectrum
+#check @RidgeCCA.ordinaryLeadingRootOfPair_sq_isGreatest_spectrum_XY
+#check @RidgeCCA.lt_ordinaryLeadingRootOfPair_iff_sq_lt_sSup_spectrum
+#print axioms RidgeCCA.ordinary_positive_root_iff_sq_mem_spectrum
+#print axioms RidgeCCA.ccaMatrixYX_ordered_diagonal
+#print axioms RidgeCCA.ordinaryLeadingRootOfPair_sq_isGreatest_spectrum
+#print axioms RidgeCCA.ordinaryLeadingRootOfPair_sq_eq_sSup_spectrum
+#print axioms RidgeCCA.ordinaryLeadingRootOfPair_sq_isGreatest_spectrum_XY
+#print axioms RidgeCCA.lt_ordinaryLeadingRootOfPair_iff_sq_lt_sSup_spectrum
+#check @RidgeCCA.standardGaussian_marginalGrams_posDef_ae
+#check @RidgeCCA.standardGaussianCCATail_eq_eigenvalueTail
+#check @RidgeCCA.baoSquaredUpperEdge_eventually_lt_threshold
+#check @RidgeCCA.standardGaussianCCATail_polynomial_bound_of_bao
+#check @RidgeCCA.standardGaussianCCAUpperEdge_of_bao
+#print axioms RidgeCCA.standardGaussian_marginalGrams_posDef_ae
+#print axioms RidgeCCA.standardGaussianCCATail_eq_eigenvalueTail
+#print axioms RidgeCCA.baoSquaredUpperEdge_eventually_lt_threshold
+#print axioms RidgeCCA.standardGaussianCCATail_polynomial_bound_of_bao
+#print axioms RidgeCCA.standardGaussianCCAUpperEdge_of_bao
+#check @RidgeCCA.correlatedPair_edge_values
+#check @RidgeCCA.correlatedPair_gap_margin
+#check @RidgeCCA.correlatedPair_direction_moments
+#check @RidgeCCA.correlatedPair_loading_identities
+#check @RidgeCCA.correlatedPairMarginal_posDef
+#check @RidgeCCA.correlatedPairCovariance_posSemidef
+#check @RidgeCCA.correlatedPair_uniform_separation
+#print axioms RidgeCCA.correlatedPair_edge_values
+#print axioms RidgeCCA.correlatedPair_gap_margin
+#print axioms RidgeCCA.correlatedPair_direction_moments
+#print axioms RidgeCCA.correlatedPair_loading_identities
+#print axioms RidgeCCA.correlatedPairMarginal_posDef
+#print axioms RidgeCCA.correlatedPairCovariance_posSemidef
+#print axioms RidgeCCA.correlatedPair_uniform_separation
+#check @RidgeCCA.correlatedPairMarginal_bounds
+#check @RidgeCCA.correlatedPairCovariance_norm_le
+#check @RidgeCCA.correlatedPairPath_properties
+#check @RidgeCCA.correlatedPair_pencil_dimension
+#check @RidgeCCA.correlatedPair_uniform_consistency
+#check @RidgeCCA.correlatedPair_tuning
+#print axioms RidgeCCA.correlatedPairMarginal_bounds
+#print axioms RidgeCCA.correlatedPairCovariance_norm_le
+#print axioms RidgeCCA.correlatedPairPath_properties
+#print axioms RidgeCCA.correlatedPair_pencil_dimension
+#print axioms RidgeCCA.correlatedPair_uniform_consistency
+#print axioms RidgeCCA.correlatedPair_tuning
+#check @RidgeCCA.SphericalPath.cell_bounds
+#check @RidgeCCA.SphericalPath.path_bounds
+#check @RidgeCCA.SphericalPath.path_witness_condition
+#check @RidgeCCA.SphericalPath.witness_regular
+#check @RidgeCCA.SphericalPath.det_pos_before_witness
+#check @RidgeCCA.SphericalPath.witness_lt_edge
+#check @RidgeCCA.SphericalPath.criticalAt_strictAnti
+#check @RidgeCCA.SphericalPath.informative_of_edge
+#check @RidgeCCA.selectedRidgeRoot_sub_le_relative
+#check @RidgeCCA.compact_separation_of_pointwise_gap
+#check @RidgeCCA.SphericalPath.PhysicalBranch.minimum_gap_pos
+#check @RidgeCCA.SphericalPath.oracle_on_path
+#check @RidgeCCA.SphericalPath.uniform_separation
+#print axioms RidgeCCA.SphericalPath.cell_bounds
+#print axioms RidgeCCA.SphericalPath.path_bounds
+#print axioms RidgeCCA.SphericalPath.path_witness_condition
+#print axioms RidgeCCA.SphericalPath.witness_regular
+#print axioms RidgeCCA.SphericalPath.det_pos_before_witness
+#print axioms RidgeCCA.SphericalPath.witness_lt_edge
+#print axioms RidgeCCA.SphericalPath.criticalAt_strictAnti
+#print axioms RidgeCCA.SphericalPath.informative_of_edge
+#print axioms RidgeCCA.selectedRidgeRoot_sub_le_relative
+#print axioms RidgeCCA.compact_separation_of_pointwise_gap
+#print axioms RidgeCCA.SphericalPath.PhysicalBranch.minimum_gap_pos
+#print axioms RidgeCCA.SphericalPath.oracle_on_path
+#print axioms RidgeCCA.SphericalPath.uniform_separation
+#check @RidgeCCA.OrderedPencilBasis.det_shift_eq_prod
+#check @RidgeCCA.OrderedPencilBasis.straddle_of_schur_det_neg
+#check @RidgeCCA.sampleRidgeRoots_above_eq_singleton_of_schur_det_neg
+#print axioms RidgeCCA.OrderedPencilBasis.det_shift_eq_prod
+#print axioms RidgeCCA.OrderedPencilBasis.straddle_of_schur_det_neg
+#print axioms RidgeCCA.sampleRidgeRoots_above_eq_singleton_of_schur_det_neg
+#check @RidgeCCA.det_two_tendsToZero_of_entries
+#check @RidgeCCA.HasExteriorSchurLimit.root_count
+#check @RidgeCCA.root_tails_of_interior_straddling
+#check @RidgeCCA.SphericalPath.limitingSchur_det
+#check @RidgeCCA.SphericalPath.PhysicalBranch.exists_negative_schur
+#check @RidgeCCA.SphericalPath.uniform_separation_of_schur_limits
+#print axioms RidgeCCA.det_two_tendsToZero_of_entries
+#print axioms RidgeCCA.HasExteriorSchurLimit.root_count
+#print axioms RidgeCCA.root_tails_of_interior_straddling
+#print axioms RidgeCCA.SphericalPath.limitingSchur_det
+#print axioms RidgeCCA.SphericalPath.PhysicalBranch.exists_negative_schur
+#print axioms RidgeCCA.SphericalPath.uniform_separation_of_schur_limits
+#check @RidgeCCA.gaussianQuad_symmetric_moments
+#check @RidgeCCA.gaussianQuad_moments
+#check @RidgeCCA.signalEntry_frozen_moments
+#check @RidgeCCA.sphericalSignalEntry_moments
+#check @RidgeCCA.signalSchurComplement_of_design
+#check @RidgeCCA.sphericalSignalSchur_eq
+#check @RidgeCCA.sphericalSignalSchur_moments
+#check @RidgeCCA.spherical_effective_block_norm
+#check @RidgeCCA.effective_kernel_norm_le
+#check @RidgeCCA.sphericalSignalEntry_independent_tail
+#check @RidgeCCA.sphericalSignalEntry_tendsTo_of_trace
+#print axioms RidgeCCA.gaussianQuad_symmetric_moments
+#print axioms RidgeCCA.gaussianQuad_moments
+#print axioms RidgeCCA.signalEntry_frozen_moments
+#print axioms RidgeCCA.sphericalSignalEntry_moments
+#print axioms RidgeCCA.signalSchurComplement_of_design
+#print axioms RidgeCCA.sphericalSignalSchur_eq
+#print axioms RidgeCCA.sphericalSignalSchur_moments
+#print axioms RidgeCCA.spherical_effective_block_norm
+#print axioms RidgeCCA.effective_kernel_norm_le
+#print axioms RidgeCCA.sphericalSignalEntry_independent_tail
+#print axioms RidgeCCA.sphericalSignalEntry_tendsTo_of_trace
+#check @RidgeCCA.SphericalDesign.exists_frame
+#check @RidgeCCA.SphericalDesign.empiricalShiftedBlocks_eq
+#check @RidgeCCA.SphericalDesign.mixing_gram
+#check @RidgeCCA.SphericalDesign.mixing_isUnit
+#check @RidgeCCA.SphericalDesign.covariance_rotated
+#check @RidgeCCA.SphericalDesign.whitened_rows
+#check @RidgeCCA.SphericalDesign.standard_signal_bulk
+#check @RidgeCCA.SphericalDesign.rotated_column_law
+#check @RidgeCCA.SphericalDesign.gaussian_empirical_restoration_both
+#check @RidgeCCA.SphericalDesign.RestoredPencil.schur_entry
+#check @RidgeCCA.SphericalDesign.RestoredPencil.schur_tail
+#print axioms RidgeCCA.SphericalDesign.exists_frame
+#print axioms RidgeCCA.SphericalDesign.empiricalShiftedBlocks_eq
+#print axioms RidgeCCA.SphericalDesign.mixing_gram
+#print axioms RidgeCCA.SphericalDesign.mixing_isUnit
+#print axioms RidgeCCA.SphericalDesign.covariance_rotated
+#print axioms RidgeCCA.SphericalDesign.whitened_rows
+#print axioms RidgeCCA.SphericalDesign.standard_signal_bulk
+#print axioms RidgeCCA.SphericalDesign.rotated_column_law
+#print axioms RidgeCCA.SphericalDesign.gaussian_empirical_restoration_both
+#print axioms RidgeCCA.SphericalDesign.RestoredPencil.schur_entry
+#print axioms RidgeCCA.SphericalDesign.RestoredPencil.schur_tail
+#check @RidgeCCA.SphericalDesign.pencil_design
+#check @RidgeCCA.SphericalDesign.bulk_exterior_inverse
+#check @RidgeCCA.SphericalDesign.observationForm_norm_le
+#check @RidgeCCA.SphericalDesign.viewDesign_norm_le
+#check @RidgeCCA.SphericalDesign.effectiveBlock_exterior_bound
+#check @RidgeCCA.SphericalDesign.RestoredPencil.bulk_exterior_inverse
+#check @RidgeCCA.SphericalDesign.RestoredPencil.noise_design_tail
+#check @RidgeCCA.SphericalDesign.RestoredPencil.exterior_schur_tail
+#print axioms RidgeCCA.SphericalDesign.pencil_design
+#print axioms RidgeCCA.SphericalDesign.bulk_exterior_inverse
+#print axioms RidgeCCA.SphericalDesign.observationForm_norm_le
+#print axioms RidgeCCA.SphericalDesign.viewDesign_norm_le
+#print axioms RidgeCCA.SphericalDesign.effectiveBlock_exterior_bound
+#print axioms RidgeCCA.SphericalDesign.RestoredPencil.bulk_exterior_inverse
+#print axioms RidgeCCA.SphericalDesign.RestoredPencil.noise_design_tail
+#print axioms RidgeCCA.SphericalDesign.RestoredPencil.exterior_schur_tail
+#check @RidgeCCA.SphericalDesign.bulkExterior_iff_leading
+#check @RidgeCCA.SphericalDesign.HasExteriorBulkLimits.schur_limit
+#check @RidgeCCA.SphericalDesign.gaussian_paired_bulk_restoration
+#check @RidgeCCA.SphericalDesign.PairedBulkRestoration.root_count
+#print axioms RidgeCCA.SphericalDesign.bulkExterior_iff_leading
+#print axioms RidgeCCA.SphericalDesign.HasExteriorBulkLimits.schur_limit
+#print axioms RidgeCCA.SphericalDesign.gaussian_paired_bulk_restoration
+#print axioms RidgeCCA.SphericalDesign.PairedBulkRestoration.root_count
+#check @RidgeCCA.SphericalDesign.det_dysonDenominator
+#check @RidgeCCA.SphericalDesign.dysonTraceMatrix_eq_inverse
+#check @RidgeCCA.SphericalDesign.dysonTraceMatrix_entries
+#check @RidgeCCA.SphericalDesign.dysonTraceMatrix_one
+#check @RidgeCCA.SphericalDesign.dyson_inverse_tendsto_one
+#check @RidgeCCA.SphericalDesign.BulkDysonEquations.schur_eq
+#check @RidgeCCA.SphericalDesign.BulkDysonEquations.schur_det
+#check @RidgeCCA.SphericalDesign.BulkDysonEquations.schur_det_sign
+#check @RidgeCCA.SphericalDesign.schur_det_pos_at_one
+#check @RidgeCCA.SphericalDesign.PairedBulkRestoration.root_count_of_dyson
+#print axioms RidgeCCA.SphericalDesign.det_dysonDenominator
+#print axioms RidgeCCA.SphericalDesign.dysonTraceMatrix_eq_inverse
+#print axioms RidgeCCA.SphericalDesign.dysonTraceMatrix_entries
+#print axioms RidgeCCA.SphericalDesign.dysonTraceMatrix_one
+#print axioms RidgeCCA.SphericalDesign.dyson_inverse_tendsto_one
+#print axioms RidgeCCA.SphericalDesign.BulkDysonEquations.schur_eq
+#print axioms RidgeCCA.SphericalDesign.BulkDysonEquations.schur_det
+#print axioms RidgeCCA.SphericalDesign.BulkDysonEquations.schur_det_sign
+#print axioms RidgeCCA.SphericalDesign.schur_det_pos_at_one
+#print axioms RidgeCCA.SphericalDesign.PairedBulkRestoration.root_count_of_dyson
+
+#check @RidgeCCA.SphericalDesign.scalar_root_spec
+#check @RidgeCCA.SphericalDesign.scalarXi_spec
+#check @RidgeCCA.SphericalDesign.scalarXi_hasDerivAt
+#check @RidgeCCA.SphericalDesign.bulkDyson_iff_scalar
+#check @RidgeCCA.SphericalDesign.scalar_dyson_solution
+#check @RidgeCCA.SphericalDesign.BulkDysonEquations.critical_eq_scalar
+#check @RidgeCCA.SphericalDesign.sphericalPath_dyson
+#check @RidgeCCA.SphericalDesign.sphericalPath_witness_schur_det_neg
+#print axioms RidgeCCA.SphericalDesign.scalar_root_spec
+#print axioms RidgeCCA.SphericalDesign.scalarXi_spec
+#print axioms RidgeCCA.SphericalDesign.scalarXi_hasDerivAt
+#print axioms RidgeCCA.SphericalDesign.bulkDyson_iff_scalar
+#print axioms RidgeCCA.SphericalDesign.scalar_dyson_solution
+#print axioms RidgeCCA.SphericalDesign.BulkDysonEquations.critical_eq_scalar
+#print axioms RidgeCCA.SphericalDesign.sphericalPath_dyson
+#print axioms RidgeCCA.SphericalDesign.sphericalPath_witness_schur_det_neg
+
+#check @RidgeCCA.SphericalDesign.scalarStability_zero_posDef
+#check @RidgeCCA.SphericalDesign.BulkDysonEquations.stability_entries
+#check @RidgeCCA.SphericalDesign.BulkDysonEquations.stability_congruence
+#check @RidgeCCA.SphericalDesign.BulkDysonEquations.stability_posDef_iff
+#check @RidgeCCA.SphericalDesign.BulkDysonEquations.stability_det
+#check @RidgeCCA.SphericalDesign.BulkDysonEquations.stability_det_zero_iff
+#check @RidgeCCA.SphericalDesign.sphericalPath_stability
+#check @RidgeCCA.SphericalDesign.sphericalPath_witness_stability
+#print axioms RidgeCCA.SphericalDesign.scalarStability_zero_posDef
+#print axioms RidgeCCA.SphericalDesign.BulkDysonEquations.stability_entries
+#print axioms RidgeCCA.SphericalDesign.BulkDysonEquations.stability_congruence
+#print axioms RidgeCCA.SphericalDesign.BulkDysonEquations.stability_posDef_iff
+#print axioms RidgeCCA.SphericalDesign.BulkDysonEquations.stability_det
+#print axioms RidgeCCA.SphericalDesign.BulkDysonEquations.stability_det_zero_iff
+#print axioms RidgeCCA.SphericalDesign.sphericalPath_stability
+#print axioms RidgeCCA.SphericalDesign.sphericalPath_witness_stability
+
+#check @RidgeCCA.SphericalDesign.dysonTraceMatrix_path_derivative
+#check @RidgeCCA.SphericalDesign.dysonTraceMatrix_spectral_derivative
+#check @RidgeCCA.SphericalDesign.dysonZeta_pos
+#check @RidgeCCA.SphericalDesign.bulkDyson_path_derivative
+#check @RidgeCCA.SphericalDesign.scalarSpectral_hasDerivAt
+#check @RidgeCCA.SphericalDesign.scalar_stationary_stability
+#print axioms RidgeCCA.SphericalDesign.dysonTraceMatrix_path_derivative
+#print axioms RidgeCCA.SphericalDesign.dysonTraceMatrix_spectral_derivative
+#print axioms RidgeCCA.SphericalDesign.dysonZeta_pos
+#print axioms RidgeCCA.SphericalDesign.bulkDyson_path_derivative
+#print axioms RidgeCCA.SphericalDesign.scalarSpectral_hasDerivAt
+#print axioms RidgeCCA.SphericalDesign.scalar_stationary_stability
+
+#check @RidgeCCA.SphericalDesign.branchStability_posDef_of_deriv_neg
+#check @RidgeCCA.SphericalDesign.first_loss_of_deriv_neg_before
+#check @RidgeCCA.SphericalDesign.scalarSpectralSq_tendsto_one
+#check @RidgeCCA.SphericalDesign.exists_first_stationary_stability
+#print axioms RidgeCCA.SphericalDesign.branchStability_posDef_of_deriv_neg
+#print axioms RidgeCCA.SphericalDesign.first_loss_of_deriv_neg_before
+#print axioms RidgeCCA.SphericalDesign.scalarSpectralSq_tendsto_one
+#print axioms RidgeCCA.SphericalDesign.exists_first_stationary_stability
+
+#check @RidgeCCA.SphericalDesign.scalarSpectralSq_curvature_pos
+#check @RidgeCCA.SphericalDesign.scalarSpectral_stationary_curvature
+#check @RidgeCCA.SphericalDesign.exists_first_stationary_nondegenerate_min
+#print axioms RidgeCCA.SphericalDesign.scalarSpectralSq_curvature_pos
+#print axioms RidgeCCA.SphericalDesign.scalarSpectral_stationary_curvature
+#print axioms RidgeCCA.SphericalDesign.exists_first_stationary_nondegenerate_min
+
+#check @RidgeCCA.SphericalDesign.scalarSpectral_analyticAt
+#check @RidgeCCA.SphericalDesign.exists_analytic_quadratic_factor
+#check @RidgeCCA.SphericalDesign.exists_first_stationary_analytic_factorization
+#print axioms RidgeCCA.SphericalDesign.scalarSpectral_analyticAt
+#print axioms RidgeCCA.SphericalDesign.exists_analytic_quadratic_factor
+#print axioms RidgeCCA.SphericalDesign.exists_first_stationary_analytic_factorization
+
+#check @RidgeCCA.SphericalDesign.exists_analytic_inverse_of_quadratic_factor
+#check @RidgeCCA.SphericalDesign.exists_first_stationary_analytic_inverse
+#print axioms RidgeCCA.SphericalDesign.exists_analytic_inverse_of_quadratic_factor
+#print axioms RidgeCCA.SphericalDesign.exists_first_stationary_analytic_inverse
+
+#check @RidgeCCA.SphericalDesign.scalar_trace_signed_expansion
+#check @RidgeCCA.SphericalDesign.exists_first_stationary_trace_expansions
+#print axioms RidgeCCA.SphericalDesign.scalar_trace_signed_expansion
+#print axioms RidgeCCA.SphericalDesign.exists_first_stationary_trace_expansions
+
+#check @RidgeCCA.SphericalDesign.dysonTraceMatrix_analyticAt
+#check @RidgeCCA.SphericalDesign.dysonTraceMatrix_signed_derivative
+#check @RidgeCCA.SphericalDesign.exists_first_stationary_trace_matrix_derivative
+#print axioms RidgeCCA.SphericalDesign.dysonTraceMatrix_analyticAt
+#print axioms RidgeCCA.SphericalDesign.dysonTraceMatrix_signed_derivative
+#print axioms RidgeCCA.SphericalDesign.exists_first_stationary_trace_matrix_derivative
+
+#check @RidgeCCA.SphericalDesign.schurFromTraces_eq_hadamard
+#check @RidgeCCA.SphericalDesign.schurFromTraces_signed_expansion
+#check @RidgeCCA.SphericalDesign.scalar_schurFromTraces_formula
+#check @RidgeCCA.SphericalDesign.exists_first_stationary_schur_expansion
+#print axioms RidgeCCA.SphericalDesign.schurFromTraces_eq_hadamard
+#print axioms RidgeCCA.SphericalDesign.schurFromTraces_signed_expansion
+#print axioms RidgeCCA.SphericalDesign.scalar_schurFromTraces_formula
+#print axioms RidgeCCA.SphericalDesign.exists_first_stationary_schur_expansion
+
+#check @RidgeCCA.SphericalDesign.schur_hadamard_posDef
+#check @RidgeCCA.SphericalDesign.dyson_schur_coefficient_posDef
+#check @RidgeCCA.SphericalDesign.exists_first_stationary_posDef_schur_expansion
+#print axioms RidgeCCA.SphericalDesign.schur_hadamard_posDef
+#print axioms RidgeCCA.SphericalDesign.dyson_schur_coefficient_posDef
+#print axioms RidgeCCA.SphericalDesign.exists_first_stationary_posDef_schur_expansion
+
+#check @RidgeCCA.SphericalDesign.exteriorSchurEstimate_of_expansion
+#check @RidgeCCA.SphericalDesign.exists_first_stationary_exterior_schur_estimate
+#print axioms RidgeCCA.SphericalDesign.exteriorSchurEstimate_of_expansion
+#print axioms RidgeCCA.SphericalDesign.exists_first_stationary_exterior_schur_estimate
+
+#check @RidgeCCA.SphericalDesign.scalarSpectralSq_analyticAt
+#check @RidgeCCA.SphericalDesign.exists_stationary_deriv_sign
+#check @RidgeCCA.SphericalDesign.existsUnique_positive_stationary
+#print axioms RidgeCCA.SphericalDesign.scalarSpectralSq_analyticAt
+#print axioms RidgeCCA.SphericalDesign.exists_stationary_deriv_sign
+#print axioms RidgeCCA.SphericalDesign.existsUnique_positive_stationary
+
+#check @RidgeCCA.SphericalDesign.stationaryPoint_spec
+#check @RidgeCCA.SphericalDesign.scalarSpectralSq_joint_analyticAt
+#check @RidgeCCA.SphericalDesign.scalarSpectralSq_deriv_joint_analyticAt
+#check @RidgeCCA.SphericalDesign.stationaryPoint_analyticOnNhd
+#print axioms RidgeCCA.SphericalDesign.stationaryPoint_spec
+#print axioms RidgeCCA.SphericalDesign.scalarSpectralSq_joint_analyticAt
+#print axioms RidgeCCA.SphericalDesign.scalarSpectralSq_deriv_joint_analyticAt
+#print axioms RidgeCCA.SphericalDesign.stationaryPoint_analyticOnNhd
+
+#check @RidgeCCA.SphericalDesign.scalarXi_joint_analyticAt
+#check @RidgeCCA.SphericalDesign.scalarSpectral_joint_analyticAt
+#check @RidgeCCA.SphericalDesign.candidateEdgeValues_analyticOnNhd
+#check @RidgeCCA.SphericalDesign.scalarSpectral_stationary_lt_one
+#check @RidgeCCA.SphericalDesign.candidateEdgeValues_spec
+#print axioms RidgeCCA.SphericalDesign.scalarXi_joint_analyticAt
+#print axioms RidgeCCA.SphericalDesign.scalarSpectral_joint_analyticAt
+#print axioms RidgeCCA.SphericalDesign.candidateEdgeValues_analyticOnNhd
+#print axioms RidgeCCA.SphericalDesign.scalarSpectral_stationary_lt_one
+#print axioms RidgeCCA.SphericalDesign.candidateEdgeValues_spec
+
+#check @RidgeCCA.SphericalDesign.edgeQuadraticFactor_identity
+#check @RidgeCCA.SphericalDesign.edgeQuadraticFactor_analyticAt
+#check @RidgeCCA.SphericalDesign.edgeQuadraticFactor_at_zero
+#check @RidgeCCA.SphericalDesign.edgeQuadraticFactor_near_zero
+#print axioms RidgeCCA.SphericalDesign.edgeQuadraticFactor_identity
+#print axioms RidgeCCA.SphericalDesign.edgeQuadraticFactor_analyticAt
+#print axioms RidgeCCA.SphericalDesign.edgeQuadraticFactor_at_zero
+#print axioms RidgeCCA.SphericalDesign.edgeQuadraticFactor_near_zero
+
+#check @RidgeCCA.SphericalDesign.exists_joint_signed_edge_inverse
+#print axioms RidgeCCA.SphericalDesign.exists_joint_signed_edge_inverse
+
+#check @RidgeCCA.HasAnalyticSecant.param
+#check @RidgeCCA.HasAnalyticSecant.coord
+#check @RidgeCCA.HasAnalyticSecant.add
+#check @RidgeCCA.HasAnalyticSecant.sub
+#check @RidgeCCA.HasAnalyticSecant.mul
+#check @RidgeCCA.HasAnalyticSecant.sq
+#check @RidgeCCA.HasAnalyticSecant.div
+#check @RidgeCCA.HasAnalyticSecant.sqrt
+#check @RidgeCCA.SphericalDesign.signedEdgeCoordinate_apply
+#check @RidgeCCA.SphericalDesign.edgeQuadraticFactor_hasAnalyticSecant
+#check @RidgeCCA.SphericalDesign.exists_joint_signed_traces
+#check @RidgeCCA.SphericalDesign.exists_joint_signed_trace_expansions
+#print axioms RidgeCCA.HasAnalyticSecant.param
+#print axioms RidgeCCA.HasAnalyticSecant.coord
+#print axioms RidgeCCA.HasAnalyticSecant.add
+#print axioms RidgeCCA.HasAnalyticSecant.sub
+#print axioms RidgeCCA.HasAnalyticSecant.mul
+#print axioms RidgeCCA.HasAnalyticSecant.sq
+#print axioms RidgeCCA.HasAnalyticSecant.div
+#print axioms RidgeCCA.HasAnalyticSecant.sqrt
+#print axioms RidgeCCA.SphericalDesign.signedEdgeCoordinate_apply
+#print axioms RidgeCCA.SphericalDesign.edgeQuadraticFactor_hasAnalyticSecant
+#print axioms RidgeCCA.SphericalDesign.exists_joint_signed_traces
+#print axioms RidgeCCA.SphericalDesign.exists_joint_signed_trace_expansions
+
+#check @RidgeCCA.SphericalDesign.signedEdgeDisplacement_eq
+#check @RidgeCCA.SphericalDesign.compact_signed_trace_slope_lower_bound
+#check @RidgeCCA.SphericalDesign.compact_signed_trace_expansions
+#print axioms RidgeCCA.SphericalDesign.signedEdgeDisplacement_eq
+#print axioms RidgeCCA.SphericalDesign.compact_signed_trace_slope_lower_bound
+#print axioms RidgeCCA.SphericalDesign.compact_signed_trace_expansions
+
+#check @RidgeCCA.SphericalDesign.boundary_matrix_coefficients_analyticOnNhd
+#check @RidgeCCA.SphericalDesign.lift_signed_trace_expansions_to_matrices
+#check @RidgeCCA.SphericalDesign.compact_boundarySchurCoefficient_lower_bound
+#check @RidgeCCA.SphericalDesign.compact_signed_schur_expansions
+#print axioms RidgeCCA.SphericalDesign.boundary_matrix_coefficients_analyticOnNhd
+#print axioms RidgeCCA.SphericalDesign.lift_signed_trace_expansions_to_matrices
+#print axioms RidgeCCA.SphericalDesign.compact_boundarySchurCoefficient_lower_bound
+#print axioms RidgeCCA.SphericalDesign.compact_signed_schur_expansions
+
+#check @RidgeCCA.SphericalDesign.compact_exterior_schur_derivative
+#print axioms RidgeCCA.SphericalDesign.compact_exterior_schur_derivative
+
+#check @RidgeCCA.SphericalDesign.scalarSpectral_tendsto_atTop_at_zero
+#check @RidgeCCA.SphericalDesign.existsUnique_exterior_scalar
+#check @RidgeCCA.SphericalDesign.exteriorScalarInverse_spec
+#check @RidgeCCA.SphericalDesign.exteriorScalarInverse_eq_signed
+#check @RidgeCCA.SphericalDesign.exteriorScalarInverse_tendsto_zero
+#print axioms RidgeCCA.SphericalDesign.scalarSpectral_tendsto_atTop_at_zero
+#print axioms RidgeCCA.SphericalDesign.existsUnique_exterior_scalar
+#print axioms RidgeCCA.SphericalDesign.exteriorScalarInverse_spec
+#print axioms RidgeCCA.SphericalDesign.exteriorScalarInverse_eq_signed
+#print axioms RidgeCCA.SphericalDesign.exteriorScalarInverse_tendsto_zero
+
+#check @RidgeCCA.SphericalDesign.exterior_scalar_eq_of_continuous
+#check @RidgeCCA.SphericalDesign.dysonParameter_tendsto_zero_of_eventually_pos
+#check @RidgeCCA.SphericalDesign.bulkDyson_eq_exterior
+#print axioms RidgeCCA.SphericalDesign.exterior_scalar_eq_of_continuous
+#print axioms RidgeCCA.SphericalDesign.dysonParameter_tendsto_zero_of_eventually_pos
+#print axioms RidgeCCA.SphericalDesign.bulkDyson_eq_exterior
+
+#check @RidgeCCA.SphericalDesign.bulkResolventTrace_bounds
+#check @RidgeCCA.SphericalDesign.bulkResolventTraces_compact_interval
+#print axioms RidgeCCA.SphericalDesign.bulkResolventTrace_bounds
+#print axioms RidgeCCA.SphericalDesign.bulkResolventTraces_compact_interval
+
+#check @RidgeCCA.SphericalDesign.bulkShiftedPencil_restore_row
+#check @RidgeCCA.SphericalDesign.bulkShiftedPencil_lower_bound
+#check @RidgeCCA.SphericalDesign.bulkResolventTraces_deleteRow_sum
+#check @RidgeCCA.SphericalDesign.bulkResolventTraces_deleteRow
+#print axioms RidgeCCA.SphericalDesign.bulkShiftedPencil_restore_row
+#print axioms RidgeCCA.SphericalDesign.bulkShiftedPencil_lower_bound
+#print axioms RidgeCCA.SphericalDesign.bulkResolventTraces_deleteRow_sum
+#print axioms RidgeCCA.SphericalDesign.bulkResolventTraces_deleteRow
+
+#check @RidgeCCA.normalizedGaussianQuad_mse
+#check @RidgeCCA.integrable_sq_sub_of_perturbation
+#check @RidgeCCA.SphericalDesign.gaussianBulkRows_deleteRow_hasLaw
+#check @RidgeCCA.SphericalDesign.gaussianBulkRows_deleteRow_integral_le
+#check @RidgeCCA.SphericalDesign.bulkBlockKernel_apply
+#check @RidgeCCA.SphericalDesign.bulkBlockKernel_trace
+#check @RidgeCCA.SphericalDesign.bulkBlockKernel_norm_le
+#check @RidgeCCA.SphericalDesign.measurable_bulkBlockKernel
+#check @RidgeCCA.SphericalDesign.measurable_bulkShiftedPencil_inv
+#check @RidgeCCA.SphericalDesign.bulkShiftedPencil_inv_norm_le
+#check @RidgeCCA.SphericalDesign.bulkRowForm_eq_scoreMap
+#check @RidgeCCA.SphericalDesign.bulkRowForm_frozen_mean
+#check @RidgeCCA.SphericalDesign.bulkRowForm_deletedTrace_mse
+#check @RidgeCCA.SphericalDesign.bulkRowForm_fullTrace_mse
+#check @RidgeCCA.SphericalDesign.bulkRowForm_mse_of_aspectRatio
+#print axioms RidgeCCA.normalizedGaussianQuad_mse
+#print axioms RidgeCCA.integrable_sq_sub_of_perturbation
+#print axioms RidgeCCA.SphericalDesign.gaussianBulkRows_deleteRow_hasLaw
+#print axioms RidgeCCA.SphericalDesign.gaussianBulkRows_deleteRow_integral_le
+#print axioms RidgeCCA.SphericalDesign.bulkBlockKernel_apply
+#print axioms RidgeCCA.SphericalDesign.bulkBlockKernel_trace
+#print axioms RidgeCCA.SphericalDesign.bulkBlockKernel_norm_le
+#print axioms RidgeCCA.SphericalDesign.measurable_bulkBlockKernel
+#print axioms RidgeCCA.SphericalDesign.measurable_bulkShiftedPencil_inv
+#print axioms RidgeCCA.SphericalDesign.bulkShiftedPencil_inv_norm_le
+#print axioms RidgeCCA.SphericalDesign.bulkRowForm_eq_scoreMap
+#print axioms RidgeCCA.SphericalDesign.bulkRowForm_frozen_mean
+#print axioms RidgeCCA.SphericalDesign.bulkRowForm_deletedTrace_mse
+#print axioms RidgeCCA.SphericalDesign.bulkRowForm_fullTrace_mse
+#print axioms RidgeCCA.SphericalDesign.bulkRowForm_mse_of_aspectRatio
+
+#check @RidgeCCA.SphericalDesign.bulkScoreCompression_apply
+#check @RidgeCCA.SphericalDesign.deletionScoreMatrix_eq_dysonCoefficient
+#check @RidgeCCA.SphericalDesign.bulkScoreCompression_restore_row
+#check @RidgeCCA.SphericalDesign.bulkResolventTraces_full_row_equations
+#check @RidgeCCA.SphericalDesign.bulkResolventTraces_deleted_row_equations
+#check @RidgeCCA.SphericalDesign.bulkDysonRowTerm_diagonal
+#print axioms RidgeCCA.SphericalDesign.bulkScoreCompression_apply
+#print axioms RidgeCCA.SphericalDesign.deletionScoreMatrix_eq_dysonCoefficient
+#print axioms RidgeCCA.SphericalDesign.bulkScoreCompression_restore_row
+#print axioms RidgeCCA.SphericalDesign.bulkResolventTraces_full_row_equations
+#print axioms RidgeCCA.SphericalDesign.bulkResolventTraces_deleted_row_equations
+#print axioms RidgeCCA.SphericalDesign.bulkDysonRowTerm_diagonal
+#check @RidgeCCA.SphericalDesign.bulkDysonRowTerm_at_traces
+#print axioms RidgeCCA.SphericalDesign.bulkDysonRowTerm_at_traces
+
+#check @RidgeCCA.SphericalDesign.bulkDysonRowTerm_lipschitz_explicit
+#check @RidgeCCA.SphericalDesign.bulkDysonRowTerm_lipschitz
+#check @RidgeCCA.SphericalDesign.bulkScoreCompression_mean_error
+#check @RidgeCCA.SphericalDesign.bulkTraceResidual_eq_row_sum
+#check @RidgeCCA.SphericalDesign.integrable_abs_row_average_le
+#check @RidgeCCA.SphericalDesign.bulkRowReplacement_posSemidef
+#check @RidgeCCA.SphericalDesign.gaussian_bulkTraceResidual_mean_le
+#check @RidgeCCA.SphericalDesign.gaussian_bulkTraceResidual_tendsto
+#print axioms RidgeCCA.SphericalDesign.bulkDysonRowTerm_lipschitz_explicit
+#print axioms RidgeCCA.SphericalDesign.bulkDysonRowTerm_lipschitz
+#print axioms RidgeCCA.SphericalDesign.bulkScoreCompression_mean_error
+#print axioms RidgeCCA.SphericalDesign.bulkTraceResidual_eq_row_sum
+#print axioms RidgeCCA.SphericalDesign.integrable_abs_row_average_le
+#print axioms RidgeCCA.SphericalDesign.bulkRowReplacement_posSemidef
+#print axioms RidgeCCA.SphericalDesign.gaussian_bulkTraceResidual_mean_le
+#print axioms RidgeCCA.SphericalDesign.gaussian_bulkTraceResidual_tendsto
+
+#check @RidgeCCA.SphericalDesign.scalarSpectralSq_le_one_after_stationary
+#check @RidgeCCA.SphericalDesign.bulkDyson_above_one_iff
+#print axioms RidgeCCA.SphericalDesign.scalarSpectralSq_le_one_after_stationary
+#print axioms RidgeCCA.SphericalDesign.bulkDyson_above_one_iff
+
+#check @RidgeCCA.SphericalDesign.gaussian_bulkTraceResidual_of_row_ratio
+#check @RidgeCCA.SphericalDesign.bulkLimitResidual_compact_stability
+#check @RidgeCCA.SphericalDesign.dysonTraceMatrix_diag_mul_mem_unitInterval
+#check @RidgeCCA.SphericalDesign.bulkTraceResidual_compare
+#check @RidgeCCA.SphericalDesign.tracePair_tendsToZeroInProbability_of_residuals
+#check @RidgeCCA.SphericalDesign.gaussian_bulkResolventTraces_tendsto_exterior
+#check @RidgeCCA.SphericalDesign.PairedBulkRestoration.trace_convergence
+#print axioms RidgeCCA.SphericalDesign.gaussian_bulkTraceResidual_of_row_ratio
+#print axioms RidgeCCA.SphericalDesign.bulkLimitResidual_compact_stability
+#print axioms RidgeCCA.SphericalDesign.dysonTraceMatrix_diag_mul_mem_unitInterval
+#print axioms RidgeCCA.SphericalDesign.bulkTraceResidual_compare
+#print axioms RidgeCCA.SphericalDesign.tracePair_tendsToZeroInProbability_of_residuals
+#print axioms RidgeCCA.SphericalDesign.gaussian_bulkResolventTraces_tendsto_exterior
+#print axioms RidgeCCA.SphericalDesign.PairedBulkRestoration.trace_convergence
+#check @RidgeCCA.SphericalDesign.gaussian_paired_bulk_trace_convergence
+#print axioms RidgeCCA.SphericalDesign.gaussian_paired_bulk_trace_convergence
+
+#check @RidgeCCA.SphericalDesign.bulkRowCount_div_tendsto_one
+#check @RidgeCCA.SphericalDesign.effectiveBlock_trace_deleted_rows
+#check @RidgeCCA.SphericalDesign.effectiveBlock_trace_sub_dyson_eq
+#check @RidgeCCA.SphericalDesign.gaussian_effectiveRowError_mean_le
+#check @RidgeCCA.SphericalDesign.dysonTraceMatrix_entry_continuousAt
+#check @RidgeCCA.SphericalDesign.dysonTraceMatrix_entry_tendsto_exterior
+#check @RidgeCCA.SphericalDesign.trace_tendsto_of_mean_replacement
+#check @RidgeCCA.SphericalDesign.four_trace_tails
+#check @RidgeCCA.SphericalDesign.bulkExterior_above_one
+#check @RidgeCCA.SphericalDesign.gaussian_effectiveBlock_trace_mean_le
+#check @RidgeCCA.SphericalDesign.gaussian_effectiveBlock_trace_tendsto
+#check @RidgeCCA.SphericalDesign.gaussian_effectiveBlock_traces_joint
+#check @RidgeCCA.SphericalDesign.PairedBulkRestoration.effective_trace_limits
+#check @RidgeCCA.SphericalDesign.PairedBulkRestoration.schur_limit_above_one
+#check @RidgeCCA.SphericalDesign.gaussian_paired_schur_limit_above_one
+#print axioms RidgeCCA.SphericalDesign.bulkRowCount_div_tendsto_one
+#print axioms RidgeCCA.SphericalDesign.effectiveBlock_trace_deleted_rows
+#print axioms RidgeCCA.SphericalDesign.effectiveBlock_trace_sub_dyson_eq
+#print axioms RidgeCCA.SphericalDesign.gaussian_effectiveRowError_mean_le
+#print axioms RidgeCCA.SphericalDesign.dysonTraceMatrix_entry_continuousAt
+#print axioms RidgeCCA.SphericalDesign.dysonTraceMatrix_entry_tendsto_exterior
+#print axioms RidgeCCA.SphericalDesign.trace_tendsto_of_mean_replacement
+#print axioms RidgeCCA.SphericalDesign.four_trace_tails
+#print axioms RidgeCCA.SphericalDesign.bulkExterior_above_one
+#print axioms RidgeCCA.SphericalDesign.gaussian_effectiveBlock_trace_mean_le
+#print axioms RidgeCCA.SphericalDesign.gaussian_effectiveBlock_trace_tendsto
+#print axioms RidgeCCA.SphericalDesign.gaussian_effectiveBlock_traces_joint
+#print axioms RidgeCCA.SphericalDesign.PairedBulkRestoration.effective_trace_limits
+#print axioms RidgeCCA.SphericalDesign.PairedBulkRestoration.schur_limit_above_one
+#print axioms RidgeCCA.SphericalDesign.gaussian_paired_schur_limit_above_one
+
+#check @RidgeCCA.SphericalDesign.exteriorScalarInverse_continuousAt
+#check @RidgeCCA.SphericalDesign.exteriorTracePair_continuousAt_one
+#check @RidgeCCA.SphericalDesign.exteriorDysonTrace_one
+#check @RidgeCCA.SphericalDesign.exteriorDysonTrace_entry_continuousAt_one
+#check @RidgeCCA.SphericalDesign.bulkShiftedPencil_inv_sub_one_norm_le
+#check @RidgeCCA.SphericalDesign.bulkResolventTrace_sub_one_abs_le
+#check @RidgeCCA.SphericalDesign.bulkResolventTraces_dist_one_le
+#check @RidgeCCA.SphericalDesign.effectiveBlock_trace_endpoint_le
+#check @RidgeCCA.SphericalDesign.endpoint_trace_transfer
+#check @RidgeCCA.SphericalDesign.PairedBulkRestoration.endpoint_design_bound
+#check @RidgeCCA.SphericalDesign.PairedBulkRestoration.trace_limits_at_one
+#check @RidgeCCA.SphericalDesign.gaussian_paired_trace_limits_at_one
+#print axioms RidgeCCA.SphericalDesign.exteriorScalarInverse_continuousAt
+#print axioms RidgeCCA.SphericalDesign.exteriorTracePair_continuousAt_one
+#print axioms RidgeCCA.SphericalDesign.exteriorDysonTrace_one
+#print axioms RidgeCCA.SphericalDesign.exteriorDysonTrace_entry_continuousAt_one
+#print axioms RidgeCCA.SphericalDesign.bulkShiftedPencil_inv_sub_one_norm_le
+#print axioms RidgeCCA.SphericalDesign.bulkResolventTrace_sub_one_abs_le
+#print axioms RidgeCCA.SphericalDesign.bulkResolventTraces_dist_one_le
+#print axioms RidgeCCA.SphericalDesign.effectiveBlock_trace_endpoint_le
+#print axioms RidgeCCA.SphericalDesign.endpoint_trace_transfer
+#print axioms RidgeCCA.SphericalDesign.PairedBulkRestoration.endpoint_design_bound
+#print axioms RidgeCCA.SphericalDesign.PairedBulkRestoration.trace_limits_at_one
+#print axioms RidgeCCA.SphericalDesign.gaussian_paired_trace_limits_at_one
+
+#check @RidgeCCA.SphericalDesign.PairedBulkRestoration.endpoint_design_bound_explicit
+#check @RidgeCCA.SphericalDesign.bulkExterior_one_of_design_bound
+#check @RidgeCCA.SphericalDesign.PairedBulkRestoration.schur_limit_of_bulk_limits
+#check @RidgeCCA.SphericalDesign.PairedBulkRestoration.schur_limit_at_one_of_margin
+#check @RidgeCCA.SphericalDesign.PairedBulkRestoration.noise_margin_at_one
+#check @RidgeCCA.SphericalDesign.exteriorSchur_at_one
+#check @RidgeCCA.SphericalDesign.gaussian_paired_schur_limit_at_one
+#print axioms RidgeCCA.SphericalDesign.PairedBulkRestoration.endpoint_design_bound_explicit
+#print axioms RidgeCCA.SphericalDesign.bulkExterior_one_of_design_bound
+#print axioms RidgeCCA.SphericalDesign.PairedBulkRestoration.schur_limit_of_bulk_limits
+#print axioms RidgeCCA.SphericalDesign.PairedBulkRestoration.schur_limit_at_one_of_margin
+#print axioms RidgeCCA.SphericalDesign.PairedBulkRestoration.noise_margin_at_one
+#print axioms RidgeCCA.SphericalDesign.exteriorSchur_at_one
+#print axioms RidgeCCA.SphericalDesign.gaussian_paired_schur_limit_at_one
+
+#check @RidgeCCA.OrderedPencilBasis.shifted_inverse_eq_sum
+#check @RidgeCCA.OrderedPencilBasis.metric_inverse_eq_sum
+#check @RidgeCCA.SphericalDesign.blockSpectralWeight_nonneg
+#check @RidgeCCA.SphericalDesign.normalized_trace_spectral_sum
+#check @RidgeCCA.SphericalDesign.normalized_trace_projector_sum
+#check @RidgeCCA.SphericalDesign.ridgeMetric_inverse_trace_bounds
+#check @RidgeCCA.SphericalDesign.bulkShiftedPencil_inverse_spectral_sum
+#check @RidgeCCA.SphericalDesign.bulkResolventTraces_spectral_sum
+#check @RidgeCCA.SphericalDesign.bulkSpectralWeight_sum_eq_trace
+#check @RidgeCCA.SphericalDesign.bulkSpectralWeight_total_bounds
+#print axioms RidgeCCA.OrderedPencilBasis.shifted_inverse_eq_sum
+#print axioms RidgeCCA.OrderedPencilBasis.metric_inverse_eq_sum
+#print axioms RidgeCCA.SphericalDesign.blockSpectralWeight_nonneg
+#print axioms RidgeCCA.SphericalDesign.normalized_trace_spectral_sum
+#print axioms RidgeCCA.SphericalDesign.normalized_trace_projector_sum
+#print axioms RidgeCCA.SphericalDesign.ridgeMetric_inverse_trace_bounds
+#print axioms RidgeCCA.SphericalDesign.bulkShiftedPencil_inverse_spectral_sum
+#print axioms RidgeCCA.SphericalDesign.bulkResolventTraces_spectral_sum
+#print axioms RidgeCCA.SphericalDesign.bulkSpectralWeight_sum_eq_trace
+#print axioms RidgeCCA.SphericalDesign.bulkSpectralWeight_total_bounds
+
+#check @RidgeCCA.SphericalDesign.stieltjesKernel_apply
+#check @RidgeCCA.SphericalDesign.analyticAt_stieltjesKernel
+#check @RidgeCCA.SphericalDesign.finite_spectral_trace_tests
+#check @RidgeCCA.SphericalDesign.exteriorScalarInverse_analyticAt
+#check @RidgeCCA.SphericalDesign.exteriorTracePair_analyticAt
+#check @RidgeCCA.SphericalDesign.tendsToZeroInProbability_of_finite_tests
+#check @RidgeCCA.SphericalDesign.PairedBulkRestoration.trace_convergence_of_noise_margin
+#check @RidgeCCA.SphericalDesign.gaussian_paired_trace_convergence_above_noise_bound
+#print axioms RidgeCCA.SphericalDesign.stieltjesKernel_apply
+#print axioms RidgeCCA.SphericalDesign.analyticAt_stieltjesKernel
+#print axioms RidgeCCA.SphericalDesign.finite_spectral_trace_tests
+#print axioms RidgeCCA.SphericalDesign.exteriorScalarInverse_analyticAt
+#print axioms RidgeCCA.SphericalDesign.exteriorTracePair_analyticAt
+#print axioms RidgeCCA.SphericalDesign.tendsToZeroInProbability_of_finite_tests
+#print axioms RidgeCCA.SphericalDesign.PairedBulkRestoration.trace_convergence_of_noise_margin
+#print axioms RidgeCCA.SphericalDesign.gaussian_paired_trace_convergence_above_noise_bound
+
+#check @RidgeCCA.SphericalDesign.candidateEdge_sq_le_scalarSpectralSq
+#check @RidgeCCA.SphericalDesign.scalarSpectralSq_ratio_trial_le
+#check @RidgeCCA.SphericalDesign.scalarSpectralSq_one_trial_le
+#check @RidgeCCA.SphericalDesign.candidateEdge_le_gaussianNoiseBound
+#print axioms RidgeCCA.SphericalDesign.candidateEdge_sq_le_scalarSpectralSq
+#print axioms RidgeCCA.SphericalDesign.scalarSpectralSq_ratio_trial_le
+#print axioms RidgeCCA.SphericalDesign.scalarSpectralSq_one_trial_le
+#print axioms RidgeCCA.SphericalDesign.candidateEdge_le_gaussianNoiseBound
+
+#check @RidgeCCA.SphericalDesign.roots_mem_of_margin
+#check @RidgeCCA.SphericalDesign.finite_tests_of_analytic_kernel
+#check @RidgeCCA.SphericalDesign.effectiveBlock_trace_spectral
+#check @RidgeCCA.SphericalDesign.viewDesign_metric_decomposition
+#check @RidgeCCA.SphericalDesign.selected_score_energy_le_one
+#check @RidgeCCA.SphericalDesign.effective_score_weight_total_variation
+#check @RidgeCCA.SphericalDesign.exteriorTracePair_dyson_spec
+#check @RidgeCCA.SphericalDesign.exteriorDysonTrace_entry_analyticAt
+#check @RidgeCCA.SphericalDesign.finite_effective_trace_tests
+#check @RidgeCCA.SphericalDesign.PairedBulkRestoration.effective_trace_of_noise_margin
+#check @RidgeCCA.SphericalDesign.exteriorSchur_eq
+#check @RidgeCCA.SphericalDesign.gaussian_paired_effective_traces_and_schur_above_noise_bound
+#print axioms RidgeCCA.SphericalDesign.roots_mem_of_margin
+#print axioms RidgeCCA.SphericalDesign.finite_tests_of_analytic_kernel
+#print axioms RidgeCCA.SphericalDesign.effectiveBlock_trace_spectral
+#print axioms RidgeCCA.SphericalDesign.viewDesign_metric_decomposition
+#print axioms RidgeCCA.SphericalDesign.selected_score_energy_le_one
+#print axioms RidgeCCA.SphericalDesign.effective_score_weight_total_variation
+#print axioms RidgeCCA.SphericalDesign.exteriorTracePair_dyson_spec
+#print axioms RidgeCCA.SphericalDesign.exteriorDysonTrace_entry_analyticAt
+#print axioms RidgeCCA.SphericalDesign.finite_effective_trace_tests
+#print axioms RidgeCCA.SphericalDesign.PairedBulkRestoration.effective_trace_of_noise_margin
+#print axioms RidgeCCA.SphericalDesign.exteriorSchur_eq
+#print axioms RidgeCCA.SphericalDesign.gaussian_paired_effective_traces_and_schur_above_noise_bound
+
+#check @RidgeCCA.SphericalDesign.PairedBulkRestoration.joint_noise_upper_edge_of_continuous_calculus
+#check @RidgeCCA.SphericalDesign.PairedBulkRestoration.noise_margin_at_one_of_aspect_bound
+#check @RidgeCCA.SphericalDesign.PairedBulkRestoration.noise_margin_at_one_sharper
+#check @RidgeCCA.SphericalDesign.PairedBulkRestoration.noise_upper_tail_above_gaussian_bound
+#check @RidgeCCA.SphericalDesign.PairedBulkRestoration.noise_edge_of_standard
+#check @RidgeCCA.SphericalDesign.PairedBulkRestoration.noise_root_count_above_edge
+#check @RidgeCCA.SphericalDesign.PairedBulkRestoration.noise_upper_tail_of_explicit_bound
+#check @RidgeCCA.SphericalDesign.StandardGaussianRidgeContinuousCalculus.upperEdge
+#check @RidgeCCA.SphericalDesign.StandardGaussianRidgeNoiseSupport.upperEdge
+#check @RidgeCCA.SphericalDesign.bulkRootExcess_tendsto_of_traces
+#check @RidgeCCA.SphericalDesign.bulkShiftedPencil_change_divisor
+#check @RidgeCCA.SphericalDesign.bulkShiftedPencil_posSemidef_iff
+#check @RidgeCCA.SphericalDesign.bulkSpectralWeight_sum_lower
+#check @RidgeCCA.SphericalDesign.bulk_metric_upper_of_design_bound
+#check @RidgeCCA.SphericalDesign.bulk_roots_upper_of_divisor_le
+#check @RidgeCCA.SphericalDesign.canonicalGOE_noise_law
+#check @RidgeCCA.SphericalDesign.finite_noise_edge_mass_tests
+#check @RidgeCCA.SphericalDesign.finite_noise_measure_tests
+#check @RidgeCCA.SphericalDesign.gaussian_noise_support_endpoint_le
+#check @RidgeCCA.SphericalDesign.gaussian_paired_noise_root_count_and_upper_tail
+#check @RidgeCCA.SphericalDesign.noiseRootCount_le_weighted_excess
+#check @RidgeCCA.SphericalDesign.noise_roots_le_of_polynomial_norm
+#check @RidgeCCA.SphericalDesign.noise_roots_upper_tail_of_polynomial_norm
+#check @RidgeCCA.SphericalDesign.normalizedGaussianSymmetric_noise_law
+#check @RidgeCCA.SphericalDesign.stieltjes_cutoff_integral_eq_zero
+#check @RidgeCCA.SphericalDesign.stieltjes_endpoint_le_of_analytic
+#check @RidgeCCA.SphericalDesign.viewDesign_noiseFromCorners
+#check @RidgeCCA.SphericalDesign.whitenedRidgePencil_polynomial_norm
+#check @RidgeCCA.SphericalDesign.whitenedRidgePencil_spectrum
+#print axioms RidgeCCA.SphericalDesign.PairedBulkRestoration.joint_noise_upper_edge_of_continuous_calculus
+#print axioms RidgeCCA.SphericalDesign.PairedBulkRestoration.noise_margin_at_one_of_aspect_bound
+#print axioms RidgeCCA.SphericalDesign.PairedBulkRestoration.noise_margin_at_one_sharper
+#print axioms RidgeCCA.SphericalDesign.PairedBulkRestoration.noise_upper_tail_above_gaussian_bound
+#print axioms RidgeCCA.SphericalDesign.PairedBulkRestoration.noise_edge_of_standard
+#print axioms RidgeCCA.SphericalDesign.PairedBulkRestoration.noise_root_count_above_edge
+#print axioms RidgeCCA.SphericalDesign.PairedBulkRestoration.noise_upper_tail_of_explicit_bound
+#print axioms RidgeCCA.SphericalDesign.StandardGaussianRidgeContinuousCalculus.upperEdge
+#print axioms RidgeCCA.SphericalDesign.StandardGaussianRidgeNoiseSupport.upperEdge
+#print axioms RidgeCCA.SphericalDesign.bulkRootExcess_tendsto_of_traces
+#print axioms RidgeCCA.SphericalDesign.bulkShiftedPencil_change_divisor
+#print axioms RidgeCCA.SphericalDesign.bulkShiftedPencil_posSemidef_iff
+#print axioms RidgeCCA.SphericalDesign.bulkSpectralWeight_sum_lower
+#print axioms RidgeCCA.SphericalDesign.bulk_metric_upper_of_design_bound
+#print axioms RidgeCCA.SphericalDesign.bulk_roots_upper_of_divisor_le
+#print axioms RidgeCCA.SphericalDesign.canonicalGOE_noise_law
+#print axioms RidgeCCA.SphericalDesign.finite_noise_edge_mass_tests
+#print axioms RidgeCCA.SphericalDesign.finite_noise_measure_tests
+#print axioms RidgeCCA.SphericalDesign.gaussian_noise_support_endpoint_le
+#print axioms RidgeCCA.SphericalDesign.gaussian_paired_noise_root_count_and_upper_tail
+#print axioms RidgeCCA.SphericalDesign.noiseRootCount_le_weighted_excess
+#print axioms RidgeCCA.SphericalDesign.noise_roots_le_of_polynomial_norm
+#print axioms RidgeCCA.SphericalDesign.noise_roots_upper_tail_of_polynomial_norm
+#print axioms RidgeCCA.SphericalDesign.normalizedGaussianSymmetric_noise_law
+#print axioms RidgeCCA.SphericalDesign.stieltjes_cutoff_integral_eq_zero
+#print axioms RidgeCCA.SphericalDesign.stieltjes_endpoint_le_of_analytic
+#print axioms RidgeCCA.SphericalDesign.viewDesign_noiseFromCorners
+#print axioms RidgeCCA.SphericalDesign.whitenedRidgePencil_polynomial_norm
+#print axioms RidgeCCA.SphericalDesign.whitenedRidgePencil_spectrum
+
+#check @RidgeCCA.SphericalDesign.upper_tail_of_vanishing_positive_fraction
+#check @RidgeCCA.SphericalDesign.shiftedPencil_eigenvalue_pos_iff
+#check @RidgeCCA.SphericalDesign.shiftedPencil_positive_count
+#check @RidgeCCA.SphericalDesign.bulkDifferenceEigenvalue_pos_iff
+#check @RidgeCCA.SphericalDesign.bulkDifferenceEigenvalue_gt_of_root_gt
+#check @RidgeCCA.SphericalDesign.bulkDifferenceEigenvalue_polynomial_norm
+#check @RidgeCCA.SphericalDesign.paddedDesign_noiseFromCorners
+#check @RidgeCCA.SphericalDesign.paddedShiftedPencil_noiseFromCorners
+#check @RidgeCCA.SphericalDesign.standardGaussian_noise_root_count_above_edge
+#check @RidgeCCA.SphericalDesign.StandardGaussianRidgeWeakTraceAndAffineNorm.upperEdge
+#check @RidgeCCA.SphericalDesign.PairedBulkRestoration.joint_noise_upper_edge_of_standard
+#check @RidgeCCA.SphericalDesign.PairedBulkRestoration.joint_noise_upper_edge_of_weak_trace_and_affine_norm
+#check @RidgeCCA.SphericalDesign.StandardGaussianShiftedPencilMoments.upperEdge
+#check @RidgeCCA.SphericalDesign.gaussian_paired_noise_upper_edge_of_polynomial_moments
+#print axioms RidgeCCA.SphericalDesign.upper_tail_of_vanishing_positive_fraction
+#print axioms RidgeCCA.SphericalDesign.shiftedPencil_eigenvalue_pos_iff
+#print axioms RidgeCCA.SphericalDesign.shiftedPencil_positive_count
+#print axioms RidgeCCA.SphericalDesign.bulkDifferenceEigenvalue_pos_iff
+#print axioms RidgeCCA.SphericalDesign.bulkDifferenceEigenvalue_gt_of_root_gt
+#print axioms RidgeCCA.SphericalDesign.bulkDifferenceEigenvalue_polynomial_norm
+#print axioms RidgeCCA.SphericalDesign.paddedDesign_noiseFromCorners
+#print axioms RidgeCCA.SphericalDesign.paddedShiftedPencil_noiseFromCorners
+#print axioms RidgeCCA.SphericalDesign.standardGaussian_noise_root_count_above_edge
+#print axioms RidgeCCA.SphericalDesign.StandardGaussianRidgeWeakTraceAndAffineNorm.upperEdge
+#print axioms RidgeCCA.SphericalDesign.PairedBulkRestoration.joint_noise_upper_edge_of_standard
+#print axioms RidgeCCA.SphericalDesign.PairedBulkRestoration.joint_noise_upper_edge_of_weak_trace_and_affine_norm
+#print axioms RidgeCCA.SphericalDesign.StandardGaussianShiftedPencilMoments.upperEdge
+#print axioms RidgeCCA.SphericalDesign.gaussian_paired_noise_upper_edge_of_polynomial_moments
+
+#check @RidgeCCA.SphericalDesign.bulkDifferenceHermitian
+#check @RidgeCCA.SphericalDesign.bulkDifferenceEigenvalue_polynomial_trace
+#print axioms RidgeCCA.SphericalDesign.bulkDifferenceHermitian
+#print axioms RidgeCCA.SphericalDesign.bulkDifferenceEigenvalue_polynomial_trace
+
+#check @RidgeCCA.SphericalDesign.noiseBlockHom_apply
+#check @RidgeCCA.SphericalDesign.noiseBlockMatrix_star
+#check @RidgeCCA.SphericalDesign.noiseBlockMatrix_polynomial
+#check @RidgeCCA.SphericalDesign.noiseBlockGenerator_decomposition
+#check @RidgeCCA.SphericalDesign.noiseBlockMatrix_transfer
+#check @RidgeCCA.SphericalDesign.noiseBlockMatrix_transferAdjoint
+#check @RidgeCCA.SphericalDesign.noiseBlockMatrix_projections
+#check @RidgeCCA.SphericalDesign.noiseBlockMatrix_observation_penalty
+#check @RidgeCCA.SphericalDesign.noiseBlockMatrix_injective
+#check @RidgeCCA.SphericalDesign.noiseBlockMatrix_norm
+#check @RidgeCCA.SphericalDesign.noiseBlockLimitTrace_one
+#check @RidgeCCA.SphericalDesign.noiseBlockLimitTrace_mul_comm
+#check @RidgeCCA.SphericalDesign.noiseBlockLimitTrace_star_mul_self_nonneg
+#check @RidgeCCA.SphericalDesign.noiseBlockLimitTrace_star_mul_self_eq_zero_iff
+#check @RidgeCCA.SphericalDesign.noiseBlockLimitTrace_eq_zero_iff_of_nonneg
+#check @RidgeCCA.SphericalDesign.noiseBlockMatrix_trace
+#check @RidgeCCA.SphericalDesign.noiseCornerScale_tendsto
+#check @RidgeCCA.SphericalDesign.noiseBlockMatrix_strong_convergence
+#check @RidgeCCA.SphericalDesign.noiseBlockPolynomial_strong_convergence_of_tendsto
+#check @RidgeCCA.SphericalDesign.noiseBlockPolynomial_strong_convergence
+#print axioms RidgeCCA.SphericalDesign.noiseBlockHom_apply
+#print axioms RidgeCCA.SphericalDesign.noiseBlockMatrix_star
+#print axioms RidgeCCA.SphericalDesign.noiseBlockMatrix_polynomial
+#print axioms RidgeCCA.SphericalDesign.noiseBlockGenerator_decomposition
+#print axioms RidgeCCA.SphericalDesign.noiseBlockMatrix_transfer
+#print axioms RidgeCCA.SphericalDesign.noiseBlockMatrix_transferAdjoint
+#print axioms RidgeCCA.SphericalDesign.noiseBlockMatrix_projections
+#print axioms RidgeCCA.SphericalDesign.noiseBlockMatrix_observation_penalty
+#print axioms RidgeCCA.SphericalDesign.noiseBlockMatrix_injective
+#print axioms RidgeCCA.SphericalDesign.noiseBlockMatrix_norm
+#print axioms RidgeCCA.SphericalDesign.noiseBlockLimitTrace_one
+#print axioms RidgeCCA.SphericalDesign.noiseBlockLimitTrace_mul_comm
+#print axioms RidgeCCA.SphericalDesign.noiseBlockLimitTrace_star_mul_self_nonneg
+#print axioms RidgeCCA.SphericalDesign.noiseBlockLimitTrace_star_mul_self_eq_zero_iff
+#print axioms RidgeCCA.SphericalDesign.noiseBlockLimitTrace_eq_zero_iff_of_nonneg
+#print axioms RidgeCCA.SphericalDesign.noiseBlockMatrix_trace
+#print axioms RidgeCCA.SphericalDesign.noiseCornerScale_tendsto
+#print axioms RidgeCCA.SphericalDesign.noiseBlockMatrix_strong_convergence
+#print axioms RidgeCCA.SphericalDesign.noiseBlockPolynomial_strong_convergence_of_tendsto
+#print axioms RidgeCCA.SphericalDesign.noiseBlockPolynomial_strong_convergence
+
+#check @RidgeCCA.SphericalDesign.noiseBlockMatrix_one
+#check @RidgeCCA.SphericalDesign.noiseBlockMatrix_mul
+#check @RidgeCCA.SphericalDesign.noiseBlockMatrix_add
+#check @RidgeCCA.SphericalDesign.noiseBlockMatrix_smul
+#check @RidgeCCA.SphericalDesign.noiseBlockGenerator_adjoint
+#check @RidgeCCA.SphericalDesign.noiseBlockMatrix_norm_eq_max
+#check @RidgeCCA.SphericalDesign.noiseBlockLimitTrace_nonneg
+#print axioms RidgeCCA.SphericalDesign.noiseBlockMatrix_one
+#print axioms RidgeCCA.SphericalDesign.noiseBlockMatrix_mul
+#print axioms RidgeCCA.SphericalDesign.noiseBlockMatrix_add
+#print axioms RidgeCCA.SphericalDesign.noiseBlockMatrix_smul
+#print axioms RidgeCCA.SphericalDesign.noiseBlockGenerator_adjoint
+#print axioms RidgeCCA.SphericalDesign.noiseBlockMatrix_norm_eq_max
+#print axioms RidgeCCA.SphericalDesign.noiseBlockLimitTrace_nonneg
+
+#check @RidgeCCA.SphericalDesign.polynomial_paddedFeature
+#check @RidgeCCA.SphericalDesign.trace_polynomial_paddedFeature
+#check @RidgeCCA.SphericalDesign.norm_featurePadding
+#check @RidgeCCA.SphericalDesign.noiseFeatureFraction_tendsto
+#print axioms RidgeCCA.SphericalDesign.polynomial_paddedFeature
+#print axioms RidgeCCA.SphericalDesign.trace_polynomial_paddedFeature
+#print axioms RidgeCCA.SphericalDesign.norm_featurePadding
+#print axioms RidgeCCA.SphericalDesign.noiseFeatureFraction_tendsto
+
+#check @RidgeCCA.SphericalDesign.complexNoiseBlock_continuous
+#check @RidgeCCA.SphericalDesign.complexNoiseBlock_matrix
+#check @RidgeCCA.SphericalDesign.shiftedBlockCoefficient_tendsto
+#check @RidgeCCA.SphericalDesign.shiftedBlockCoefficient_selfAdjoint
+#check @RidgeCCA.SphericalDesign.normalizedGaussianSymmetric_isHermitian
+#check @RidgeCCA.SphericalDesign.shiftedFeatureProjection_isSelfAdjoint
+#check @RidgeCCA.SphericalDesign.shiftedDifferencePolynomial_isSelfAdjoint
+#check @RidgeCCA.SphericalDesign.shiftedScalarPolynomial_isSelfAdjoint
+#check @RidgeCCA.SphericalDesign.shiftedPositivePolynomial_isSelfAdjoint
+#check @RidgeCCA.SphericalDesign.shiftedGOETuple_selfAdjoint
+#check @RidgeCCA.SphericalDesign.shiftedDifferencePolynomial_eval
+#check @RidgeCCA.SphericalDesign.shiftedScalarPolynomial_eval
+#check @RidgeCCA.SphericalDesign.shiftedPositivePolynomial_eval
+#check @RidgeCCA.SphericalDesign.shiftedPositivePolynomial_pow_eval
+#check @RidgeCCA.SphericalDesign.GaussianAmbientTranslatedLimits.shiftedPencilMoments
+#check @RidgeCCA.SphericalDesign.momentRoots_tendsto_of_upper_support
+#check @RidgeCCA.SphericalDesign.faithfulState_momentRoots_tendsto
+#check @RidgeCCA.SphericalDesign.corner_translate_nonneg
+#check @RidgeCCA.SphericalDesign.realPart_faithfulState
+#check @RidgeCCA.SphericalDesign.FanSunWangGOEPolynomialConvergence.shiftedTuple
+#check @RidgeCCA.SphericalDesign.FanSunWangGOEPolynomialConvergence.ambientTranslatedLimits
+#check @RidgeCCA.SphericalDesign.gaussian_paired_noise_upper_edge_of_fanSunWang
+#check @RidgeCCA.SphericalDesign.gaussian_paired_exterior_limits_of_fanSunWang
+#print axioms RidgeCCA.SphericalDesign.complexNoiseBlock_continuous
+#print axioms RidgeCCA.SphericalDesign.complexNoiseBlock_matrix
+#print axioms RidgeCCA.SphericalDesign.shiftedBlockCoefficient_tendsto
+#print axioms RidgeCCA.SphericalDesign.shiftedBlockCoefficient_selfAdjoint
+#print axioms RidgeCCA.SphericalDesign.normalizedGaussianSymmetric_isHermitian
+#print axioms RidgeCCA.SphericalDesign.shiftedFeatureProjection_isSelfAdjoint
+#print axioms RidgeCCA.SphericalDesign.shiftedDifferencePolynomial_isSelfAdjoint
+#print axioms RidgeCCA.SphericalDesign.shiftedScalarPolynomial_isSelfAdjoint
+#print axioms RidgeCCA.SphericalDesign.shiftedPositivePolynomial_isSelfAdjoint
+#print axioms RidgeCCA.SphericalDesign.shiftedGOETuple_selfAdjoint
+#print axioms RidgeCCA.SphericalDesign.shiftedDifferencePolynomial_eval
+#print axioms RidgeCCA.SphericalDesign.shiftedScalarPolynomial_eval
+#print axioms RidgeCCA.SphericalDesign.shiftedPositivePolynomial_eval
+#print axioms RidgeCCA.SphericalDesign.shiftedPositivePolynomial_pow_eval
+#print axioms RidgeCCA.SphericalDesign.GaussianAmbientTranslatedLimits.shiftedPencilMoments
+#print axioms RidgeCCA.SphericalDesign.momentRoots_tendsto_of_upper_support
+#print axioms RidgeCCA.SphericalDesign.faithfulState_momentRoots_tendsto
+#print axioms RidgeCCA.SphericalDesign.corner_translate_nonneg
+#print axioms RidgeCCA.SphericalDesign.realPart_faithfulState
+#print axioms RidgeCCA.SphericalDesign.FanSunWangGOEPolynomialConvergence.shiftedTuple
+#print axioms RidgeCCA.SphericalDesign.FanSunWangGOEPolynomialConvergence.ambientTranslatedLimits
+#print axioms RidgeCCA.SphericalDesign.gaussian_paired_noise_upper_edge_of_fanSunWang
+#print axioms RidgeCCA.SphericalDesign.gaussian_paired_exterior_limits_of_fanSunWang
+
+#check @RidgeCCA.SphericalDesign.exteriorScalarInverse_at_scalarSpectral
+#check @RidgeCCA.SphericalDesign.sphericalPath_exterior_witness
+#check @RidgeCCA.SphericalDesign.positive_gap_of_exterior_schur_neg
+#check @RidgeCCA.compact_separation_of_local_gap
+#check @RidgeCCA.SphericalPath.uniform_separation_of_local_gap
+#check @RidgeCCA.SphericalPath.gaussian_uniform_separation_of_fanSunWang
+#print axioms RidgeCCA.SphericalDesign.exteriorScalarInverse_at_scalarSpectral
+#print axioms RidgeCCA.SphericalDesign.sphericalPath_exterior_witness
+#print axioms RidgeCCA.SphericalDesign.positive_gap_of_exterior_schur_neg
+#print axioms RidgeCCA.compact_separation_of_local_gap
+#print axioms RidgeCCA.SphericalPath.uniform_separation_of_local_gap
+#print axioms RidgeCCA.SphericalPath.gaussian_uniform_separation_of_fanSunWang
+
+#check @RidgeCCA.SphericalPath.model_covariance_bounds
+#check @RidgeCCA.SphericalPath.model_marginals
+#check @RidgeCCA.SphericalPath.path_penalty_bounds
+#check @RidgeCCA.SphericalPath.total_dimension_bound
+#check @RidgeCCA.SphericalPath.pencil_dimension
+#check @RidgeCCA.finiteGrid_criterion_tuning
+#check @RidgeCCA.SphericalPath.gaussian_uniform_consistency_of_fanSunWang
+#check @RidgeCCA.SphericalPath.gaussian_path_tuning_of_fanSunWang
+#check @RidgeCCA.SphericalPath.gaussian_finite_grid_tuning_of_fanSunWang
+#print axioms RidgeCCA.SphericalPath.model_covariance_bounds
+#print axioms RidgeCCA.SphericalPath.model_marginals
+#print axioms RidgeCCA.SphericalPath.path_penalty_bounds
+#print axioms RidgeCCA.SphericalPath.total_dimension_bound
+#print axioms RidgeCCA.SphericalPath.pencil_dimension
+#print axioms RidgeCCA.finiteGrid_criterion_tuning
+#print axioms RidgeCCA.SphericalPath.gaussian_uniform_consistency_of_fanSunWang
+#print axioms RidgeCCA.SphericalPath.gaussian_path_tuning_of_fanSunWang
+#print axioms RidgeCCA.SphericalPath.gaussian_finite_grid_tuning_of_fanSunWang
+
+#check @RidgeCCA.posteriorOracleMatrix_isHermitian
+#check @RidgeCCA.posteriorSecondMoment_quadratic
+#check @RidgeCCA.posteriorSecondMoment_left
+#check @RidgeCCA.posteriorSecondMoment_right
+#check @RidgeCCA.posterior_quadratic_le_of_full_gap
+#check @RidgeCCA.posterior_quadratic_le_of_distinguished
+#check @RidgeCCA.posteriorUtility_le_optimal
+#check @RidgeCCA.posteriorUtility_projection_bound
+#check @RidgeCCA.posteriorUtility_distinguished_bound
+#check @RidgeCCA.posteriorUtility_all_separated_bound
+#check @RidgeCCA.posterior_conditional_distinguished
+#check @RidgeCCA.posterior_conditional_full_gap
+#check @RidgeCCA.randomized_posteriorUtility_le_optimal
+#print axioms RidgeCCA.posteriorOracleMatrix_isHermitian
+#print axioms RidgeCCA.posteriorSecondMoment_quadratic
+#print axioms RidgeCCA.posteriorSecondMoment_left
+#print axioms RidgeCCA.posteriorSecondMoment_right
+#print axioms RidgeCCA.posterior_quadratic_le_of_full_gap
+#print axioms RidgeCCA.posterior_quadratic_le_of_distinguished
+#print axioms RidgeCCA.posteriorUtility_le_optimal
+#print axioms RidgeCCA.posteriorUtility_projection_bound
+#print axioms RidgeCCA.posteriorUtility_distinguished_bound
+#print axioms RidgeCCA.posteriorUtility_all_separated_bound
+#print axioms RidgeCCA.posterior_conditional_distinguished
+#print axioms RidgeCCA.posterior_conditional_full_gap
+#print axioms RidgeCCA.randomized_posteriorUtility_le_optimal
+
+#check @RidgeCCA.posterior_cross_norm_le_one
+#check @RidgeCCA.posterior_cross_block_norm_le_two
+#check @RidgeCCA.posteriorRadial_bounded
+#check @RidgeCCA.posteriorRadial_measurable
+#check @RidgeCCA.posteriorRadial_memLp
+#check @RidgeCCA.posteriorRadial_sq_sum_integrable
+#check @RidgeCCA.posteriorRadialMoment_norm_le
+#check @RidgeCCA.posterior_residual_bound_of_matrix_identity
+#print axioms RidgeCCA.posterior_cross_norm_le_one
+#print axioms RidgeCCA.posterior_cross_block_norm_le_two
+#print axioms RidgeCCA.posteriorRadial_bounded
+#print axioms RidgeCCA.posteriorRadial_measurable
+#print axioms RidgeCCA.posteriorRadial_memLp
+#print axioms RidgeCCA.posteriorRadial_sq_sum_integrable
+#print axioms RidgeCCA.posteriorRadialMoment_norm_le
+#print axioms RidgeCCA.posterior_residual_bound_of_matrix_identity
+
+#check @RidgeCCA.posterior_average_of_sampling_mean
+#check @RidgeCCA.integrable_sqrt_mean_le
+#check @RidgeCCA.posterior_mean_sqrt_le
+#check @RidgeCCA.mean_residual_le_of_posterior_bound
+#check @RidgeCCA.measurable_radial_squares
+#check @RidgeCCA.measurable_posterior_delta
+#check @RidgeCCA.posterior_spherical_covariance_posSemidef
+#check @RidgeCCA.posterior_gaussian_innovations
+#check @RidgeCCA.gaussian_innovation_product_sum_sq
+#check @RidgeCCA.gaussian_scaled_innovation_product_sum_sq
+#check @RidgeCCA.empirical_radial_innovation_products
+#check @RidgeCCA.gaussian_radial_second_moments
+#check @RidgeCCA.measurable_spherical_sample_law
+#check @RidgeCCA.sphericalSamplingKernel_apply
+#check @RidgeCCA.sphericalSamplingKernel_rows
+#check @RidgeCCA.spherical_joint_radial_second_moments
+#check @RidgeCCA.spherical_mean_posterior_radial_error_le
+#check @RidgeCCA.spherical_mean_posterior_residual_le
+#print axioms RidgeCCA.posterior_average_of_sampling_mean
+#print axioms RidgeCCA.integrable_sqrt_mean_le
+#print axioms RidgeCCA.posterior_mean_sqrt_le
+#print axioms RidgeCCA.mean_residual_le_of_posterior_bound
+#print axioms RidgeCCA.measurable_radial_squares
+#print axioms RidgeCCA.measurable_posterior_delta
+#print axioms RidgeCCA.posterior_spherical_covariance_posSemidef
+#print axioms RidgeCCA.posterior_gaussian_innovations
+#print axioms RidgeCCA.gaussian_innovation_product_sum_sq
+#print axioms RidgeCCA.gaussian_scaled_innovation_product_sum_sq
+#print axioms RidgeCCA.empirical_radial_innovation_products
+#print axioms RidgeCCA.gaussian_radial_second_moments
+#print axioms RidgeCCA.measurable_spherical_sample_law
+#print axioms RidgeCCA.sphericalSamplingKernel_apply
+#print axioms RidgeCCA.sphericalSamplingKernel_rows
+#print axioms RidgeCCA.spherical_joint_radial_second_moments
+#print axioms RidgeCCA.spherical_mean_posterior_radial_error_le
+#print axioms RidgeCCA.spherical_mean_posterior_residual_le
+
+#check @RidgeCCA.sphereLaw_map_isometry
+#check @RidgeCCA.uniformSphere_coordinate_ibp
+#check @RidgeCCA.posteriorInteractionMatrix_isHermitian
+#check @RidgeCCA.posterior_matrix_identity_of_coordinate_equations
+#check @RidgeCCA.tiltedSpherePosterior_probability
+#check @RidgeCCA.tiltedSphere_integral_left
+#check @RidgeCCA.tiltedSphere_integral_right
+#check @RidgeCCA.tiltedSphere_coordinate_ibp_left
+#check @RidgeCCA.tiltedSphere_coordinate_ibp_right
+#check @RidgeCCA.posteriorJoined_coordinate_contDiff
+#check @RidgeCCA.posteriorLogTilt_contDiff
+#check @RidgeCCA.posteriorLogTilt_tangent_left
+#check @RidgeCCA.posteriorLogTilt_tangent_right
+#check @RidgeCCA.sphericalPosterior_coordinate_ibp_left
+#check @RidgeCCA.sphericalPosterior_coordinate_ibp_right
+#check @RidgeCCA.sphericalPosterior_coordinate_equations
+#check @RidgeCCA.sphericalPosterior_matrix_identity
+#check @RidgeCCA.sphericalPosterior_matrix_identity_blocks
+#check @RidgeCCA.sphericalSample_posterior_matrix_identity
+#print axioms RidgeCCA.sphereLaw_map_isometry
+#print axioms RidgeCCA.uniformSphere_coordinate_ibp
+#print axioms RidgeCCA.posteriorInteractionMatrix_isHermitian
+#print axioms RidgeCCA.posterior_matrix_identity_of_coordinate_equations
+#print axioms RidgeCCA.tiltedSpherePosterior_probability
+#print axioms RidgeCCA.tiltedSphere_integral_left
+#print axioms RidgeCCA.tiltedSphere_integral_right
+#print axioms RidgeCCA.tiltedSphere_coordinate_ibp_left
+#print axioms RidgeCCA.tiltedSphere_coordinate_ibp_right
+#print axioms RidgeCCA.posteriorJoined_coordinate_contDiff
+#print axioms RidgeCCA.posteriorLogTilt_contDiff
+#print axioms RidgeCCA.posteriorLogTilt_tangent_left
+#print axioms RidgeCCA.posteriorLogTilt_tangent_right
+#print axioms RidgeCCA.sphericalPosterior_coordinate_ibp_left
+#print axioms RidgeCCA.sphericalPosterior_coordinate_ibp_right
+#print axioms RidgeCCA.sphericalPosterior_coordinate_equations
+#print axioms RidgeCCA.sphericalPosterior_matrix_identity
+#print axioms RidgeCCA.sphericalPosterior_matrix_identity_blocks
+#print axioms RidgeCCA.sphericalSample_posterior_matrix_identity
+
+-- Appendix A.1, the Gaussian likelihood, Bayes formula and the mean residual.
+#check @RidgeCCA.pi_withDensity_product
+#check @RidgeCCA.gram_block_score
+#check @RidgeCCA.spherical_covariance_det
+#check @RidgeCCA.spherical_covariance_posDef
+#check @RidgeCCA.spherical_precision_quadratic
+#check @RidgeCCA.gaussian_covariance_likelihood
+#check @RidgeCCA.spherical_row_likelihood
+#check @RidgeCCA.posteriorLogTilt_empiricalGram
+#check @RidgeCCA.measurable_spherical_sample_logTilt
+#check @RidgeCCA.sphericalSamplingKernel_withDensity
+#check @RidgeCCA.posterior_eq_tilted_of_sampling_density
+#check @RidgeCCA.spherical_condKernel_eq_quadratic_posterior
+#check @RidgeCCA.spherical_condKernel_matrix_identity
+#check @RidgeCCA.spherical_gaussian_mean_posterior_residual_le
+#print axioms RidgeCCA.pi_withDensity_product
+#print axioms RidgeCCA.gram_block_score
+#print axioms RidgeCCA.spherical_covariance_det
+#print axioms RidgeCCA.spherical_covariance_posDef
+#print axioms RidgeCCA.spherical_precision_quadratic
+#print axioms RidgeCCA.gaussian_covariance_likelihood
+#print axioms RidgeCCA.spherical_row_likelihood
+#print axioms RidgeCCA.posteriorLogTilt_empiricalGram
+#print axioms RidgeCCA.measurable_spherical_sample_logTilt
+#print axioms RidgeCCA.sphericalSamplingKernel_withDensity
+#print axioms RidgeCCA.posterior_eq_tilted_of_sampling_density
+#print axioms RidgeCCA.spherical_condKernel_eq_quadratic_posterior
+#print axioms RidgeCCA.spherical_condKernel_matrix_identity
+#print axioms RidgeCCA.spherical_gaussian_mean_posterior_residual_le
+
+-- Appendix A.1, the oracle ridge pencil and the common penalty shift.
+#check @RidgeCCA.oracleRidgePenalty
+#check @RidgeCCA.oracle_ridge_pencil_identity
+#check @RidgeCCA.sample_oracle_ridge_pencil_identity
+#check @RidgeCCA.posterior_shifted_ridge_identity
+#check @RidgeCCA.posterior_eigenpair_iff_shifted_ridge_equation
+#check @RidgeCCA.isRidgeRoot_of_posterior_eigenpair
+#check @RidgeCCA.shifted_oracle_penalties_pos_iff
+#print axioms RidgeCCA.oracle_ridge_pencil_identity
+#print axioms RidgeCCA.sample_oracle_ridge_pencil_identity
+#print axioms RidgeCCA.posterior_shifted_ridge_identity
+#print axioms RidgeCCA.posterior_eigenpair_iff_shifted_ridge_equation
+#print axioms RidgeCCA.isRidgeRoot_of_posterior_eigenpair
+#print axioms RidgeCCA.shifted_oracle_penalties_pos_iff
+
+-- Appendix A.1, the leading shifted ridge root at a smallest posterior eigenvalue.
+#check @RidgeCCA.pencil_eigenvalue_le_of_posSemidef
+#check @RidgeCCA.isGreatest_pencil_eigenvalue_of_posSemidef
+#check @RidgeCCA.OrderedPencilBasis.leading_root_eq_of_posSemidef
+#check @RidgeCCA.isLeast_spectrum_last_eigenvalue
+#check @RidgeCCA.shifted_leading_ridge_root_of_least_posterior_eigenvalue
+#check @RidgeCCA.empirical_shifted_leading_ridge_root
+#print axioms RidgeCCA.pencil_eigenvalue_le_of_posSemidef
+#print axioms RidgeCCA.isGreatest_pencil_eigenvalue_of_posSemidef
+#print axioms RidgeCCA.OrderedPencilBasis.leading_root_eq_of_posSemidef
+#print axioms RidgeCCA.isLeast_spectrum_last_eigenvalue
+#print axioms RidgeCCA.shifted_leading_ridge_root_of_least_posterior_eigenvalue
+#print axioms RidgeCCA.empirical_shifted_leading_ridge_root
+
+-- Appendix A.1, the gap to the second shifted ridge root.
+#check @RidgeCCA.exists_least_eigenvector_gap
+#check @RidgeCCA.OrderedPencilBasis.second_root_le_of_orthogonal
+#check @RidgeCCA.rayleighQuotient_le_of_shifted_form_lower_bound
+#check @RidgeCCA.shifted_second_ridge_root_le_of_posterior_gap
+#check @RidgeCCA.empirical_shifted_ridge_root_gap
+#print axioms RidgeCCA.exists_least_eigenvector_gap
+#print axioms RidgeCCA.OrderedPencilBasis.second_root_le_of_orthogonal
+#print axioms RidgeCCA.rayleighQuotient_le_of_shifted_form_lower_bound
+#print axioms RidgeCCA.shifted_second_ridge_root_le_of_posterior_gap
+#print axioms RidgeCCA.empirical_shifted_ridge_root_gap
+
+-- Appendix A.1, removing the common penalty shift.
+#check @RidgeCCA.sign_distance_le_of_outer_bound
+#check @RidgeCCA.commonSignDirectionsWithin_of_outer_bound
+#check @RidgeCCA.commonShift_directions_bound
+#check @RidgeCCA.exists_commonShift_normalizedDirections_bound
+#check @RidgeCCA.empirical_oracle_commonShift_directions
+#check @RidgeCCA.commonShift_normalizedDirections_isBigO
+#print axioms RidgeCCA.sign_distance_le_of_outer_bound
+#print axioms RidgeCCA.commonSignDirectionsWithin_of_outer_bound
+#print axioms RidgeCCA.commonShift_directions_bound
+#print axioms RidgeCCA.exists_commonShift_normalizedDirections_bound
+#print axioms RidgeCCA.empirical_oracle_commonShift_directions
+#print axioms RidgeCCA.commonShift_normalizedDirections_isBigO
+
+-- Appendix A.1, identifying the normalized least posterior eigenvector.
+#check @RidgeCCA.OrderedPencilBasis.exists_nonzero_smul_leading_of_eigen
+#check @RidgeCCA.normalizeBlocks_smul_eq_or_neg
+#check @RidgeCCA.hasUnitBlocks_of_ridge_eigenvector
+#check @RidgeCCA.least_posterior_eigenvector_shifted_direction
+#check @RidgeCCA.empirical_oracle_directions_of_least_posterior_eigenvector
+#print axioms RidgeCCA.OrderedPencilBasis.exists_nonzero_smul_leading_of_eigen
+#print axioms RidgeCCA.normalizeBlocks_smul_eq_or_neg
+#print axioms RidgeCCA.hasUnitBlocks_of_ridge_eigenvector
+#print axioms RidgeCCA.least_posterior_eigenvector_shifted_direction
+#print axioms RidgeCCA.empirical_oracle_directions_of_least_posterior_eigenvector
+
+-- Appendix A.1, conditional regret of the original oracle fit.
+#check @RidgeCCA.posteriorUtility_neg_left
+#check @RidgeCCA.posteriorUtility_neg_right
+#check @RidgeCCA.posteriorUtility_neg_neg
+#check @RidgeCCA.posteriorUtility_abs_sub_le
+#check @RidgeCCA.posteriorUtility_abs_sub_le_sign
+#check @RidgeCCA.normalizedBlocksWithin_sum_distances
+#check @RidgeCCA.posterior_regret_le_block_distances
+#check @RidgeCCA.posterior_regret_of_normalizedBlocksWithin
+#check @RidgeCCA.second_eigenvalue_ge_of_small_oracle_shift
+#check @RidgeCCA.spherical_gaussian_oracle_conditional_regret
+#print axioms RidgeCCA.posteriorUtility_neg_left
+#print axioms RidgeCCA.posteriorUtility_neg_right
+#print axioms RidgeCCA.posteriorUtility_neg_neg
+#print axioms RidgeCCA.posteriorUtility_abs_sub_le
+#print axioms RidgeCCA.posteriorUtility_abs_sub_le_sign
+#print axioms RidgeCCA.normalizedBlocksWithin_sum_distances
+#print axioms RidgeCCA.posterior_regret_le_block_distances
+#print axioms RidgeCCA.posterior_regret_of_normalizedBlocksWithin
+#print axioms RidgeCCA.second_eigenvalue_ge_of_small_oracle_shift
+#print axioms RidgeCCA.spherical_gaussian_oracle_conditional_regret
+
+-- Appendix A.1, expected posterior regret at the original oracle penalties.
+#check @RidgeCCA.bounded_regret_mean_of_good_events
+#check @RidgeCCA.sphericalPosteriorResidual_nonneg
+#check @RidgeCCA.integrable_sphericalPosteriorResidual
+#check @RidgeCCA.spherical_gaussian_mean_residual_tendsto_zero
+#check @RidgeCCA.sphericalOracleRegret_mem_Icc
+#check @RidgeCCA.measurable_sphericalOracleRegret
+#check @RidgeCCA.spherical_gaussian_expected_oracle_regret_tendsto_zero
+#print axioms RidgeCCA.bounded_regret_mean_of_good_events
+#print axioms RidgeCCA.sphericalPosteriorResidual_nonneg
+#print axioms RidgeCCA.integrable_sphericalPosteriorResidual
+#print axioms RidgeCCA.spherical_gaussian_mean_residual_tendsto_zero
+#print axioms RidgeCCA.sphericalOracleRegret_mem_Icc
+#print axioms RidgeCCA.measurable_sphericalOracleRegret
+#print axioms RidgeCCA.spherical_gaussian_expected_oracle_regret_tendsto_zero
+
+-- Appendix A.1, rank-one Schur limit and the posterior eigengap.
+#check @RidgeCCA.signalSchurFactor_comparison
+#check @RidgeCCA.rankOne_two_eigenvalues
+#check @RidgeCCA.rankOne_block_kernel_gap
+#check @RidgeCCA.schur_congruence_low_eigenvalues
+#check @RidgeCCA.schur_eigenvalue_limits_of_comparison
+#check @RidgeCCA.signalSchurNormLimit_of_entries
+#check @RidgeCCA.orthogonalCoordinates_isHermitian
+#check @RidgeCCA.eigenvalues₀_orthogonalCoordinates
+#check @RidgeCCA.low_eigenvalues_of_rankOne_schur
+#check @RidgeCCA.spherical_posterior_gap_of_rankOne_schur
+#print axioms RidgeCCA.signalSchurFactor_comparison
+#print axioms RidgeCCA.rankOne_two_eigenvalues
+#print axioms RidgeCCA.rankOne_block_kernel_gap
+#print axioms RidgeCCA.schur_congruence_low_eigenvalues
+#print axioms RidgeCCA.schur_eigenvalue_limits_of_comparison
+#print axioms RidgeCCA.signalSchurNormLimit_of_entries
+#print axioms RidgeCCA.orthogonalCoordinates_isHermitian
+#print axioms RidgeCCA.eigenvalues₀_orthogonalCoordinates
+#print axioms RidgeCCA.low_eigenvalues_of_rankOne_schur
+#print axioms RidgeCCA.spherical_posterior_gap_of_rankOne_schur
+
+-- Appendix A.1, the informative overlap equations and the signal Schur matrix.
+#check @RidgeCCA.two_rankOne_of_kernel_trace
+#check @RidgeCCA.exists_informative_overlaps
+#check @RidgeCCA.informative_overlaps_unique
+#check @RidgeCCA.oraclePlantedSchur_mulVec_overlaps
+#check @RidgeCCA.oraclePlantedSchur_trace_pos
+#check @RidgeCCA.oraclePlantedSchur_zero_posDef
+#check @RidgeCCA.oraclePlantedSchur_of_interior_overlaps
+#check @RidgeCCA.interior_overlaps_iff_above_threshold
+#check @RidgeCCA.existsUnique_overlap_schur_above_threshold
+#check @RidgeCCA.spherical_posterior_gap_of_overlap_equations
+#print axioms RidgeCCA.two_rankOne_of_kernel_trace
+#print axioms RidgeCCA.exists_informative_overlaps
+#print axioms RidgeCCA.informative_overlaps_unique
+#print axioms RidgeCCA.oraclePlantedSchur_mulVec_overlaps
+#print axioms RidgeCCA.oraclePlantedSchur_trace_pos
+#print axioms RidgeCCA.oraclePlantedSchur_zero_posDef
+#print axioms RidgeCCA.oraclePlantedSchur_of_interior_overlaps
+#print axioms RidgeCCA.interior_overlaps_iff_above_threshold
+#print axioms RidgeCCA.existsUnique_overlap_schur_above_threshold
+#print axioms RidgeCCA.spherical_posterior_gap_of_overlap_equations
+
+-- Appendix A.1, conditioning on the bulk and restoring the two signal columns.
+#check @RidgeCCA.signalSchurComplement_smul
+#check @RidgeCCA.sphericalPosteriorSignalBlocks_eq_scaled_shifted
+#check @RidgeCCA.sphericalPosteriorSchur_eq_scaled_shifted
+#check @RidgeCCA.SphericalDesign.RestoredPencil.posterior_bulk_eq_scaled_shifted
+#check @RidgeCCA.SphericalDesign.PairedBulkRestoration.posterior_bulk_gap_transfer
+#check @RidgeCCA.SphericalDesign.RestoredPencil.posterior_schur_entry
+#check @RidgeCCA.SphericalDesign.PairedBulkRestoration.schur_centered_vanishes
+#check @RidgeCCA.SphericalDesign.effectiveBlock_bound_of_inverse
+#check @RidgeCCA.SphericalDesign.PairedBulkRestoration.effective_blocks_on_bulk_gap
+#check @RidgeCCA.oraclePosteriorTraceMatrix_transpose
+#check @RidgeCCA.oraclePosteriorTraceMatrix_entries
+#check @RidgeCCA.oraclePlantedSchur_eq_trace_mean
+#check @RidgeCCA.oracle_scaled_signalPenalty
+#check @RidgeCCA.SphericalDesign.effectiveBlock_trace_swap
+#check @RidgeCCA.SphericalDesign.effectiveBlock_trace_limits_of_upper
+#check @RidgeCCA.SphericalDesign.PairedBulkRestoration.posterior_schur_entries_of_trace_limits
+#check @RidgeCCA.SphericalDesign.gaussian_posterior_schur_limit_of_bulk_traces
+#check @RidgeCCA.SphericalDesign.PairedBulkRestoration.posterior_gap_of_bulk_traces
+#check @RidgeCCA.SphericalDesign.oracle_scaled_dysonTraceMatrix
+#print axioms RidgeCCA.signalSchurComplement_smul
+#print axioms RidgeCCA.sphericalPosteriorSignalBlocks_eq_scaled_shifted
+#print axioms RidgeCCA.sphericalPosteriorSchur_eq_scaled_shifted
+#print axioms RidgeCCA.SphericalDesign.RestoredPencil.posterior_bulk_eq_scaled_shifted
+#print axioms RidgeCCA.SphericalDesign.PairedBulkRestoration.posterior_bulk_gap_transfer
+#print axioms RidgeCCA.SphericalDesign.RestoredPencil.posterior_schur_entry
+#print axioms RidgeCCA.SphericalDesign.PairedBulkRestoration.schur_centered_vanishes
+#print axioms RidgeCCA.SphericalDesign.effectiveBlock_bound_of_inverse
+#print axioms RidgeCCA.SphericalDesign.PairedBulkRestoration.effective_blocks_on_bulk_gap
+#print axioms RidgeCCA.oraclePosteriorTraceMatrix_transpose
+#print axioms RidgeCCA.oraclePosteriorTraceMatrix_entries
+#print axioms RidgeCCA.oraclePlantedSchur_eq_trace_mean
+#print axioms RidgeCCA.oracle_scaled_signalPenalty
+#print axioms RidgeCCA.SphericalDesign.effectiveBlock_trace_swap
+#print axioms RidgeCCA.SphericalDesign.effectiveBlock_trace_limits_of_upper
+#print axioms RidgeCCA.SphericalDesign.PairedBulkRestoration.posterior_schur_entries_of_trace_limits
+#print axioms RidgeCCA.SphericalDesign.gaussian_posterior_schur_limit_of_bulk_traces
+#print axioms RidgeCCA.SphericalDesign.PairedBulkRestoration.posterior_gap_of_bulk_traces
+#print axioms RidgeCCA.SphericalDesign.oracle_scaled_dysonTraceMatrix
+
+-- Appendices A.1 and C, the exterior branch at the limiting oracle penalties.
+#check @RidgeCCA.SphericalDesign.oracle_overlap_bulk_dyson
+#check @RidgeCCA.SphericalDesign.oracle_overlap_scalar_solution
+#check @RidgeCCA.SphericalDesign.oracle_zero_slope
+#check @RidgeCCA.SphericalDesign.oracle_informative_before_stationary
+#check @RidgeCCA.SphericalDesign.oracle_subcritical_exterior
+#check @RidgeCCA.SphericalDesign.oracle_informative_exterior
+#check @RidgeCCA.SphericalDesign.oracle_critical_edge
+#check @RidgeCCA.SphericalDesign.oracle_edge_lt_signal_iff
+#check @RidgeCCA.SphericalDesign.gaussian_fixed_oracle_bulk_limits
+#print axioms RidgeCCA.SphericalDesign.oracle_overlap_bulk_dyson
+#print axioms RidgeCCA.SphericalDesign.oracle_overlap_scalar_solution
+#print axioms RidgeCCA.SphericalDesign.oracle_zero_slope
+#print axioms RidgeCCA.SphericalDesign.oracle_informative_before_stationary
+#print axioms RidgeCCA.SphericalDesign.oracle_subcritical_exterior
+#print axioms RidgeCCA.SphericalDesign.oracle_informative_exterior
+#print axioms RidgeCCA.SphericalDesign.oracle_critical_edge
+#print axioms RidgeCCA.SphericalDesign.oracle_edge_lt_signal_iff
+#print axioms RidgeCCA.SphericalDesign.gaussian_fixed_oracle_bulk_limits
+
+-- Appendix A.1, bulk gap and trace limits at the finite-sample oracle penalties.
+#check @RidgeCCA.SphericalDesign.bulk_oracle_penalty_resolvent
+#check @RidgeCCA.SphericalDesign.bulk_oracle_penalty_exterior
+#check @RidgeCCA.SphericalDesign.bulkResolventTraces_penalty_dist_le
+#check @RidgeCCA.SphericalDesign.effectiveBlock_penalty_trace_le
+#check @RidgeCCA.SphericalDesign.PairedBulkRestoration.finite_oracle_bulk_limits
+#check @RidgeCCA.SphericalDesign.PairedBulkRestoration.finite_oracle_root_margin
+#check @RidgeCCA.SphericalDesign.PairedBulkRestoration.posterior_bulk_gap_and_marginals
+#check @RidgeCCA.SphericalDesign.gaussian_finite_oracle_bulk_limits
+#print axioms RidgeCCA.SphericalDesign.bulk_oracle_penalty_resolvent
+#print axioms RidgeCCA.SphericalDesign.bulk_oracle_penalty_exterior
+#print axioms RidgeCCA.SphericalDesign.bulkResolventTraces_penalty_dist_le
+#print axioms RidgeCCA.SphericalDesign.effectiveBlock_penalty_trace_le
+#print axioms RidgeCCA.SphericalDesign.PairedBulkRestoration.finite_oracle_bulk_limits
+#print axioms RidgeCCA.SphericalDesign.PairedBulkRestoration.finite_oracle_root_margin
+#print axioms RidgeCCA.SphericalDesign.PairedBulkRestoration.posterior_bulk_gap_and_marginals
+#print axioms RidgeCCA.SphericalDesign.gaussian_finite_oracle_bulk_limits
+
+-- Appendix A.1, Gaussian coupling and supercritical posterior eigenvalues.
+#check @RidgeCCA.SphericalDesign.posterior_coupling_norm_le
+#check @RidgeCCA.SphericalDesign.gaussian_posterior_coupling_bound
+#check @RidgeCCA.SphericalDesign.gaussian_supercritical_posterior_eigenvalues
+#print axioms RidgeCCA.SphericalDesign.posterior_coupling_norm_le
+#print axioms RidgeCCA.SphericalDesign.gaussian_posterior_coupling_bound
+#print axioms RidgeCCA.SphericalDesign.gaussian_supercritical_posterior_eigenvalues
+
+-- Appendix A.1, subcritical posterior spectrum.
+#check @RidgeCCA.eigenvalues_of_positive_schur
+#check @RidgeCCA.spherical_posterior_floor_of_positive_schur
+#check @RidgeCCA.oraclePlantedSchur_zero_floor
+#check @RidgeCCA.sphericalPosteriorLowEigenvalues_zero
+#check @RidgeCCA.SphericalDesign.gaussian_subcritical_posterior_eigenvalue_floor
+#print axioms RidgeCCA.eigenvalues_of_positive_schur
+#print axioms RidgeCCA.spherical_posterior_floor_of_positive_schur
+#print axioms RidgeCCA.oraclePlantedSchur_zero_floor
+#print axioms RidgeCCA.sphericalPosteriorLowEigenvalues_zero
+#print axioms RidgeCCA.SphericalDesign.gaussian_subcritical_posterior_eigenvalue_floor
+
+-- Appendix A.1, rotational invariance and subcritical Bayes utility under the spherical prior.
+#check @RidgeCCA.sphericalActions_nonempty
+#check @RidgeCCA.sphericalUtility_le_one
+#check @RidgeCCA.measurable_sphericalOptimalUtility
+#check @RidgeCCA.sphericalAnalysisSample_false
+#check @RidgeCCA.measurable_sphericalAnalysisSample
+#check @RidgeCCA.continuous_orderedHermitianEigenvalue
+#check @RidgeCCA.measurable_sphericalPosteriorLowEigenvalues
+#check @RidgeCCA.measurableSet_spherical_lowEigenvalues_le
+#check @RidgeCCA.sphericalPosteriorLowEigenvalues_rotate
+#check @RidgeCCA.sphericalSamplingKernel_lowEigenvalues_event_eq
+#check @RidgeCCA.sphericalDataLaw_lowEigenvalues_event_eq
+#check @RidgeCCA.spherical_prior_subcritical_eigenvalue_floor
+#check @RidgeCCA.sphericalOptimalUtility_mem_Icc
+#check @RidgeCCA.sphericalOptimalUtility_le_residual_div
+#check @RidgeCCA.spherical_expected_optimal_utility_le
+#check @RidgeCCA.spherical_expected_optimal_utility_le_explicit
+#check @RidgeCCA.spherical_expected_optimal_utility_tendsto_zero_of_floor
+#check @RidgeCCA.sphericalDecisionValue_bounds
+#check @RidgeCCA.sphericalRuleUtility_le_posterior_value
+#check @RidgeCCA.sphericalRuleUtility_le_decisionValue
+#check @RidgeCCA.sphericalRandomizedRuleUtility_bounds
+#check @RidgeCCA.spherical_randomized_utility_tendsto_zero_of_optimal
+#check @RidgeCCA.spherical_subcritical_optimal_expected_utility
+#print axioms RidgeCCA.sphericalAnalysisSample_false
+#print axioms RidgeCCA.sphericalActions_nonempty
+#print axioms RidgeCCA.sphericalUtility_le_one
+#print axioms RidgeCCA.measurable_sphericalOptimalUtility
+#print axioms RidgeCCA.measurable_sphericalAnalysisSample
+#print axioms RidgeCCA.continuous_orderedHermitianEigenvalue
+#print axioms RidgeCCA.measurable_sphericalPosteriorLowEigenvalues
+#print axioms RidgeCCA.measurableSet_spherical_lowEigenvalues_le
+#print axioms RidgeCCA.sphericalPosteriorLowEigenvalues_rotate
+#print axioms RidgeCCA.sphericalSamplingKernel_lowEigenvalues_event_eq
+#print axioms RidgeCCA.sphericalDataLaw_lowEigenvalues_event_eq
+#print axioms RidgeCCA.spherical_prior_subcritical_eigenvalue_floor
+#print axioms RidgeCCA.sphericalOptimalUtility_mem_Icc
+#print axioms RidgeCCA.sphericalOptimalUtility_le_residual_div
+#print axioms RidgeCCA.spherical_expected_optimal_utility_le
+#print axioms RidgeCCA.spherical_expected_optimal_utility_le_explicit
+#print axioms RidgeCCA.spherical_expected_optimal_utility_tendsto_zero_of_floor
+#print axioms RidgeCCA.sphericalDecisionValue_bounds
+#print axioms RidgeCCA.sphericalRuleUtility_le_posterior_value
+#print axioms RidgeCCA.sphericalRuleUtility_le_decisionValue
+#print axioms RidgeCCA.sphericalRandomizedRuleUtility_bounds
+#print axioms RidgeCCA.spherical_randomized_utility_tendsto_zero_of_optimal
+#print axioms RidgeCCA.spherical_subcritical_optimal_expected_utility
+
+-- Appendix A.1, supercritical spectral isolation under the spherical prior.
+#check @RidgeCCA.spherical_prior_supercritical_posterior_eigenvalues
+#check @RidgeCCA.supercritical_joint_spectral_event
+#check @RidgeCCA.spherical_prior_supercritical_joint_spectral_event
+#print axioms RidgeCCA.spherical_prior_supercritical_posterior_eigenvalues
+#print axioms RidgeCCA.supercritical_joint_spectral_event
+#print axioms RidgeCCA.spherical_prior_supercritical_joint_spectral_event
+
+-- Appendix A.1, the supercritical Bayes comparison with known means.
+#check @RidgeCCA.SphericalDesign.covariance_norm_le_two
+#check @RidgeCCA.spherical_prior_gram_norm_tail
+#check @RidgeCCA.spherical_prior_gram_norm_bound
+#check @RidgeCCA.eventually_oracle_shifted_metric_bounds
+#check @RidgeCCA.measurable_sphericalOracleUnitAction
+#check @RidgeCCA.measurable_sphericalOracleUnitRegret
+#check @RidgeCCA.sphericalOracleUnitRegret_bounds
+#check @RidgeCCA.sphericalOracleUnitRegret_prob_tendsto_of_oracleRegret
+#check @RidgeCCA.sphericalOracleUnitRegret_mean_tendsto_of_oracleRegret
+#check @RidgeCCA.spherical_prior_supercritical_oracle_event
+#check @RidgeCCA.spherical_prior_supercritical_expected_oracle_regret
+#check @RidgeCCA.spherical_prior_supercritical_unit_oracle_regret
+#print axioms RidgeCCA.SphericalDesign.covariance_norm_le_two
+#print axioms RidgeCCA.spherical_prior_gram_norm_tail
+#print axioms RidgeCCA.spherical_prior_gram_norm_bound
+#print axioms RidgeCCA.eventually_oracle_shifted_metric_bounds
+#print axioms RidgeCCA.measurable_sphericalOracleUnitAction
+#print axioms RidgeCCA.measurable_sphericalOracleUnitRegret
+#print axioms RidgeCCA.sphericalOracleUnitRegret_bounds
+#print axioms RidgeCCA.sphericalOracleUnitRegret_prob_tendsto_of_oracleRegret
+#print axioms RidgeCCA.sphericalOracleUnitRegret_mean_tendsto_of_oracleRegret
+#print axioms RidgeCCA.spherical_prior_supercritical_oracle_event
+#print axioms RidgeCCA.spherical_prior_supercritical_expected_oracle_regret
+#print axioms RidgeCCA.spherical_prior_supercritical_unit_oracle_regret
+
+-- Appendix A.1, supercritical oracle regret given the centered observations.
+#check @RidgeCCA.sphericalOracleUnitAction_utility_eq_of_smul
+#check @RidgeCCA.fst_map_observation
+#check @RidgeCCA.posterior_disintegration_of_leftInverse
+#check @RidgeCCA.measurable_sphericalContrastRows
+#check @RidgeCCA.measurable_sphericalContrastReconstruction
+#check @RidgeCCA.IsCenteringContrast.spherical_centered_reconstruction
+#check @RidgeCCA.IsCenteringContrast.spherical_contrasts_reconstruction
+#check @RidgeCCA.IsCenteringContrast.spherical_contrasts_centered
+#check @RidgeCCA.IsCenteringContrast.spherical_sampling_contrasts
+#check @RidgeCCA.IsCenteringContrast.spherical_joint_contrasts
+#check @RidgeCCA.IsCenteringContrast.spherical_data_contrasts
+#check @RidgeCCA.spherical_centering_add_mean
+#check @RidgeCCA.spherical_centered_jointLaw_add_mean
+#check @RidgeCCA.spherical_centering_measurePreserving
+#check @RidgeCCA.sphericalCenteredPosterior_apply
+#check @RidgeCCA.IsCenteringContrast.spherical_centered_joint_eq
+#check @RidgeCCA.IsCenteringContrast.sphericalCenteredPosterior_disintegrates
+#check @RidgeCCA.IsCenteringContrast.sphericalCenteredPosterior_ae_eq
+#check @RidgeCCA.IsCenteringContrast.spherical_centered_condKernel_ae
+#check @RidgeCCA.IsCenteringContrast.oracle_gram_penalty_scale
+#check @RidgeCCA.IsCenteringContrast.exists_centered_oracle_basis
+#check @RidgeCCA.IsCenteringContrast.spherical_oracle_direction_centered_of_gap
+#check @RidgeCCA.IsCenteringContrast.spherical_oracle_utility_centered_of_gap
+#check @RidgeCCA.spherical_prior_supercritical_fit_gap
+#check @RidgeCCA.aspect_ratio_contrast_count
+#check @RidgeCCA.contrast_regret_tail_le
+#check @RidgeCCA.contrast_regret_mean_le
+#check @RidgeCCA.integrable_sphericalCenteredOracleRegret
+#check @RidgeCCA.IsCenteringContrast.spherical_centered_regret_eq_of_gap
+#check @RidgeCCA.spherical_centered_regret_comparison
+#check @RidgeCCA.sphericalCenteredOracleRegret_nonneg
+#check @RidgeCCA.spherical_prior_supercritical_centered_expected_oracle_regret
+#check @RidgeCCA.spherical_prior_supercritical_centered_regret_add_mean
+#print axioms RidgeCCA.sphericalOracleUnitAction_utility_eq_of_smul
+#print axioms RidgeCCA.fst_map_observation
+#print axioms RidgeCCA.posterior_disintegration_of_leftInverse
+#print axioms RidgeCCA.measurable_sphericalContrastRows
+#print axioms RidgeCCA.measurable_sphericalContrastReconstruction
+#print axioms RidgeCCA.IsCenteringContrast.spherical_centered_reconstruction
+#print axioms RidgeCCA.IsCenteringContrast.spherical_contrasts_reconstruction
+#print axioms RidgeCCA.IsCenteringContrast.spherical_contrasts_centered
+#print axioms RidgeCCA.IsCenteringContrast.spherical_sampling_contrasts
+#print axioms RidgeCCA.IsCenteringContrast.spherical_joint_contrasts
+#print axioms RidgeCCA.IsCenteringContrast.spherical_data_contrasts
+#print axioms RidgeCCA.spherical_centering_add_mean
+#print axioms RidgeCCA.spherical_centered_jointLaw_add_mean
+#print axioms RidgeCCA.spherical_centering_measurePreserving
+#print axioms RidgeCCA.sphericalCenteredPosterior_apply
+#print axioms RidgeCCA.IsCenteringContrast.spherical_centered_joint_eq
+#print axioms RidgeCCA.IsCenteringContrast.sphericalCenteredPosterior_disintegrates
+#print axioms RidgeCCA.IsCenteringContrast.sphericalCenteredPosterior_ae_eq
+#print axioms RidgeCCA.IsCenteringContrast.spherical_centered_condKernel_ae
+#print axioms RidgeCCA.IsCenteringContrast.oracle_gram_penalty_scale
+#print axioms RidgeCCA.IsCenteringContrast.exists_centered_oracle_basis
+#print axioms RidgeCCA.IsCenteringContrast.spherical_oracle_direction_centered_of_gap
+#print axioms RidgeCCA.IsCenteringContrast.spherical_oracle_utility_centered_of_gap
+#print axioms RidgeCCA.spherical_prior_supercritical_fit_gap
+#print axioms RidgeCCA.aspect_ratio_contrast_count
+#print axioms RidgeCCA.contrast_regret_tail_le
+#print axioms RidgeCCA.contrast_regret_mean_le
+#print axioms RidgeCCA.integrable_sphericalCenteredOracleRegret
+#print axioms RidgeCCA.IsCenteringContrast.spherical_centered_regret_eq_of_gap
+#print axioms RidgeCCA.spherical_centered_regret_comparison
+#print axioms RidgeCCA.sphericalCenteredOracleRegret_nonneg
+#print axioms RidgeCCA.spherical_prior_supercritical_centered_expected_oracle_regret
+#print axioms RidgeCCA.spherical_prior_supercritical_centered_regret_add_mean
+
+#check @RidgeCCA.contrast_regret_tendsto_of_bounds
+#check @RidgeCCA.integrable_sphericalCenteredNormalizedOracleRegret
+#check @RidgeCCA.IsCenteringContrast.spherical_centered_normalized_regret_eq_of_gap
+#check @RidgeCCA.spherical_prior_supercritical_centered_normalized_oracle_regret
+#check @RidgeCCA.spherical_prior_supercritical_centered_normalized_regret_add_mean
+#print axioms RidgeCCA.contrast_regret_tendsto_of_bounds
+#print axioms RidgeCCA.integrable_sphericalCenteredNormalizedOracleRegret
+#print axioms RidgeCCA.IsCenteringContrast.spherical_centered_normalized_regret_eq_of_gap
+#print axioms RidgeCCA.spherical_prior_supercritical_centered_normalized_oracle_regret
+#print axioms RidgeCCA.spherical_prior_supercritical_centered_normalized_regret_add_mean
+
+-- Appendix A.1. Weighted posterior second moments.
+#check @RidgeCCA.posteriorWeightTangent_eq_projected_gradients
+#check @RidgeCCA.continuous_posteriorWeightTangent
+#check @RidgeCCA.posteriorWeightTangent_one
+#check @RidgeCCA.posterior_weighted_coordinate_tangent_left
+#check @RidgeCCA.posterior_weighted_coordinate_tangent_right
+#check @RidgeCCA.sphericalPosterior_weighted_coordinate_equations
+#check @RidgeCCA.sphericalPosterior_weighted_matrix_identity
+#check @RidgeCCA.posteriorWeightedMatrixIdentity_one_iff
+#check @RidgeCCA.IsCenteringContrast.spherical_quadratic_posterior_eq
+#check @RidgeCCA.spherical_centered_condKernel_eq_quadratic_posterior
+#check @RidgeCCA.spherical_condKernel_weighted_matrix_identity
+#check @RidgeCCA.spherical_centered_condKernel_weighted_matrix_identity
+#print axioms RidgeCCA.posteriorWeightTangent_eq_projected_gradients
+#print axioms RidgeCCA.continuous_posteriorWeightTangent
+#print axioms RidgeCCA.posteriorWeightTangent_one
+#print axioms RidgeCCA.posterior_weighted_coordinate_tangent_left
+#print axioms RidgeCCA.posterior_weighted_coordinate_tangent_right
+#print axioms RidgeCCA.sphericalPosterior_weighted_coordinate_equations
+#print axioms RidgeCCA.sphericalPosterior_weighted_matrix_identity
+#print axioms RidgeCCA.posteriorWeightedMatrixIdentity_one_iff
+#print axioms RidgeCCA.IsCenteringContrast.spherical_quadratic_posterior_eq
+#print axioms RidgeCCA.spherical_centered_condKernel_eq_quadratic_posterior
+#print axioms RidgeCCA.spherical_condKernel_weighted_matrix_identity
+#print axioms RidgeCCA.spherical_centered_condKernel_weighted_matrix_identity
+
+-- Appendix A.1. Projected posterior traces and the overlap error bound.
+#check @RidgeCCA.PosteriorWeightedMatrixIdentity.projected_trace
+#check @RidgeCCA.projected_reduced_inverse_mul
+#check @RidgeCCA.weightedOverlapTraceBound_of_projection
+#check @RidgeCCA.PosteriorWeightedMatrixIdentity.oracle_trace_bounds
+#check @RidgeCCA.posteriorWeightedOffDiag_trace_abs_le
+#check @RidgeCCA.posteriorTangentMoment_trace_abs_le
+#check @RidgeCCA.posteriorWeightedRadialMoment_trace_abs_le
+#check @RidgeCCA.posteriorWeightedTraceError_abs_le
+#check @RidgeCCA.spherical_condKernel_weighted_overlap_estimates
+#check @RidgeCCA.spherical_centered_condKernel_weighted_overlap_estimates
+#check @RidgeCCA.posteriorReducedInverse_mul
+#check @RidgeCCA.posteriorReducedInverse_norm_le
+#check @RidgeCCA.posteriorTraceProjectionX_norm_le
+#check @RidgeCCA.posteriorTraceProjectionY_norm_le
+#check @RidgeCCA.posteriorTraceProjectionX_normalize_norm_le
+#check @RidgeCCA.posteriorTraceProjectionY_normalize_norm_le
+#check @RidgeCCA.posteriorTraceProjectionX_normalize_mulVec
+#check @RidgeCCA.posteriorTraceProjectionY_normalize_mulVec
+#check @RidgeCCA.posteriorTraceProjectionX_trace
+#check @RidgeCCA.posteriorTraceProjectionY_trace
+#print axioms RidgeCCA.PosteriorWeightedMatrixIdentity.projected_trace
+#print axioms RidgeCCA.projected_reduced_inverse_mul
+#print axioms RidgeCCA.weightedOverlapTraceBound_of_projection
+#print axioms RidgeCCA.PosteriorWeightedMatrixIdentity.oracle_trace_bounds
+#print axioms RidgeCCA.posteriorWeightedOffDiag_trace_abs_le
+#print axioms RidgeCCA.posteriorTangentMoment_trace_abs_le
+#print axioms RidgeCCA.posteriorWeightedRadialMoment_trace_abs_le
+#print axioms RidgeCCA.posteriorWeightedTraceError_abs_le
+#print axioms RidgeCCA.spherical_condKernel_weighted_overlap_estimates
+#print axioms RidgeCCA.spherical_centered_condKernel_weighted_overlap_estimates
+#print axioms RidgeCCA.posteriorReducedInverse_mul
+#print axioms RidgeCCA.posteriorReducedInverse_norm_le
+#print axioms RidgeCCA.posteriorTraceProjectionX_norm_le
+#print axioms RidgeCCA.posteriorTraceProjectionY_norm_le
+#print axioms RidgeCCA.posteriorTraceProjectionX_normalize_norm_le
+#print axioms RidgeCCA.posteriorTraceProjectionY_normalize_norm_le
+#print axioms RidgeCCA.posteriorTraceProjectionX_normalize_mulVec
+#print axioms RidgeCCA.posteriorTraceProjectionY_normalize_mulVec
+#print axioms RidgeCCA.posteriorTraceProjectionX_trace
+#print axioms RidgeCCA.posteriorTraceProjectionY_trace
+
+#check @RidgeCCA.posteriorLeastModeIndex_eigenvalue
+#check @RidgeCCA.posteriorLeastModeIndex_gap
+#check @RidgeCCA.PosteriorOracleTraceBounds.least_mode
+#print axioms RidgeCCA.posteriorLeastModeIndex_eigenvalue
+#print axioms RidgeCCA.posteriorLeastModeIndex_gap
+#print axioms RidgeCCA.PosteriorOracleTraceBounds.least_mode
+
+-- Appendix A.1. Limits of the projected inverse traces.
+#check @RidgeCCA.SphericalDesign.deletedInverseEmbedded_norm_le
+#check @RidgeCCA.SphericalDesign.deletedInverse_witness_tail_of_comparison
+#check @RidgeCCA.SphericalDesign.gaussian_deleted_inverse_bulk_limits
+#check @RidgeCCA.SphericalDesign.deletedInverse_reindex_norm_le
+#check @RidgeCCA.SphericalDesign.deletedInverse_signal_defect_rank
+#check @RidgeCCA.SphericalDesign.deletedInverseUnorder_traces
+#check @RidgeCCA.SphericalDesign.deletedInverse_frame_traces
+#check @RidgeCCA.SphericalDesign.RestoredPencil.rotation_frame
+#check @RidgeCCA.SphericalDesign.gaussian_deleted_inverse_witness_tendsto
+#check @RidgeCCA.SphericalDesign.deletedInverse_geometry
+#check @RidgeCCA.projectedInverseTraces_tendsto_of_witness
+#check @RidgeCCA.SphericalDesign.gaussian_projected_inverse_traces
+#check @RidgeCCA.spherical_prior_projected_inverse_traces
+#check @RidgeCCA.projectedTrace_components_of_joint
+#check @RidgeCCA.spherical_prior_supercritical_projected_inverse_traces
+#check @RidgeCCA.sphericalDataLaw_vanishing_of_all_directions
+#check @RidgeCCA.projectedInverseTracePair_dist_le
+#check @RidgeCCA.projectedInverseTraces_mem_witness
+#check @RidgeCCA.deletedInverse_rank_sub_le
+#check @RidgeCCA.deletedInverse_abs_trace_le
+#check @RidgeCCA.deletedInverse_defect_rank_le
+#check @RidgeCCA.deletedInverse_trace_sub_le
+#check @RidgeCCA.posteriorTraceDataMatrix_hermitian
+#check @RidgeCCA.continuous_posteriorTraceDataMatrix
+#check @RidgeCCA.isClosed_posteriorTraceWitnessEvent
+#print axioms RidgeCCA.SphericalDesign.deletedInverseEmbedded_norm_le
+#print axioms RidgeCCA.SphericalDesign.deletedInverse_witness_tail_of_comparison
+#print axioms RidgeCCA.SphericalDesign.gaussian_deleted_inverse_bulk_limits
+#print axioms RidgeCCA.SphericalDesign.deletedInverse_reindex_norm_le
+#print axioms RidgeCCA.SphericalDesign.deletedInverse_signal_defect_rank
+#print axioms RidgeCCA.SphericalDesign.deletedInverseUnorder_traces
+#print axioms RidgeCCA.SphericalDesign.deletedInverse_frame_traces
+#print axioms RidgeCCA.SphericalDesign.RestoredPencil.rotation_frame
+#print axioms RidgeCCA.SphericalDesign.gaussian_deleted_inverse_witness_tendsto
+#print axioms RidgeCCA.SphericalDesign.deletedInverse_geometry
+#print axioms RidgeCCA.projectedInverseTraces_tendsto_of_witness
+#print axioms RidgeCCA.SphericalDesign.gaussian_projected_inverse_traces
+#print axioms RidgeCCA.spherical_prior_projected_inverse_traces
+#print axioms RidgeCCA.projectedTrace_components_of_joint
+#print axioms RidgeCCA.spherical_prior_supercritical_projected_inverse_traces
+#print axioms RidgeCCA.sphericalDataLaw_vanishing_of_all_directions
+#print axioms RidgeCCA.projectedInverseTracePair_dist_le
+#print axioms RidgeCCA.projectedInverseTraces_mem_witness
+#print axioms RidgeCCA.deletedInverse_rank_sub_le
+#print axioms RidgeCCA.deletedInverse_abs_trace_le
+#print axioms RidgeCCA.deletedInverse_defect_rank_le
+#print axioms RidgeCCA.deletedInverse_trace_sub_le
+#print axioms RidgeCCA.posteriorTraceDataMatrix_hermitian
+#print axioms RidgeCCA.continuous_posteriorTraceDataMatrix
+#print axioms RidgeCCA.isClosed_posteriorTraceWitnessEvent
+
+-- Appendix A.1. Conditional concentration of the squared overlaps.
+#check @RidgeCCA.posteriorOverlapWeightX_bounds
+#check @RidgeCCA.posteriorOverlapWeightY_bounds
+#check @RidgeCCA.posteriorOverlapWeightOne_bounds
+#check @RidgeCCA.continuous_sphericalPosteriorSquaredOverlaps
+#check @RidgeCCA.sphericalPosteriorOverlapDeviations_nonneg
+#check @RidgeCCA.posteriorOverlapDeviations_bound
+#check @RidgeCCA.IsCenteringContrast.posterior_radial_mean_centered
+#check @RidgeCCA.spherical_posterior_radial_tendsToZero
+#check @RidgeCCA.posteriorMoment_tendsToZero_of_trace_bound
+#check @RidgeCCA.posterior_tail_le_squared_deviation
+#check @RidgeCCA.posterior_pair_tail_le_squared_deviations
+#check @RidgeCCA.sphericalOverlapPosterior_weighted_estimates
+#check @RidgeCCA.spherical_prior_posterior_overlap_concentration
+#check @RidgeCCA.spherical_prior_posterior_overlap_tail
+#check @RidgeCCA.spherical_prior_supercritical_posterior_overlap_concentration
+#print axioms RidgeCCA.posteriorOverlapWeightX_bounds
+#print axioms RidgeCCA.posteriorOverlapWeightY_bounds
+#print axioms RidgeCCA.posteriorOverlapWeightOne_bounds
+#print axioms RidgeCCA.continuous_sphericalPosteriorSquaredOverlaps
+#print axioms RidgeCCA.sphericalPosteriorOverlapDeviations_nonneg
+#print axioms RidgeCCA.posteriorOverlapDeviations_bound
+#print axioms RidgeCCA.IsCenteringContrast.posterior_radial_mean_centered
+#print axioms RidgeCCA.spherical_posterior_radial_tendsToZero
+#print axioms RidgeCCA.posteriorMoment_tendsToZero_of_trace_bound
+#print axioms RidgeCCA.posterior_tail_le_squared_deviation
+#print axioms RidgeCCA.posterior_pair_tail_le_squared_deviations
+#print axioms RidgeCCA.sphericalOverlapPosterior_weighted_estimates
+#print axioms RidgeCCA.spherical_prior_posterior_overlap_concentration
+#print axioms RidgeCCA.spherical_prior_posterior_overlap_tail
+#print axioms RidgeCCA.spherical_prior_supercritical_posterior_overlap_concentration
+
+-- Appendix A.1. Posterior averaging and true overlaps of the oracle fit.
+#check @RidgeCCA.spherical_prior_true_least_overlaps_mean_square
+#check @RidgeCCA.trueOverlap_mean_of_bounded_tendsToZero
+#check @RidgeCCA.trueOverlap_posterior_averaging
+#check @RidgeCCA.measurable_trueOverlap_posterior_integral
+#check @RidgeCCA.spherical_prior_oracle_overlap_event
+#check @RidgeCCA.overlapPair_dist_le_one
+#check @RidgeCCA.overlapPair_mean_square_transfer
+#check @RidgeCCA.spherical_prior_true_oracle_overlaps_mean_square
+#check @RidgeCCA.spherical_prior_supercritical_true_overlaps_mean_square
+#check @RidgeCCA.measurable_sphericalLeastDirection
+#check @RidgeCCA.sphericalLeastDirection_spec
+#check @RidgeCCA.measurable_directionSquaredOverlaps
+#check @RidgeCCA.directionSquaredOverlaps_mem
+#check @RidgeCCA.measurable_sphericalLeastSquaredOverlaps
+#check @RidgeCCA.sphericalLeastSquaredOverlaps_mem
+#check @RidgeCCA.sphericalLeastSquaredOverlaps_eq
+#check @RidgeCCA.measurable_sphericalOracleSquaredOverlaps
+#check @RidgeCCA.sphericalOracleSquaredOverlaps_mem_unit
+#check @RidgeCCA.empirical_oracle_squared_overlaps_close
+#print axioms RidgeCCA.spherical_prior_true_least_overlaps_mean_square
+#print axioms RidgeCCA.trueOverlap_mean_of_bounded_tendsToZero
+#print axioms RidgeCCA.trueOverlap_posterior_averaging
+#print axioms RidgeCCA.measurable_trueOverlap_posterior_integral
+#print axioms RidgeCCA.spherical_prior_oracle_overlap_event
+#print axioms RidgeCCA.overlapPair_dist_le_one
+#print axioms RidgeCCA.overlapPair_mean_square_transfer
+#print axioms RidgeCCA.spherical_prior_true_oracle_overlaps_mean_square
+#print axioms RidgeCCA.spherical_prior_supercritical_true_overlaps_mean_square
+#print axioms RidgeCCA.measurable_sphericalLeastDirection
+#print axioms RidgeCCA.sphericalLeastDirection_spec
+#print axioms RidgeCCA.measurable_directionSquaredOverlaps
+#print axioms RidgeCCA.directionSquaredOverlaps_mem
+#print axioms RidgeCCA.measurable_sphericalLeastSquaredOverlaps
+#print axioms RidgeCCA.sphericalLeastSquaredOverlaps_mem
+#print axioms RidgeCCA.sphericalLeastSquaredOverlaps_eq
+#print axioms RidgeCCA.measurable_sphericalOracleSquaredOverlaps
+#print axioms RidgeCCA.sphericalOracleSquaredOverlaps_mem_unit
+#print axioms RidgeCCA.empirical_oracle_squared_overlaps_close
+
+-- Appendix A.1. Population squared correlation of the original oracle fit.
+#check @RidgeCCA.sphericalOracleFreshScoreSquaredCorrelation
+#check @RidgeCCA.sphericalOracleFreshScoreSquaredCorrelation_eq
+#check @RidgeCCA.measurable_sphericalOracleFreshScoreSquaredCorrelation
+#check @RidgeCCA.overlapPair_scaled_product_mean_square
+#check @RidgeCCA.spherical_prior_oracle_fresh_score_mean_square
+#check @RidgeCCA.spherical_prior_supercritical_oracle_fresh_score_mean_square
+#print axioms RidgeCCA.sphericalOracleFreshScoreSquaredCorrelation_eq
+#print axioms RidgeCCA.measurable_sphericalOracleFreshScoreSquaredCorrelation
+#print axioms RidgeCCA.overlapPair_scaled_product_mean_square
+#print axioms RidgeCCA.spherical_prior_oracle_fresh_score_mean_square
+#print axioms RidgeCCA.spherical_prior_supercritical_oracle_fresh_score_mean_square
+#check @RidgeCCA.spherical_oracle_fresh_score_second_moment_le_decisionValue
+#check @RidgeCCA.spherical_prior_subcritical_oracle_fresh_score_mean_square
+#print axioms RidgeCCA.spherical_oracle_fresh_score_second_moment_le_decisionValue
+#print axioms RidgeCCA.spherical_prior_subcritical_oracle_fresh_score_mean_square
+
+-- Appendix A.1. Fixed orientations and ties at the empirical oracle penalties.
+#check @RidgeCCA.volume_null_of_countable_sections
+#check @RidgeCCA.volume_ac_map_linearEquiv
+#check @RidgeCCA.sphericalSamplingKernel_ac_volume
+#check @RidgeCCA.sphericalSamplingKernel_ae_first_cross_ne
+#check @RidgeCCA.sphericalSamplingKernel_ae_leadingRidgeRoot_pos
+#check @RidgeCCA.sphericalSamplingKernel_null_of_unique_scale
+#check @RidgeCCA.sphericalScaleColumn_analysis_gram
+#check @RidgeCCA.sphericalSamplingKernel_frame_measurePreserving
+#check @RidgeCCA.spherical_fixed_risk_eq_joint
+#check @RidgeCCA.oracleCoordinateTie_incompatible
+#check @RidgeCCA.sphericalOracleFitGap_rotate
+#check @RidgeCCA.sphericalOracleFreshScoreSquaredCorrelation_rotate
+#check @RidgeCCA.ridge_roots_direction_orthogonal
+#check @RidgeCCA.sphericalSamplingKernel_ae_ridge_gap_pos
+#check @RidgeCCA.spherical_fixed_oracle_fresh_score_law
+#check @RidgeCCA.spherical_fixed_supercritical_oracle_fresh_score_mean_square
+#check @RidgeCCA.spherical_fixed_subcritical_oracle_fresh_score_mean_square
+#print axioms RidgeCCA.volume_null_of_countable_sections
+#print axioms RidgeCCA.volume_ac_map_linearEquiv
+#print axioms RidgeCCA.sphericalSamplingKernel_ac_volume
+#print axioms RidgeCCA.sphericalSamplingKernel_ae_first_cross_ne
+#print axioms RidgeCCA.sphericalSamplingKernel_ae_leadingRidgeRoot_pos
+#print axioms RidgeCCA.sphericalSamplingKernel_null_of_unique_scale
+#print axioms RidgeCCA.sphericalScaleColumn_analysis_gram
+#print axioms RidgeCCA.sphericalSamplingKernel_frame_measurePreserving
+#print axioms RidgeCCA.spherical_fixed_risk_eq_joint
+#print axioms RidgeCCA.oracleCoordinateTie_incompatible
+#print axioms RidgeCCA.sphericalOracleFitGap_rotate
+#print axioms RidgeCCA.sphericalOracleFreshScoreSquaredCorrelation_rotate
+#print axioms RidgeCCA.ridge_roots_direction_orthogonal
+#print axioms RidgeCCA.sphericalSamplingKernel_ae_ridge_gap_pos
+#print axioms RidgeCCA.spherical_fixed_oracle_fresh_score_law
+#print axioms RidgeCCA.spherical_fixed_supercritical_oracle_fresh_score_mean_square
+#print axioms RidgeCCA.spherical_fixed_subcritical_oracle_fresh_score_mean_square
+#check @RidgeCCA.gaussian_rows_fixed_oracle_fresh_score_law
+#print axioms RidgeCCA.gaussian_rows_fixed_oracle_fresh_score_law
+
+#check @RidgeCCA.SphericalOracleDecisionLimits
+#check @RidgeCCA.gaussian_rows_spherical_analysis_hasLaw
+#check @RidgeCCA.gaussian_rows_randomized_rule_law
+#check @RidgeCCA.sphericalRandomizedBayesValue_eq_decisionValue
+#check @RidgeCCA.sphericalRandomizedRuleUtility_eq_average
+#check @RidgeCCA.sphericalRuleUtility_worstLoss_of_fixed
+#check @RidgeCCA.sphericalMinimaxValue_sandwich
+#check @RidgeCCA.spherical_oracle_unit_utility_eq_score_ae
+#check @RidgeCCA.spherical_fixed_oracle_unit_utility_eq_prior
+#check @RidgeCCA.spherical_oracle_rule_utility_eq_prior_score
+#check @RidgeCCA.spherical_supercritical_prior_score_div_mean
+#check @RidgeCCA.spherical_subcritical_prior_score_div_mean
+#check @RidgeCCA.spherical_supercritical_expected_posterior_value
+#check @RidgeCCA.spherical_oracle_regret_against_full_data
+#check @RidgeCCA.spherical_oracle_decision_limits_of_bounds
+#check @RidgeCCA.spherical_supercritical_oracle_bayes_minimax
+#check @RidgeCCA.spherical_subcritical_oracle_bayes_minimax
+#print axioms RidgeCCA.gaussian_rows_spherical_analysis_hasLaw
+#print axioms RidgeCCA.gaussian_rows_randomized_rule_law
+#print axioms RidgeCCA.sphericalRandomizedBayesValue_eq_decisionValue
+#print axioms RidgeCCA.sphericalRandomizedRuleUtility_eq_average
+#print axioms RidgeCCA.sphericalRuleUtility_worstLoss_of_fixed
+#print axioms RidgeCCA.sphericalMinimaxValue_sandwich
+#print axioms RidgeCCA.spherical_oracle_unit_utility_eq_score_ae
+#print axioms RidgeCCA.spherical_fixed_oracle_unit_utility_eq_prior
+#print axioms RidgeCCA.spherical_oracle_rule_utility_eq_prior_score
+#print axioms RidgeCCA.spherical_supercritical_prior_score_div_mean
+#print axioms RidgeCCA.spherical_subcritical_prior_score_div_mean
+#print axioms RidgeCCA.spherical_supercritical_expected_posterior_value
+#print axioms RidgeCCA.spherical_oracle_regret_against_full_data
+#print axioms RidgeCCA.spherical_oracle_decision_limits_of_bounds
+#print axioms RidgeCCA.spherical_supercritical_oracle_bayes_minimax
+#print axioms RidgeCCA.spherical_subcritical_oracle_bayes_minimax
+#check @RidgeCCA.sphericalFixedRandomizedLoss_eq
+#print axioms RidgeCCA.sphericalFixedRandomizedLoss_eq
+
+#check @RidgeCCA.sphericalDegradeRow_apply
+#check @RidgeCCA.measurable_sphericalDegradeRow
+#check @RidgeCCA.sphericalDegradeRow_measurePreserving
+#check @RidgeCCA.spherical_degradation_sample_law
+#check @RidgeCCA.spherical_decision_value_le_of_simulation
+#check @RidgeCCA.oracleOverlapProduct_le_critical
+#check @RidgeCCA.oracle_limits_of_vanishing_decision_value
+#check @RidgeCCA.spherical_bayes_value_mono_signal
+#check @RidgeCCA.spherical_critical_decision_value
+#check @RidgeCCA.spherical_critical_oracle_bayes_minimax_and_score
+#print axioms RidgeCCA.sphericalDegradeRow_apply
+#print axioms RidgeCCA.measurable_sphericalDegradeRow
+#print axioms RidgeCCA.sphericalDegradeRow_measurePreserving
+#print axioms RidgeCCA.spherical_degradation_sample_law
+#print axioms RidgeCCA.spherical_decision_value_le_of_simulation
+#print axioms RidgeCCA.oracleOverlapProduct_le_critical
+#print axioms RidgeCCA.oracle_limits_of_vanishing_decision_value
+#print axioms RidgeCCA.spherical_bayes_value_mono_signal
+#print axioms RidgeCCA.spherical_critical_decision_value
+#print axioms RidgeCCA.spherical_critical_oracle_bayes_minimax_and_score
+
+#check @RidgeCCA.sphericalOracleSquaredOverlaps_rotate
+#check @RidgeCCA.spherical_fixed_oracle_overlaps_law
+#check @RidgeCCA.gaussian_rows_fixed_oracle_overlaps_law
+#check @RidgeCCA.spherical_fixed_oracle_overlaps_mean_square
+#check @RidgeCCA.spherical_fixed_supercritical_oracle_alignments_mean_square
+#print axioms RidgeCCA.sphericalOracleSquaredOverlaps_rotate
+#print axioms RidgeCCA.spherical_fixed_oracle_overlaps_law
+#print axioms RidgeCCA.gaussian_rows_fixed_oracle_overlaps_law
+#print axioms RidgeCCA.spherical_fixed_oracle_overlaps_mean_square
+#print axioms RidgeCCA.spherical_fixed_supercritical_oracle_alignments_mean_square
+
+#check @RidgeCCA.spherical_oracle_optimality
+#print axioms RidgeCCA.spherical_oracle_optimality
+
+#check @RidgeCCA.SphericalDesign.selectedRidgeRoot_le_largestNoiseRoot
+#check @RidgeCCA.SphericalDesign.exists_root_gt_of_lt_largestNoiseRoot
+#check @RidgeCCA.SphericalDesign.bulkResolventTraces_fst_secant_le
+#check @RidgeCCA.SphericalDesign.exists_exteriorTracePair_steep_secant
+#check @RidgeCCA.SphericalDesign.largestNoiseRoot_lower_tail_of_exterior_traces
+#check @RidgeCCA.SphericalDesign.gaussian_paired_largestNoiseRoot_tendsto_edge_of_fanSunWang
+#print axioms RidgeCCA.SphericalDesign.selectedRidgeRoot_le_largestNoiseRoot
+#print axioms RidgeCCA.SphericalDesign.exists_root_gt_of_lt_largestNoiseRoot
+#print axioms RidgeCCA.SphericalDesign.bulkResolventTraces_fst_secant_le
+#print axioms RidgeCCA.SphericalDesign.exists_exteriorTracePair_steep_secant
+#print axioms RidgeCCA.SphericalDesign.largestNoiseRoot_lower_tail_of_exterior_traces
+#print axioms RidgeCCA.SphericalDesign.gaussian_paired_largestNoiseRoot_tendsto_edge_of_fanSunWang
+
+#check @RidgeCCA.SphericalDesign.exists_finite_penalty_brackets
+#check @RidgeCCA.SphericalDesign.largestNoiseRoot_antitone_penalties
+#check @RidgeCCA.SphericalDesign.compact_uniform_tail_of_antitone_penalties
+#check @RidgeCCA.SphericalDesign.gaussian_paired_largestNoiseRoot_uniform_on_compacts_of_fanSunWang
+#print axioms RidgeCCA.SphericalDesign.exists_finite_penalty_brackets
+#print axioms RidgeCCA.SphericalDesign.largestNoiseRoot_antitone_penalties
+#print axioms RidgeCCA.SphericalDesign.compact_uniform_tail_of_antitone_penalties
+#print axioms RidgeCCA.SphericalDesign.gaussian_paired_largestNoiseRoot_uniform_on_compacts_of_fanSunWang
+
+#check @RidgeCCA.SphericalDesign.scalarCriticalSquaredCorrelation_strictAntiOn
+#check @RidgeCCA.SphericalDesign.exteriorSchur_posDef_of_le_critical
+#check @RidgeCCA.sampleRidgeRoot_lt_of_positive_schur
+#check @RidgeCCA.HasExteriorSchurLimit.upper_tail_of_posDef
+#check @RidgeCCA.SphericalDesign.PairedBulkRestoration.largestNoiseRoot_le_full
+#check @RidgeCCA.SphericalDesign.gaussian_paired_full_root_tendsto_edge_of_le_critical
+#print axioms RidgeCCA.SphericalDesign.scalarCriticalSquaredCorrelation_strictAntiOn
+#print axioms RidgeCCA.SphericalDesign.exteriorSchur_posDef_of_le_critical
+#print axioms RidgeCCA.sampleRidgeRoot_lt_of_positive_schur
+#print axioms RidgeCCA.HasExteriorSchurLimit.upper_tail_of_posDef
+#print axioms RidgeCCA.SphericalDesign.PairedBulkRestoration.largestNoiseRoot_le_full
+#print axioms RidgeCCA.SphericalDesign.gaussian_paired_full_root_tendsto_edge_of_le_critical
+
+#check @RidgeCCA.SphericalDesign.scalarCriticalSquaredCorrelation_tendsto_atTop_at_zero
+#check @RidgeCCA.SphericalDesign.existsUnique_outlierCoordinate
+#check @RidgeCCA.SphericalDesign.outlier_schur_signs
+#check @RidgeCCA.SphericalDesign.gaussian_paired_full_root_tendsto_outlier_of_above_threshold
+#print axioms RidgeCCA.SphericalDesign.scalarCriticalSquaredCorrelation_tendsto_atTop_at_zero
+#print axioms RidgeCCA.SphericalDesign.existsUnique_outlierCoordinate
+#print axioms RidgeCCA.SphericalDesign.outlier_schur_signs
+#print axioms RidgeCCA.SphericalDesign.gaussian_paired_full_root_tendsto_outlier_of_above_threshold
+#check @RidgeCCA.SphericalDesign.performanceCoordinate_eq_stationary
+#print axioms RidgeCCA.SphericalDesign.performanceCoordinate_eq_stationary
+#check @RidgeCCA.SphericalDesign.performanceCoordinate_outlier_spec
+#print axioms RidgeCCA.SphericalDesign.performanceCoordinate_outlier_spec
+#check @RidgeCCA.SphericalDesign.performanceCoordinate_spec
+#print axioms RidgeCCA.SphericalDesign.performanceCoordinate_spec
+#check @RidgeCCA.SphericalDesign.scalarCriticalSquaredCorrelation_penalty_continuousAt
+#print axioms RidgeCCA.SphericalDesign.scalarCriticalSquaredCorrelation_penalty_continuousAt
+#check @RidgeCCA.SphericalDesign.performanceCoordinate_continuousAt
+#print axioms RidgeCCA.SphericalDesign.performanceCoordinate_continuousAt
+#check @RidgeCCA.SphericalDesign.fullRootLimit_continuousAt
+#print axioms RidgeCCA.SphericalDesign.fullRootLimit_continuousAt
+#check @RidgeCCA.SphericalDesign.selectedLeadingRoot_antitone_penalties
+#print axioms RidgeCCA.SphericalDesign.selectedLeadingRoot_antitone_penalties
+#check @RidgeCCA.SphericalDesign.gaussian_paired_full_root_uniform_on_compacts_of_fanSunWang
+#print axioms RidgeCCA.SphericalDesign.gaussian_paired_full_root_uniform_on_compacts_of_fanSunWang
+#check @RidgeCCA.log_leadingRidgeRoot_support
+#print axioms RidgeCCA.log_leadingRidgeRoot_support
+#check @RidgeCCA.log_selectedLeadingRoot_support
+#print axioms RidgeCCA.log_selectedLeadingRoot_support
+#check @RidgeCCA.hasFDerivAt_of_supporting_slopes
+#print axioms RidgeCCA.hasFDerivAt_of_supporting_slopes
+#check @RidgeCCA.hasDerivAt_partials_of_supporting_slopes
+#print axioms RidgeCCA.hasDerivAt_partials_of_supporting_slopes
+#check @RidgeCCA.eq_of_hasFDerivAt_of_affine_support
+#print axioms RidgeCCA.eq_of_hasFDerivAt_of_affine_support
+#check @RidgeCCA.selectedRidgeBlockNormSq_continuousAt
+#print axioms RidgeCCA.selectedRidgeBlockNormSq_continuousAt
+#check @RidgeCCA.convexOn_log_selectedLeadingRoot
+#print axioms RidgeCCA.convexOn_log_selectedLeadingRoot
+#check @RidgeCCA.log_selectedLeadingRoot_hasDerivAt
+#print axioms RidgeCCA.log_selectedLeadingRoot_hasDerivAt
+#check @RidgeCCA.log_leadingRidgeRoot_hasFDerivAt_of_eigenvector
+#print axioms RidgeCCA.log_leadingRidgeRoot_hasFDerivAt_of_eigenvector
+#check @RidgeCCA.SphericalDesign.scalarCriticalSquaredCorrelation_joint_analyticAt
+#print axioms RidgeCCA.SphericalDesign.scalarCriticalSquaredCorrelation_joint_analyticAt
+#check @RidgeCCA.SphericalDesign.log_scalarCriticalSquaredCorrelation_hasDerivAt
+#print axioms RidgeCCA.SphericalDesign.log_scalarCriticalSquaredCorrelation_hasDerivAt
+#check @RidgeCCA.SphericalDesign.scalarCriticalSquaredCorrelation_deriv_neg
+#print axioms RidgeCCA.SphericalDesign.scalarCriticalSquaredCorrelation_deriv_neg
+#check @RidgeCCA.SphericalDesign.exists_analytic_signalCoordinate
+#print axioms RidgeCCA.SphericalDesign.exists_analytic_signalCoordinate
+#check @RidgeCCA.hasDerivAt_posPart_sq
+#print axioms RidgeCCA.hasDerivAt_posPart_sq
+#check @RidgeCCA.contDiff_posPart_sq
+#print axioms RidgeCCA.contDiff_posPart_sq
+#check @RidgeCCA.SphericalDesign.exists_fullRootLimit_smooth_join
+#print axioms RidgeCCA.SphericalDesign.exists_fullRootLimit_smooth_join
+#check @RidgeCCA.SphericalDesign.fullRootLimit_analyticAt_of_ne_threshold
+#print axioms RidgeCCA.SphericalDesign.fullRootLimit_analyticAt_of_ne_threshold
+#check @RidgeCCA.SphericalDesign.fullRootLimit_contDiffAt_one
+#print axioms RidgeCCA.SphericalDesign.fullRootLimit_contDiffAt_one
+#check @RidgeCCA.SphericalDesign.log_fullRootLimit_fderiv_eq_log_edge
+#print axioms RidgeCCA.SphericalDesign.log_fullRootLimit_fderiv_eq_log_edge
+#check @RidgeCCA.compact_supporting_slopes_estimate
+#print axioms RidgeCCA.compact_supporting_slopes_estimate
+#check @RidgeCCA.exists_uniform_pos_log_of_isCompact
+#print axioms RidgeCCA.exists_uniform_pos_log_of_isCompact
+#check @RidgeCCA.SphericalDesign.scoreCovariance_diagonal
+#print axioms RidgeCCA.SphericalDesign.scoreCovariance_diagonal
+#check @RidgeCCA.SphericalDesign.fittedScorePopulation_diagonal
+#print axioms RidgeCCA.SphericalDesign.fittedScorePopulation_diagonal
+#check @RidgeCCA.selectedRidgeDirection_isNormalizedLeading
+#print axioms RidgeCCA.selectedRidgeDirection_isNormalizedLeading
+#check @RidgeCCA.SphericalDesign.gaussian_paired_score_variances_uniform_on_compacts_of_fanSunWang
+#print axioms RidgeCCA.SphericalDesign.gaussian_paired_score_variances_uniform_on_compacts_of_fanSunWang
+#check @RidgeCCA.SphericalDesign.penaltyPartial_graph
+#print axioms RidgeCCA.SphericalDesign.penaltyPartial_graph
+#check @RidgeCCA.SphericalDesign.penaltyPartial_eq_of_fderiv_eq
+#print axioms RidgeCCA.SphericalDesign.penaltyPartial_eq_of_fderiv_eq
+#check @RidgeCCA.SphericalDesign.penaltyPartial_congr
+#print axioms RidgeCCA.SphericalDesign.penaltyPartial_congr
+#check @RidgeCCA.SphericalDesign.penaltyPartial_log_spectral_graph
+#print axioms RidgeCCA.SphericalDesign.penaltyPartial_log_spectral_graph
+#check @RidgeCCA.SphericalDesign.edge_variance_formula
+#print axioms RidgeCCA.SphericalDesign.edge_variance_formula
+#check @RidgeCCA.SphericalDesign.outlier_variance_formula
+#print axioms RidgeCCA.SphericalDesign.outlier_variance_formula
+#check @RidgeCCA.SphericalDesign.z_hasDerivAt_penalty
+#print axioms RidgeCCA.SphericalDesign.z_hasDerivAt_penalty
+#check @RidgeCCA.SphericalDesign.marginal_log_partials
+#print axioms RidgeCCA.SphericalDesign.marginal_log_partials
+#check @RidgeCCA.SphericalDesign.explicitScoreVariance_eq_neg_penaltyPartial
+#print axioms RidgeCCA.SphericalDesign.explicitScoreVariance_eq_neg_penaltyPartial
+#check @RidgeCCA.SphericalDesign.explicitScoreVariance_discriminant
+#print axioms RidgeCCA.SphericalDesign.explicitScoreVariance_discriminant
+#check @RidgeCCA.SphericalDesign.gaussian_paired_explicit_score_variances_uniform_of_fanSunWang
+#print axioms RidgeCCA.SphericalDesign.gaussian_paired_explicit_score_variances_uniform_of_fanSunWang
+#check @RidgeCCA.OrderedPencilBasis.exterior_shift_posDef
+#print axioms RidgeCCA.OrderedPencilBasis.exterior_shift_posDef
+#check @RidgeCCA.OrderedPencilBasis.leading_outer_le_scaled_inverse
+#print axioms RidgeCCA.OrderedPencilBasis.leading_outer_le_scaled_inverse
+#check @RidgeCCA.IsNormalizedLeadingRidgeDirection.resolvent_bound
+#print axioms RidgeCCA.IsNormalizedLeadingRidgeDirection.resolvent_bound
+#check @RidgeCCA.signal_inverse_block_eq_schur_inverse
+#print axioms RidgeCCA.signal_inverse_block_eq_schur_inverse
+#check @RidgeCCA.signal_projection_outer_trace_le
+#print axioms RidgeCCA.signal_projection_outer_trace_le
+#check @RidgeCCA.SphericalDesign.signal_overlap_coordinates
+#print axioms RidgeCCA.SphericalDesign.signal_overlap_coordinates
+#check @RidgeCCA.SphericalDesign.scoreCovariance_offDiagonal
+#print axioms RidgeCCA.SphericalDesign.scoreCovariance_offDiagonal
+#check @RidgeCCA.SphericalDesign.empirical_signal_projection_bound
+#print axioms RidgeCCA.SphericalDesign.empirical_signal_projection_bound
+#check @RidgeCCA.projection_tail_of_exterior_bounds
+#print axioms RidgeCCA.projection_tail_of_exterior_bounds
+#check @RidgeCCA.inverse_trace_tendsToZero_of_entries
+#print axioms RidgeCCA.inverse_trace_tendsToZero_of_entries
+#check @RidgeCCA.HasExteriorSchurLimit.inverse_trace
+#print axioms RidgeCCA.HasExteriorSchurLimit.inverse_trace
+#check @RidgeCCA.SphericalDesign.gaussian_paired_aligned_exterior_schur_of_fanSunWang
+#print axioms RidgeCCA.SphericalDesign.gaussian_paired_aligned_exterior_schur_of_fanSunWang
+#check @RidgeCCA.SphericalDesign.exists_exterior_scaled_inverse_trace_lt
+#print axioms RidgeCCA.SphericalDesign.exists_exterior_scaled_inverse_trace_lt
+#check @RidgeCCA.SphericalDesign.gaussian_paired_signal_overlaps_and_covariance_vanish_of_le_critical
+#print axioms RidgeCCA.SphericalDesign.gaussian_paired_signal_overlaps_and_covariance_vanish_of_le_critical
+#check @RidgeCCA.SphericalDesign.explicitScoreVariance_pos_of_le_critical
+#print axioms RidgeCCA.SphericalDesign.explicitScoreVariance_pos_of_le_critical
+#check @RidgeCCA.SphericalDesign.gaussian_paired_scoreCorrSq_vanish_of_le_critical
+#print axioms RidgeCCA.SphericalDesign.gaussian_paired_scoreCorrSq_vanish_of_le_critical
+#check @RidgeCCA.OrderedPencilBasis.projected_resolvent_residue_bound
+#print axioms RidgeCCA.OrderedPencilBasis.projected_resolvent_residue_bound
+#check @RidgeCCA.OrderedPencilBasis.tendsto_projected_resolvent_residue
+#print axioms RidgeCCA.OrderedPencilBasis.tendsto_projected_resolvent_residue
+#check @RidgeCCA.empirical_projected_resolvent_residue_bound
+#print axioms RidgeCCA.empirical_projected_resolvent_residue_bound
+#check @RidgeCCA.SphericalDesign.hasDerivAt_det_of_unit_null
+#print axioms RidgeCCA.SphericalDesign.hasDerivAt_det_of_unit_null
+#check @RidgeCCA.SphericalDesign.schur_inverse_residue_of_simple_det
+#print axioms RidgeCCA.SphericalDesign.schur_inverse_residue_of_simple_det
+#check @RidgeCCA.SphericalDesign.outlierSignalSchur_simple_zero
+#print axioms RidgeCCA.SphericalDesign.outlierSignalSchur_simple_zero
+#check @RidgeCCA.SphericalDesign.outlierSignalSchur_inverse_residue
+#print axioms RidgeCCA.SphericalDesign.outlierSignalSchur_inverse_residue
+#check @RidgeCCA.HasExteriorSchurLimit.inverse_entry
+#print axioms RidgeCCA.HasExteriorSchurLimit.inverse_entry
+#check @RidgeCCA.projected_entry_tendsto_of_exterior_residue
+#print axioms RidgeCCA.projected_entry_tendsto_of_exterior_residue
+#check @RidgeCCA.SphericalDesign.gaussian_paired_projected_residue_of_above_threshold
+#print axioms RidgeCCA.SphericalDesign.gaussian_paired_projected_residue_of_above_threshold
+#check @RidgeCCA.SphericalDesign.outlierSignalSchur_det_deriv_mul_logSpectral
+#print axioms RidgeCCA.SphericalDesign.outlierSignalSchur_det_deriv_mul_logSpectral
+#check @RidgeCCA.SphericalDesign.outlier_offDiagonal_residue
+#print axioms RidgeCCA.SphericalDesign.outlier_offDiagonal_residue
+#check @RidgeCCA.SphericalDesign.outlierScoreCovariance_pos
+#print axioms RidgeCCA.SphericalDesign.outlierScoreCovariance_pos
+#check @RidgeCCA.variance_limits_pos_of_nonzero_covariance
+#print axioms RidgeCCA.variance_limits_pos_of_nonzero_covariance
+#check @RidgeCCA.SphericalDesign.gaussian_paired_score_limits_of_above_threshold
+#print axioms RidgeCCA.SphericalDesign.gaussian_paired_score_limits_of_above_threshold
+#check @RidgeCCA.SphericalDesign.scoreVarianceSlope_spec
+#print axioms RidgeCCA.SphericalDesign.scoreVarianceSlope_spec
+#check @RidgeCCA.SphericalDesign.explicitScoreVariance_pos
+#print axioms RidgeCCA.SphericalDesign.explicitScoreVariance_pos
+#check @RidgeCCA.SphericalDesign.explicitScoreVariance_continuousAt
+#print axioms RidgeCCA.SphericalDesign.explicitScoreVariance_continuousAt
+#check @RidgeCCA.SphericalDesign.limitingScoreCovariance_of_above_threshold
+#print axioms RidgeCCA.SphericalDesign.limitingScoreCovariance_of_above_threshold
+#check @RidgeCCA.SphericalDesign.limitingScoreCovariance_of_le_critical
+#print axioms RidgeCCA.SphericalDesign.limitingScoreCovariance_of_le_critical
+#check @RidgeCCA.SphericalDesign.limitingScoreCovariance_eq_formula
+#print axioms RidgeCCA.SphericalDesign.limitingScoreCovariance_eq_formula
+#check @RidgeCCA.SphericalDesign.limitingScoreCovariance_continuousAt
+#print axioms RidgeCCA.SphericalDesign.limitingScoreCovariance_continuousAt
+#check @RidgeCCA.SphericalDesign.limitingScoreMatrix_continuousAt
+#print axioms RidgeCCA.SphericalDesign.limitingScoreMatrix_continuousAt
+#check @RidgeCCA.SphericalDesign.limitingScoreCorrSq_continuousAt
+#print axioms RidgeCCA.SphericalDesign.limitingScoreCorrSq_continuousAt
+#check @RidgeCCA.SphericalDesign.limitingScoreCorrSq_eq_zero_of_le_critical
+#print axioms RidgeCCA.SphericalDesign.limitingScoreCorrSq_eq_zero_of_le_critical
+#check @RidgeCCA.SphericalDesign.limitingScoreLimits_continuousOn
+#print axioms RidgeCCA.SphericalDesign.limitingScoreLimits_continuousOn
+#check @RidgeCCA.SphericalDesign.exists_pos_le_limitingScoreVariances
+#print axioms RidgeCCA.SphericalDesign.exists_pos_le_limitingScoreVariances
+
+-- Proposition A.2, uniform score limits on compact sets above the bulk edge.
+#check @RidgeCCA.IsNormalizedLeadingRidgeDirection.outer_eq_selected
+#print axioms RidgeCCA.IsNormalizedLeadingRidgeDirection.outer_eq_selected
+#check @RidgeCCA.fittedScoreEntry_sub_le_penalty_of_gap
+#print axioms RidgeCCA.fittedScoreEntry_sub_le_penalty_of_gap
+#check @RidgeCCA.compact_fit_tail_of_lipschitz
+#print axioms RidgeCCA.compact_fit_tail_of_lipschitz
+#check @RidgeCCA.SphericalDesign.limitingScoreCorrSq_stability_on_compact
+#print axioms RidgeCCA.SphericalDesign.limitingScoreCorrSq_stability_on_compact
+#check @RidgeCCA.SphericalDesign.gaussian_paired_gram_norm_bound
+#print axioms RidgeCCA.SphericalDesign.gaussian_paired_gram_norm_bound
+#check @RidgeCCA.SphericalDesign.gaussian_paired_gram_and_gap_on_compact
+#print axioms RidgeCCA.SphericalDesign.gaussian_paired_gram_and_gap_on_compact
+#check @RidgeCCA.SphericalDesign.gaussian_paired_score_limits_uniform_of_separated
+#print axioms RidgeCCA.SphericalDesign.gaussian_paired_score_limits_uniform_of_separated
+
+-- Proposition A.2, deterministic Schur lower bound for small gaps.
+#check @RidgeCCA.SphericalDesign.exteriorSchurMatrix_eq_outlierSignalSchur
+#print axioms RidgeCCA.SphericalDesign.exteriorSchurMatrix_eq_outlierSignalSchur
+#check @RidgeCCA.SphericalDesign.exteriorSchurMatrix_eq_on_penalty_set
+#print axioms RidgeCCA.SphericalDesign.exteriorSchurMatrix_eq_on_penalty_set
+#check @RidgeCCA.SphericalDesign.fullRootLimit_abs
+#print axioms RidgeCCA.SphericalDesign.fullRootLimit_abs
+#check @RidgeCCA.SphericalDesign.outlierSignalSchur_posDef_of_fullRootLimit_lt
+#print axioms RidgeCCA.SphericalDesign.outlierSignalSchur_posDef_of_fullRootLimit_lt
+#check @RidgeCCA.SphericalDesign.outlierSignalSchur_lower_of_abs
+#print axioms RidgeCCA.SphericalDesign.outlierSignalSchur_lower_of_abs
+#check @RidgeCCA.SphericalDesign.schur_increment_lower_bound
+#print axioms RidgeCCA.SphericalDesign.schur_increment_lower_bound
+#check @RidgeCCA.SphericalDesign.compact_schur_lower_of_gap_lt
+#print axioms RidgeCCA.SphericalDesign.compact_schur_lower_of_gap_lt
+#check @RidgeCCA.SphericalDesign.compact_weak_gap_schur_lower_bound
+#print axioms RidgeCCA.SphericalDesign.compact_weak_gap_schur_lower_bound
+
+-- Proposition A.2, uniform empirical Schur convergence at e(λ)+δ.
+#check @RidgeCCA.signalSchurComplement_isHermitian
+#print axioms RidgeCCA.signalSchurComplement_isHermitian
+#check @RidgeCCA.empiricalSignalSchur_isHermitian
+#print axioms RidgeCCA.empiricalSignalSchur_isHermitian
+#check @RidgeCCA.signalSchurComplement_mono_of_bulk_posDef
+#print axioms RidgeCCA.signalSchurComplement_mono_of_bulk_posDef
+#check @RidgeCCA.empiricalSchur_mono
+#print axioms RidgeCCA.empiricalSchur_mono
+#check @RidgeCCA.SphericalDesign.exteriorScalarInverse_joint_continuousAt
+#print axioms RidgeCCA.SphericalDesign.exteriorScalarInverse_joint_continuousAt
+#check @RidgeCCA.SphericalDesign.exteriorTracePair_joint_continuousAt
+#print axioms RidgeCCA.SphericalDesign.exteriorTracePair_joint_continuousAt
+#check @RidgeCCA.SphericalDesign.outlierSignalSchur_joint_continuousAt
+#print axioms RidgeCCA.SphericalDesign.outlierSignalSchur_joint_continuousAt
+#check @RidgeCCA.SphericalDesign.compact_order_brackets
+#print axioms RidgeCCA.SphericalDesign.compact_order_brackets
+#check @RidgeCCA.SphericalDesign.two_sub_smul_one_le_of_norm
+#print axioms RidgeCCA.SphericalDesign.two_sub_smul_one_le_of_norm
+#check @RidgeCCA.SphericalDesign.two_norm_sub_le_of_bracket
+#print axioms RidgeCCA.SphericalDesign.two_norm_sub_le_of_bracket
+#check @RidgeCCA.SphericalDesign.isOpen_schur_exterior
+#print axioms RidgeCCA.SphericalDesign.isOpen_schur_exterior
+#check @RidgeCCA.SphericalDesign.outlierSignalSchur_isHermitian
+#print axioms RidgeCCA.SphericalDesign.outlierSignalSchur_isHermitian
+#check @RidgeCCA.SphericalDesign.compact_empirical_schur_of_pointwise
+#print axioms RidgeCCA.SphericalDesign.compact_empirical_schur_of_pointwise
+#check @RidgeCCA.SphericalDesign.gaussian_paired_schur_at_edge_add_of_fanSunWang
+#print axioms RidgeCCA.SphericalDesign.gaussian_paired_schur_at_edge_add_of_fanSunWang
+
+-- Proposition A.2, squared signal coefficients near the bulk edge.
+#check @RidgeCCA.SphericalDesign.two_trace_inv_le_of_scalar_lower
+#print axioms RidgeCCA.SphericalDesign.two_trace_inv_le_of_scalar_lower
+#check @RidgeCCA.SphericalDesign.gaussian_paired_weak_gap_signal_projection_bound
+#print axioms RidgeCCA.SphericalDesign.gaussian_paired_weak_gap_signal_projection_bound
+
+-- Proposition A.2, covariance and squared correlation near the noise edge.
+#check @RidgeCCA.SphericalDesign.score_bounds_of_signal_coefficients
+#print axioms RidgeCCA.SphericalDesign.score_bounds_of_signal_coefficients
+#check @RidgeCCA.SphericalDesign.gaussian_paired_weak_gap_score_bounds
+#print axioms RidgeCCA.SphericalDesign.gaussian_paired_weak_gap_score_bounds
+
+-- Proposition A.2, uniform performance over compact positive penalty sets.
+#check @RidgeCCA.SphericalDesign.candidateEdge_lt_fullRootLimit_iff
+#print axioms RidgeCCA.SphericalDesign.candidateEdge_lt_fullRootLimit_iff
+#check @RidgeCCA.SphericalDesign.limiting_scores_small_of_weak_gap
+#print axioms RidgeCCA.SphericalDesign.limiting_scores_small_of_weak_gap
+#check @RidgeCCA.SphericalDesign.gaussian_paired_score_limits_uniform_on_compacts
+#print axioms RidgeCCA.SphericalDesign.gaussian_paired_score_limits_uniform_on_compacts
+
+-- Appendix A, second sample root after eq:performance-Rw.
+#check @RidgeCCA.SphericalDesign.bulkSpectralWeight_fst_le
+#print axioms RidgeCCA.SphericalDesign.bulkSpectralWeight_fst_le
+#check @RidgeCCA.SphericalDesign.bulkResolventTraces_fst_secant_le_of_nonleading
+#print axioms RidgeCCA.SphericalDesign.bulkResolventTraces_fst_secant_le_of_nonleading
+#check @RidgeCCA.SphericalDesign.secondNoiseRoot_lower_tail_of_exterior_traces
+#print axioms RidgeCCA.SphericalDesign.secondNoiseRoot_lower_tail_of_exterior_traces
+#check @RidgeCCA.SphericalDesign.gaussian_paired_secondNoiseRoot_lower_tail_of_fanSunWang
+#print axioms RidgeCCA.SphericalDesign.gaussian_paired_secondNoiseRoot_lower_tail_of_fanSunWang
+#check @RidgeCCA.SphericalDesign.RestoredPencil.noiseRoot_le_full
+#print axioms RidgeCCA.SphericalDesign.RestoredPencil.noiseRoot_le_full
+#check @RidgeCCA.SphericalDesign.PairedBulkRestoration.noiseRoot_le_second_full
+#print axioms RidgeCCA.SphericalDesign.PairedBulkRestoration.noiseRoot_le_second_full
+#check @RidgeCCA.SphericalDesign.secondRoot_upper_tail_of_exterior_schur
+#print axioms RidgeCCA.SphericalDesign.secondRoot_upper_tail_of_exterior_schur
+#check @RidgeCCA.SphericalDesign.gaussian_paired_secondRoot_tendsto_edge_of_fanSunWang
+#print axioms RidgeCCA.SphericalDesign.gaussian_paired_secondRoot_tendsto_edge_of_fanSunWang
+
+-- Lemma C.1, direct edge truncation of the smoothed trace.
+#check @RidgeCCA.EdgeRadiusGrid.cover
+#print axioms RidgeCCA.EdgeRadiusGrid.cover
+#check @RidgeCCA.EdgeRadiusGrid.gap_count_le
+#print axioms RidgeCCA.EdgeRadiusGrid.gap_count_le
+#check @RidgeCCA.EdgeRadiusGrid.gap_count_le_of_cutoff
+#print axioms RidgeCCA.EdgeRadiusGrid.gap_count_le_of_cutoff
+#check @RidgeCCA.edgeTruncationSum_le
+#print axioms RidgeCCA.edgeTruncationSum_le
+#check @RidgeCCA.SphericalDesign.edgeModeWeight_eq_blocks
+#print axioms RidgeCCA.SphericalDesign.edgeModeWeight_eq_blocks
+#check @RidgeCCA.SphericalDesign.ordered_edgeModeWeight_bounds
+#print axioms RidgeCCA.SphericalDesign.ordered_edgeModeWeight_bounds
+#check @RidgeCCA.SphericalDesign.norm_weighted_modes_le
+#print axioms RidgeCCA.SphericalDesign.norm_weighted_modes_le
+#check @RidgeCCA.SphericalDesign.exterior_smoothed_weight_bounds
+#print axioms RidgeCCA.SphericalDesign.exterior_smoothed_weight_bounds
+#check @RidgeCCA.SphericalDesign.exterior_smoothed_weight_le_inv_gap
+#print axioms RidgeCCA.SphericalDesign.exterior_smoothed_weight_le_inv_gap
+#check @RidgeCCA.smoothedEdgeTail_norm_le_of_localCount
+#print axioms RidgeCCA.smoothedEdgeTail_norm_le_of_localCount
+#check @RidgeCCA.OrderedPencilBasis.smoothedEdgeTail_sup_le
+#print axioms RidgeCCA.OrderedPencilBasis.smoothedEdgeTail_sup_le
+#check @RidgeCCA.ridge_edge_truncation_of_local_count
+#print axioms RidgeCCA.ridge_edge_truncation_of_local_count
+
+-- Proposition C.2, signed Schur complement and the leading sample root.
+#check @RidgeCCA.OrderedPencilBasis.shift_posDef_iff_leading_lt
+#print axioms RidgeCCA.OrderedPencilBasis.shift_posDef_iff_leading_lt
+#check @RidgeCCA.OrderedPencilBasis.shift_posSemidef_iff_leading_le
+#print axioms RidgeCCA.OrderedPencilBasis.shift_posSemidef_iff_leading_le
+#check @RidgeCCA.OrderedPencilBasis.shift_at_leading_posSemidef_and_det_eq_zero
+#print axioms RidgeCCA.OrderedPencilBasis.shift_at_leading_posSemidef_and_det_eq_zero
+#check @RidgeCCA.ridgeSchurOrder
+#print axioms RidgeCCA.ridgeSchurOrder
+#check @RidgeCCA.samplePencil_schurComplement_eq_signedSampleSchur
+#print axioms RidgeCCA.samplePencil_schurComplement_eq_signedSampleSchur
+#check @RidgeCCA.signedSampleSchur_order_iff
+#print axioms RidgeCCA.signedSampleSchur_order_iff
+#check @RidgeCCA.signedSampleSchur_at_leadingRoot
+#print axioms RidgeCCA.signedSampleSchur_at_leadingRoot
+
+-- Proposition C.2, derivative of the Schur complement near a positive spectral threshold.
+#check @RidgeCCA.ridgeHatMatrix_nonneg_le_one
+#print axioms RidgeCCA.ridgeHatMatrix_nonneg_le_one
+#check @RidgeCCA.signedSampleSchur_hasDerivAt
+#print axioms RidgeCCA.signedSampleSchur_hasDerivAt
+#check @RidgeCCA.deriv_signedSampleSchur
+#print axioms RidgeCCA.deriv_signedSampleSchur
+#check @RidgeCCA.samplePencil_schurComplement_hasDerivAt
+#print axioms RidgeCCA.samplePencil_schurComplement_hasDerivAt
+#check @RidgeCCA.signedSampleSchurDerivative_order
+#print axioms RidgeCCA.signedSampleSchurDerivative_order
+#check @RidgeCCA.gaussian_signedSampleSchur_deriv_uniform
+#print axioms RidgeCCA.gaussian_signedSampleSchur_deriv_uniform
+
+-- Proposition C.2, uniform increments on the Schur derivative event.
+#check @RidgeCCA.signedSampleSchur_increment_eq_smul_deriv
+#print axioms RidgeCCA.signedSampleSchur_increment_eq_smul_deriv
+#check @RidgeCCA.signedSampleSchur_increment_of_deriv_bounds
+#print axioms RidgeCCA.signedSampleSchur_increment_of_deriv_bounds
+#check @RidgeCCA.signedSampleSchur_increment_order
+#print axioms RidgeCCA.signedSampleSchur_increment_order
+#check @RidgeCCA.gaussian_signedSampleSchur_increment_uniform
+#print axioms RidgeCCA.gaussian_signedSampleSchur_increment_uniform
+
+-- Proposition C.2, ordered Schur eigenvalues and zeros near the center.
+#check @RidgeCCA.hermitian_eigenvalue_increment_bounds
+#print axioms RidgeCCA.hermitian_eigenvalue_increment_bounds
+#check @RidgeCCA.signedSampleSchur_isHermitian
+#print axioms RidgeCCA.signedSampleSchur_isHermitian
+#check @RidgeCCA.signedSampleSchurEigenvalue
+#print axioms RidgeCCA.signedSampleSchurEigenvalue
+#check @RidgeCCA.signedSampleSchurEigenvalue_increment
+#print axioms RidgeCCA.signedSampleSchurEigenvalue_increment
+#check @RidgeCCA.signedSampleSchurEigenvalue_increment_order
+#print axioms RidgeCCA.signedSampleSchurEigenvalue_increment_order
+#check @RidgeCCA.signedSampleSchurEigenvalue_abs_le_of_zero
+#print axioms RidgeCCA.signedSampleSchurEigenvalue_abs_le_of_zero
+#check @RidgeCCA.gaussian_signedSampleSchurEigenvalue_uniform
+#print axioms RidgeCCA.gaussian_signedSampleSchurEigenvalue_uniform
+
+-- Proposition C.2, positive-root multiplicities and the closed-window count.
+#check @RidgeCCA.OrderedPencilBasis.root_count_eq_shift_nullity
+#print axioms RidgeCCA.OrderedPencilBasis.root_count_eq_shift_nullity
+#check @RidgeCCA.signedSampleSchurEigenvalue_zero_count_eq_nullity
+#print axioms RidgeCCA.signedSampleSchurEigenvalue_zero_count_eq_nullity
+#check @RidgeCCA.signedSampleSchur_shift_nullity
+#print axioms RidgeCCA.signedSampleSchur_shift_nullity
+#check @RidgeCCA.pencilDetPolynomial
+#print axioms RidgeCCA.pencilDetPolynomial
+#check @RidgeCCA.OrderedPencilBasis.detPolynomial_rootMultiplicity
+#print axioms RidgeCCA.OrderedPencilBasis.detPolynomial_rootMultiplicity
+#check @RidgeCCA.branchZeroCount_le
+#print axioms RidgeCCA.branchZeroCount_le
+#check @RidgeCCA.signedSampleSchur_root_multiplicity
+#print axioms RidgeCCA.signedSampleSchur_root_multiplicity
+#check @RidgeCCA.signedSampleSchur_rootCount_le
+#print axioms RidgeCCA.signedSampleSchur_rootCount_le
+#check @RidgeCCA.hasLocalEdgeCount_of_schurCount
+#print axioms RidgeCCA.hasLocalEdgeCount_of_schurCount
+#check @RidgeCCA.gaussian_signedSampleSchur_rootCount_uniform
+#print axioms RidgeCCA.gaussian_signedSampleSchur_rootCount_uniform
+
+-- Proposition C.2, the Schur eigenvalue count from an imaginary resolvent trace.
+#check @RidgeCCA.realMatrix_complex_isHermitian
+#print axioms RidgeCCA.realMatrix_complex_isHermitian
+#check @RidgeCCA.realMatrix_complex_orderedEigenvalues
+#print axioms RidgeCCA.realMatrix_complex_orderedEigenvalues
+#check @RidgeCCA.hermitian_resolvent_trace
+#print axioms RidgeCCA.hermitian_resolvent_trace
+#check @RidgeCCA.resolvent_window_endpoint
+#print axioms RidgeCCA.resolvent_window_endpoint
+#check @RidgeCCA.hermitian_resolvent_trace_im
+#print axioms RidgeCCA.hermitian_resolvent_trace_im
+#check @RidgeCCA.hermitian_eigenvalue_count_le_resolvent_trace
+#print axioms RidgeCCA.hermitian_eigenvalue_count_le_resolvent_trace
+#check @RidgeCCA.real_eigenvalue_count_le_resolvent_trace
+#print axioms RidgeCCA.real_eigenvalue_count_le_resolvent_trace
+#check @RidgeCCA.signedSampleSchur_eigenvalue_count_le_resolvent_trace
+#print axioms RidgeCCA.signedSampleSchur_eigenvalue_count_le_resolvent_trace
+#check @RidgeCCA.signedSampleSchur_rootCount_le_resolvent_trace
+#print axioms RidgeCCA.signedSampleSchur_rootCount_le_resolvent_trace
+
+-- Proposition C.2, high-probability Schur count on the dyadic grid.
+#check @RidgeCCA.EdgeRadiusGrid.radius_bounds
+#print axioms RidgeCCA.EdgeRadiusGrid.radius_bounds
+#check @RidgeCCA.EdgeRadiusGrid.dyadic
+#print axioms RidgeCCA.EdgeRadiusGrid.dyadic
+#check @RidgeCCA.EdgeRadiusGrid.dyadic_steps_le_clog
+#print axioms RidgeCCA.EdgeRadiusGrid.dyadic_steps_le_clog
+#check @RidgeCCA.EdgeRadiusGrid.dyadic_steps_le_clog_eventually
+#print axioms RidgeCCA.EdgeRadiusGrid.dyadic_steps_le_clog_eventually
+#check @RidgeCCA.EdgeRadiusGrid.dyadic_card_le_eventually
+#print axioms RidgeCCA.EdgeRadiusGrid.dyadic_card_le_eventually
+#check @RidgeCCA.finiteGridLocalLaw_failure_le
+#print axioms RidgeCCA.finiteGridLocalLaw_failure_le
+#check @RidgeCCA.finiteGridLocalLaw_highProbability
+#print axioms RidgeCCA.finiteGridLocalLaw_highProbability
+#check @RidgeCCA.signedSampleSchurNormalizedTrace
+#print axioms RidgeCCA.signedSampleSchurNormalizedTrace
+#check @RidgeCCA.signedSampleSchur_count_of_local_law
+#print axioms RidgeCCA.signedSampleSchur_count_of_local_law
+#check @RidgeCCA.HasAveragedLocalLawOn
+#print axioms RidgeCCA.HasAveragedLocalLawOn
+#check @RidgeCCA.signedSampleSchur_dyadic_count_highProbability
+#print axioms RidgeCCA.signedSampleSchur_dyadic_count_highProbability
+
+-- Proposition C.2, confinement by the signs of the smallest Schur eigenvalue.
+#check @RidgeCCA.signedSampleSchurMinEigenvalue
+#print axioms RidgeCCA.signedSampleSchurMinEigenvalue
+#check @RidgeCCA.signedSampleSchurMinEigenvalue_sign_iff
+#print axioms RidgeCCA.signedSampleSchurMinEigenvalue_sign_iff
+#check @RidgeCCA.signedSampleSchurMinEigenvalue_bracket
+#print axioms RidgeCCA.signedSampleSchurMinEigenvalue_bracket
+#check @RidgeCCA.edge_signs_of_local_slope
+#print axioms RidgeCCA.edge_signs_of_local_slope
+#check @RidgeCCA.IsBoundedInProbabilityAtRate
+#print axioms RidgeCCA.IsBoundedInProbabilityAtRate
+#check @RidgeCCA.IsBoundedInProbabilityAtRate.bandwidth
+#print axioms RidgeCCA.IsBoundedInProbabilityAtRate.bandwidth
+#check @RidgeCCA.HasMarginalEdgeEstimateOn
+#print axioms RidgeCCA.HasMarginalEdgeEstimateOn
+#check @RidgeCCA.signedSampleSchur_confinement_tail_le
+#print axioms RidgeCCA.signedSampleSchur_confinement_tail_le
+#check @RidgeCCA.signedSampleSchur_leadingRoot_confinement
+#print axioms RidgeCCA.signedSampleSchur_leadingRoot_confinement
+#check @RidgeCCA.signedSampleSchurMinEigenvalue_increment_lower
+#print axioms RidgeCCA.signedSampleSchurMinEigenvalue_increment_lower
+#check @RidgeCCA.signedSampleSchurMinEigenvalue_bracket_from_inner
+#print axioms RidgeCCA.signedSampleSchurMinEigenvalue_bracket_from_inner
+#check @RidgeCCA.signedSampleSchur_leadingRoot_confinement_fixed_offsets
+#print axioms RidgeCCA.signedSampleSchur_leadingRoot_confinement_fixed_offsets
+#check @RidgeCCA.OrderedPencilBasis.hasLocalEdgeCount_iff_selected
+#print axioms RidgeCCA.OrderedPencilBasis.hasLocalEdgeCount_iff_selected
+#check @RidgeCCA.signedSampleSchur_localPencilCount_highProbability
+#print axioms RidgeCCA.signedSampleSchur_localPencilCount_highProbability
+#check @RidgeCCA.gaussian_localPencilCount_highProbability
+#print axioms RidgeCCA.gaussian_localPencilCount_highProbability
+#check @RidgeCCA.probReal_tendsto_one_of_failure
+#print axioms RidgeCCA.probReal_tendsto_one_of_failure
+#check @RidgeCCA.EdgeTruncationBandwidth
+#print axioms RidgeCCA.EdgeTruncationBandwidth
+#check @RidgeCCA.EdgeTruncationBandwidth.scale_and_log
+#print axioms RidgeCCA.EdgeTruncationBandwidth.scale_and_log
+#check @RidgeCCA.HasUniformEdgeTruncation
+#print axioms RidgeCCA.HasUniformEdgeTruncation
+#check @RidgeCCA.HasUniformEdgeTruncation.mono
+#print axioms RidgeCCA.HasUniformEdgeTruncation.mono
+#check @RidgeCCA.uniformEdgeTruncation_of_selectedLocalEdgeCount
+#print axioms RidgeCCA.uniformEdgeTruncation_of_selectedLocalEdgeCount
+#check @RidgeCCA.quarticEdgeBandwidth_lower
+#print axioms RidgeCCA.quarticEdgeBandwidth_lower
+#check @RidgeCCA.quarticEdgeBandwidth
+#print axioms RidgeCCA.quarticEdgeBandwidth
+#check @RidgeCCA.EdgeTruncationBandwidth.of_quartic
+#print axioms RidgeCCA.EdgeTruncationBandwidth.of_quartic
+#check @RidgeCCA.powerEdgeBandwidth
+#print axioms RidgeCCA.powerEdgeBandwidth
+#check @RidgeCCA.EdgeTruncationBandwidth.power
+#print axioms RidgeCCA.EdgeTruncationBandwidth.power
+#check @RidgeCCA.gaussian_edgeTruncation_highProbability
+#print axioms RidgeCCA.gaussian_edgeTruncation_highProbability
+#check @RidgeCCA.exists_edgeWindowCutoff
+#print axioms RidgeCCA.exists_edgeWindowCutoff
+#check @RidgeCCA.edgeMass_le_of_weakTestLimits
+#print axioms RidgeCCA.edgeMass_le_of_weakTestLimits
+#check @RidgeCCA.empiricalEdgeMass_le_of_selectedLocalEdgeCount
+#print axioms RidgeCCA.empiricalEdgeMass_le_of_selectedLocalEdgeCount
+#check @RidgeCCA.ridgeEdgeTraceTest
+#print axioms RidgeCCA.ridgeEdgeTraceTest
+#check @RidgeCCA.limitingRidgeTrace_edgeMass_of_localCount
+#print axioms RidgeCCA.limitingRidgeTrace_edgeMass_of_localCount
+#check @RidgeCCA.boundaryEdge_mass_singleton_eq_zero
+#print axioms RidgeCCA.boundaryEdge_mass_singleton_eq_zero
+#check @RidgeCCA.boundaryEdge_integrableOn_and_integral_le
+#print axioms RidgeCCA.boundaryEdge_integrableOn_and_integral_le
+#check @RidgeCCA.boundaryEdge_integrableOn_Iic
+#print axioms RidgeCCA.boundaryEdge_integrableOn_Iic
+#check @RidgeCCA.boundaryEdge_integrable_of_ae_le
+#print axioms RidgeCCA.boundaryEdge_integrable_of_ae_le
+#check @RidgeCCA.gaussian_limitingTrace_edgeMass_and_boundaryIntegral
+#print axioms RidgeCCA.gaussian_limitingTrace_edgeMass_and_boundaryIntegral
+#check @RidgeCCA.fixedEdgeCutoff
+#print axioms RidgeCCA.fixedEdgeCutoff
+#check @RidgeCCA.fixedEdgeCutoff_spec
+#print axioms RidgeCCA.fixedEdgeCutoff_spec
+#check @RidgeCCA.cutoffInverseTest
+#print axioms RidgeCCA.cutoffInverseTest
+#check @RidgeCCA.cutoffInverseTest_apply
+#print axioms RidgeCCA.cutoffInverseTest_apply
+#check @RidgeCCA.abs_smoothed_sub_cutoffInverseTest_le
+#print axioms RidgeCCA.abs_smoothed_sub_cutoffInverseTest_le
+#check @RidgeCCA.ridgeMatrixTraceTest
+#print axioms RidgeCCA.ridgeMatrixTraceTest
+#check @RidgeCCA.trace_ridgeMatrixTraceTest
+#print axioms RidgeCCA.trace_ridgeMatrixTraceTest
+#check @RidgeCCA.ridgeMatrixTraceTest_norm_sub_le
+#print axioms RidgeCCA.ridgeMatrixTraceTest_norm_sub_le
+#check @RidgeCCA.randomLevelPerturbation_tendsToZero
+#print axioms RidgeCCA.randomLevelPerturbation_tendsToZero
+#check @RidgeCCA.cutoffSmoothedRidgeTrace
+#print axioms RidgeCCA.cutoffSmoothedRidgeTrace
+#check @RidgeCCA.HasRidgeMatrixWeakLimit
+#print axioms RidgeCCA.HasRidgeMatrixWeakLimit
+#check @RidgeCCA.HasRidgeMatrixWeakLimit.of_entries
+#print axioms RidgeCCA.HasRidgeMatrixWeakLimit.of_entries
+#check @RidgeCCA.cutoffSmoothedRidgeTrace_tendsTo
+#print axioms RidgeCCA.cutoffSmoothedRidgeTrace_tendsTo
+#check @RidgeCCA.paired_cutoffSmoothedRidgeTrace_tendsTo
+#print axioms RidgeCCA.paired_cutoffSmoothedRidgeTrace_tendsTo
+
+-- Appendix C, Lemma C.3, removal of the cutoff at a random center.
+#check @RidgeCCA.smoothedRidgeTrace
+#print axioms RidgeCCA.smoothedRidgeTrace
+#check @RidgeCCA.smoothedRidgeTrace_sub_cutoff_le
+#print axioms RidgeCCA.smoothedRidgeTrace_sub_cutoff_le
+#check @RidgeCCA.matrixPosSemidef_opNorm_le_trace
+#print axioms RidgeCCA.matrixPosSemidef_opNorm_le_trace
+#check @RidgeCCA.matrixTrace_variation_le
+#print axioms RidgeCCA.matrixTrace_variation_le
+#check @RidgeCCA.matrixTrace_integral_eq
+#print axioms RidgeCCA.matrixTrace_integral_eq
+#check @RidgeCCA.limitingInverse_integrable_and_cutoff_tail
+#print axioms RidgeCCA.limitingInverse_integrable_and_cutoff_tail
+#check @RidgeCCA.HasRidgeMatrixWeakLimit.trace
+#print axioms RidgeCCA.HasRidgeMatrixWeakLimit.trace
+#check @RidgeCCA.leadingRoot_upperTail_of_confinement
+#print axioms RidgeCCA.leadingRoot_upperTail_of_confinement
+#check @RidgeCCA.gaussian_smoothedRidgeTrace_randomCenter
+#print axioms RidgeCCA.gaussian_smoothedRidgeTrace_randomCenter
+
+-- Appendix C, restoration of the two signal columns.
+#check @RidgeCCA.complexPrincipalResolvent_rank_sub_le
+#print axioms RidgeCCA.complexPrincipalResolvent_rank_sub_le
+#check @RidgeCCA.complexPrincipalResolvent_bulk_rank_sub_le
+#print axioms RidgeCCA.complexPrincipalResolvent_bulk_rank_sub_le
+#check @RidgeCCA.complexEmbedBulk
+#print axioms RidgeCCA.complexEmbedBulk
+#check @RidgeCCA.complexPrincipalResolvent_reindex_rank_sub_le
+#print axioms RidgeCCA.complexPrincipalResolvent_reindex_rank_sub_le
+#check @RidgeCCA.complexEmbedBulk_norm_le
+#print axioms RidgeCCA.complexEmbedBulk_norm_le
+#check @RidgeCCA.realMatrix_complex_opNorm_eq
+#print axioms RidgeCCA.realMatrix_complex_opNorm_eq
+#check @RidgeCCA.realMatrix_complex_lower_bound
+#print axioms RidgeCCA.realMatrix_complex_lower_bound
+#check @RidgeCCA.complexPencil_isUnit_and_norm_inv_le
+#print axioms RidgeCCA.complexPencil_isUnit_and_norm_inv_le
+#check @RidgeCCA.realPencil_complex_isUnit_and_norm_inv_le
+#print axioms RidgeCCA.realPencil_complex_isUnit_and_norm_inv_le
+#check @RidgeCCA.complexViewProjection
+#print axioms RidgeCCA.complexViewProjection
+#check @RidgeCCA.complexNormalizedTraceMatrix
+#print axioms RidgeCCA.complexNormalizedTraceMatrix
+#check @RidgeCCA.complexNormalizedTraceMatrix_sub
+#print axioms RidgeCCA.complexNormalizedTraceMatrix_sub
+#check @RidgeCCA.complexViewProjection_opNorm_le
+#print axioms RidgeCCA.complexViewProjection_opNorm_le
+#check @RidgeCCA.complex_trace_norm_le_rank_mul_opNorm
+#print axioms RidgeCCA.complex_trace_norm_le_rank_mul_opNorm
+#check @RidgeCCA.complex_projected_trace_norm_le
+#print axioms RidgeCCA.complex_projected_trace_norm_le
+#check @RidgeCCA.complexNormalizedTraceMatrix_entry_le
+#print axioms RidgeCCA.complexNormalizedTraceMatrix_entry_le
+#check @RidgeCCA.complexNormalizedTraceMatrix_real_opNorm_le
+#print axioms RidgeCCA.complexNormalizedTraceMatrix_real_opNorm_le
+#check @RidgeCCA.complexRidgePencil
+#print axioms RidgeCCA.complexRidgePencil
+#check @RidgeCCA.complexRidgePencil_bulkBlock
+#print axioms RidgeCCA.complexRidgePencil_bulkBlock
+#check @RidgeCCA.trace_diagonal_embed_bulk
+#print axioms RidgeCCA.trace_diagonal_embed_bulk
+#check @RidgeCCA.OrderedPencilBasis.complex_shifted_inverse_eq_sum
+#print axioms RidgeCCA.OrderedPencilBasis.complex_shifted_inverse_eq_sum
+#check @RidgeCCA.complexNormalizedTraceMatrix_resolvent_re
+#print axioms RidgeCCA.complexNormalizedTraceMatrix_resolvent_re
+#check @RidgeCCA.complexNormalizedTraceMatrix_embed_bulk
+#print axioms RidgeCCA.complexNormalizedTraceMatrix_embed_bulk
+#check @RidgeCCA.realMatrix_orthogonal_opNorm_eq
+#print axioms RidgeCCA.realMatrix_orthogonal_opNorm_eq
+#check @RidgeCCA.complexNormalizedTraceMatrix_frame
+#print axioms RidgeCCA.complexNormalizedTraceMatrix_frame
+#check @RidgeCCA.complexRidgePencil_isUnit_norm_inv_le
+#print axioms RidgeCCA.complexRidgePencil_isUnit_norm_inv_le
+#check @RidgeCCA.complexRidgeResolvent_restoration
+#print axioms RidgeCCA.complexRidgeResolvent_restoration
+#check @RidgeCCA.signalColumn_trace_restoration_le
+#print axioms RidgeCCA.signalColumn_trace_restoration_le
+#check @RidgeCCA.SphericalDesign.RestoredPencil.noise_bulkGram_eq
+#print axioms RidgeCCA.SphericalDesign.RestoredPencil.noise_bulkGram_eq
+#check @RidgeCCA.SphericalDesign.signalColumnTraceError
+#print axioms RidgeCCA.SphericalDesign.signalColumnTraceError
+#check @RidgeCCA.SphericalDesign.signalColumnTraceError_le
+#print axioms RidgeCCA.SphericalDesign.signalColumnTraceError_le
+#check @RidgeCCA.SphericalDesign.gaussian_signalColumnTrace_uniform
+#print axioms RidgeCCA.SphericalDesign.gaussian_signalColumnTrace_uniform
+#check @RidgeCCA.SphericalDesign.PairedBulkRestoration.smoothedTraceError
+#print axioms RidgeCCA.SphericalDesign.PairedBulkRestoration.smoothedTraceError
+#check @RidgeCCA.SphericalDesign.PairedBulkRestoration.smoothedTraceError_max_isBoundedInProbabilityAtRate
+#print axioms RidgeCCA.SphericalDesign.PairedBulkRestoration.smoothedTraceError_max_isBoundedInProbabilityAtRate
+#check @RidgeCCA.SphericalDesign.gaussian_paired_smoothedTraceError_rate
+#print axioms RidgeCCA.SphericalDesign.gaussian_paired_smoothedTraceError_rate
+#check @RidgeCCA.EdgeTruncationBandwidth.inv_sampleSize_mul_tendsTo_zero
+#print axioms RidgeCCA.EdgeTruncationBandwidth.inv_sampleSize_mul_tendsTo_zero
+#check @RidgeCCA.EdgeTruncationBandwidth.restorationError_tendsToZero
+#print axioms RidgeCCA.EdgeTruncationBandwidth.restorationError_tendsToZero
+
+-- Appendix C, full trace at the fitted leading root.
+#check @RidgeCCA.smoothedRidgeTraceMatrix_eq_at_leadingRoot
+#print axioms RidgeCCA.smoothedRidgeTraceMatrix_eq_at_leadingRoot
+#check @RidgeCCA.SphericalDesign.reducedBulkRow
+#print axioms RidgeCCA.SphericalDesign.reducedBulkRow
+#check @RidgeCCA.SphericalDesign.reducedBulkXRow
+#print axioms RidgeCCA.SphericalDesign.reducedBulkXRow
+#check @RidgeCCA.SphericalDesign.reducedBulkYRow
+#print axioms RidgeCCA.SphericalDesign.reducedBulkYRow
+#check @RidgeCCA.SphericalDesign.exists_aligned_view_frames
+#print axioms RidgeCCA.SphericalDesign.exists_aligned_view_frames
+#check @RidgeCCA.SphericalDesign.reducedBulkRow_gaussian
+#print axioms RidgeCCA.SphericalDesign.reducedBulkRow_gaussian
+#check @RidgeCCA.SphericalDesign.reducedBulkRows_gaussian
+#print axioms RidgeCCA.SphericalDesign.reducedBulkRows_gaussian
+#check @RidgeCCA.SphericalDesign.reducedBulk_analysisRows
+#print axioms RidgeCCA.SphericalDesign.reducedBulk_analysisRows
+#check @RidgeCCA.SphericalDesign.reducedBulk_analysisGram
+#print axioms RidgeCCA.SphericalDesign.reducedBulk_analysisGram
+#check @RidgeCCA.SphericalDesign.reducedBulk_centeredGram_contrasts
+#print axioms RidgeCCA.SphericalDesign.reducedBulk_centeredGram_contrasts
+#check @RidgeCCA.SphericalDesign.reducedBulk_centeredGram_independent_contrasts
+#print axioms RidgeCCA.SphericalDesign.reducedBulk_centeredGram_independent_contrasts
+#check @RidgeCCA.SphericalDesign.reducedBulk_root_le_full
+#print axioms RidgeCCA.SphericalDesign.reducedBulk_root_le_full
+#check @RidgeCCA.SphericalDesign.bulk_aspect_of_full_aspect
+#print axioms RidgeCCA.SphericalDesign.bulk_aspect_of_full_aspect
+#check @RidgeCCA.SphericalDesign.fittedLeadingRoot_limit_edge
+#print axioms RidgeCCA.SphericalDesign.fittedLeadingRoot_limit_edge
+#check @RidgeCCA.SphericalDesign.gaussian_fittedLeadingRoot_tendsTo_fullRootLimit
+#print axioms RidgeCCA.SphericalDesign.gaussian_fittedLeadingRoot_tendsTo_fullRootLimit
+#check @RidgeCCA.SphericalDesign.fittedTraceMatrix_tendsTo_of_bulk
+#print axioms RidgeCCA.SphericalDesign.fittedTraceMatrix_tendsTo_of_bulk
+#check @RidgeCCA.HasBulkSchurEdgeEstimates
+#print axioms RidgeCCA.HasBulkSchurEdgeEstimates
+#check @RidgeCCA.bulkTrace_randomCenter_of_schurEdgeEstimates
+#print axioms RidgeCCA.bulkTrace_randomCenter_of_schurEdgeEstimates
+#check @RidgeCCA.SphericalDesign.gaussian_fittedTraceMatrix_tendsTo_of_fanSunWang
+#print axioms RidgeCCA.SphericalDesign.gaussian_fittedTraceMatrix_tendsTo_of_fanSunWang
+
+-- Appendix C, the weighted resolvent and its Schur formula.
+#check @RidgeCCA.SphericalDesign.bulk_weighted_resolvent_eq_trace_test
+#print axioms RidgeCCA.SphericalDesign.bulk_weighted_resolvent_eq_trace_test
+#check @RidgeCCA.SphericalDesign.effectiveBlock_trace_eq_normalizedTraceMatrix
+#print axioms RidgeCCA.SphericalDesign.effectiveBlock_trace_eq_normalizedTraceMatrix
+#check @RidgeCCA.SphericalDesign.effectiveBlock_trace_eq_normalizedTraceMatrix_same_rows
+#print axioms RidgeCCA.SphericalDesign.effectiveBlock_trace_eq_normalizedTraceMatrix_same_rows
+#check @RidgeCCA.SphericalDesign.dysonWeightedTrace
+#print axioms RidgeCCA.SphericalDesign.dysonWeightedTrace
+#check @RidgeCCA.SphericalDesign.dysonWeightedTrace_forward
+#print axioms RidgeCCA.SphericalDesign.dysonWeightedTrace_forward
+#check @RidgeCCA.SphericalDesign.weightedTrace_eq_dysonWeightedTrace
+#print axioms RidgeCCA.SphericalDesign.weightedTrace_eq_dysonWeightedTrace
+#check @RidgeCCA.SphericalDesign.weightedTrace_eq_dysonWeightedTrace_exterior
+#print axioms RidgeCCA.SphericalDesign.weightedTrace_eq_dysonWeightedTrace_exterior
+#check @RidgeCCA.neg_weightedInverseIntegral_tendsto_from_right
+#print axioms RidgeCCA.neg_weightedInverseIntegral_tendsto_from_right
+#check @RidgeCCA.neg_weightedInverseIntegral_boundary_of_edgeMass
+#print axioms RidgeCCA.neg_weightedInverseIntegral_boundary_of_edgeMass
+#check @RidgeCCA.SphericalDesign.weightedTrace_eq_explicit
+#print axioms RidgeCCA.SphericalDesign.weightedTrace_eq_explicit
+#check @RidgeCCA.SphericalDesign.exteriorDysonTraceMatrix_tendsto_boundary
+#print axioms RidgeCCA.SphericalDesign.exteriorDysonTraceMatrix_tendsto_boundary
+#check @RidgeCCA.SphericalDesign.weightedTrace_boundary_identity
+#print axioms RidgeCCA.SphericalDesign.weightedTrace_boundary_identity
+#check @RidgeCCA.SphericalDesign.schurWeightedExterior_identification
+#print axioms RidgeCCA.SphericalDesign.schurWeightedExterior_identification
+#check @RidgeCCA.SphericalDesign.PairedBulkRestoration.schurWeightedExterior_of_FSW
+#print axioms RidgeCCA.SphericalDesign.PairedBulkRestoration.schurWeightedExterior_of_FSW
+#check @RidgeCCA.SphericalDesign.schurLimit_eq_of_event_identity
+#print axioms RidgeCCA.SphericalDesign.schurLimit_eq_of_event_identity
+#check @RidgeCCA.SphericalDesign.effectiveTraceSpectralWeight_eq_edgeModeWeight
+#print axioms RidgeCCA.SphericalDesign.effectiveTraceSpectralWeight_eq_edgeModeWeight
+#check @RidgeCCA.SphericalDesign.effectiveBlock_trace_eq_weighted_resolvent
+#print axioms RidgeCCA.SphericalDesign.effectiveBlock_trace_eq_weighted_resolvent
+#check @RidgeCCA.SphericalDesign.schurTraceMatrixAt
+#print axioms RidgeCCA.SphericalDesign.schurTraceMatrixAt
+#check @RidgeCCA.SphericalDesign.gaussian_weightedResolventIntegral_eq_schur
+#print axioms RidgeCCA.SphericalDesign.gaussian_weightedResolventIntegral_eq_schur
+#check @RidgeCCA.SphericalDesign.gaussian_fittedTraceMatrix_tendsTo_explicitSchur
+#print axioms RidgeCCA.SphericalDesign.gaussian_fittedTraceMatrix_tendsTo_explicitSchur
+#check @RidgeCCA.SphericalDesign.scalarCriticalSquaredCorrelation_exterior_one_gt_one
+#print axioms RidgeCCA.SphericalDesign.scalarCriticalSquaredCorrelation_exterior_one_gt_one
+#check @RidgeCCA.SphericalDesign.fullRootLimit_lt_one
+#print axioms RidgeCCA.SphericalDesign.fullRootLimit_lt_one
+#check @RidgeCCA.SphericalDesign.PairedBulkRestoration.exterior_effective_moving
+#print axioms RidgeCCA.SphericalDesign.PairedBulkRestoration.exterior_effective_moving
+#check @RidgeCCA.SphericalDesign.gaussian_paired_restoration_aligned_grams
+#print axioms RidgeCCA.SphericalDesign.gaussian_paired_restoration_aligned_grams
+#check @RidgeCCA.SphericalDesign.gaussian_paired_restoration_with_aligned_weak_limit
+#print axioms RidgeCCA.SphericalDesign.gaussian_paired_restoration_with_aligned_weak_limit
+#check @RidgeCCA.SphericalDesign.gaussian_aligned_weightedInverseIntegral_boundary
+#print axioms RidgeCCA.SphericalDesign.gaussian_aligned_weightedInverseIntegral_boundary
+
+-- Appendix C, sensitivity of the whitened data matrix.
+#check @RidgeCCA.frobenius_norm_sq_eq_sum_sq
+#print axioms RidgeCCA.frobenius_norm_sq_eq_sum_sq
+#check @RidgeCCA.frobenius_cfc_sub_le_of_eigenvalues
+#print axioms RidgeCCA.frobenius_cfc_sub_le_of_eigenvalues
+#check @RidgeCCA.frobenius_cfc_sub_le
+#print axioms RidgeCCA.frobenius_cfc_sub_le
+#check @RidgeCCA.ridgeDataFactor_opNorm_le_one
+#print axioms RidgeCCA.ridgeDataFactor_opNorm_le_one
+#check @RidgeCCA.sampleCenter_frobenius_le
+#print axioms RidgeCCA.sampleCenter_frobenius_le
+#check @RidgeCCA.ccaAnalysisRows_frobenius_sub_le
+#print axioms RidgeCCA.ccaAnalysisRows_frobenius_sub_le
+#check @RidgeCCA.ridgeDataDilation
+#print axioms RidgeCCA.ridgeDataDilation
+#check @RidgeCCA.ridgeDataWhitening
+#print axioms RidgeCCA.ridgeDataWhitening
+#check @RidgeCCA.ridgeDataDilation_isHermitian
+#print axioms RidgeCCA.ridgeDataDilation_isHermitian
+#check @RidgeCCA.ridgeDataDilation_cfc
+#print axioms RidgeCCA.ridgeDataDilation_cfc
+#check @RidgeCCA.ridgeDataDilation_frobenius
+#print axioms RidgeCCA.ridgeDataDilation_frobenius
+#check @RidgeCCA.ridgeDataWhitening_frobenius_lipschitz
+#print axioms RidgeCCA.ridgeDataWhitening_frobenius_lipschitz
+#check @RidgeCCA.hasDerivAt_ridgeDataFactor
+#print axioms RidgeCCA.hasDerivAt_ridgeDataFactor
+#check @RidgeCCA.norm_deriv_ridgeDataFactor_le
+#print axioms RidgeCCA.norm_deriv_ridgeDataFactor_le
+#check @RidgeCCA.ridgeDataFactor_penalty_sub_le
+#print axioms RidgeCCA.ridgeDataFactor_penalty_sub_le
+#check @RidgeCCA.hasDerivAt_ridgeScalar
+#print axioms RidgeCCA.hasDerivAt_ridgeScalar
+#check @RidgeCCA.ridgeScalar_sub_le
+#print axioms RidgeCCA.ridgeScalar_sub_le
+#check @RidgeCCA.ridgeWhitenedSample
+#print axioms RidgeCCA.ridgeWhitenedSample
+#check @RidgeCCA.ridgeWhitenedSample_eq
+#print axioms RidgeCCA.ridgeWhitenedSample_eq
+#check @RidgeCCA.ridgeWhitenedSample_opNorm_le_one
+#print axioms RidgeCCA.ridgeWhitenedSample_opNorm_le_one
+#check @RidgeCCA.ridgeWhitenedSample_norm_deriv_le
+#print axioms RidgeCCA.ridgeWhitenedSample_norm_deriv_le
+#check @RidgeCCA.ridgeWhitenedSample_frobenius_sub_le
+#print axioms RidgeCCA.ridgeWhitenedSample_frobenius_sub_le
+#check @RidgeCCA.ridgeWhitenedAnalysisRows_frobenius_sub_le
+#print axioms RidgeCCA.ridgeWhitenedAnalysisRows_frobenius_sub_le
+
+-- Appendix C, the whitened pencil and symmetric trace weights.
+#check @RidgeCCA.whitenedJointPencilWeights_frobenius_sub_le
+#print axioms RidgeCCA.whitenedJointPencilWeights_frobenius_sub_le
+#check @RidgeCCA.whitenedPencilWeights_frobenius_sub_le
+#print axioms RidgeCCA.whitenedPencilWeights_frobenius_sub_le
+#check @RidgeCCA.whitenedAnalysisPencilWeights_frobenius_sub_le
+#print axioms RidgeCCA.whitenedAnalysisPencilWeights_frobenius_sub_le
+#check @RidgeCCA.ridgeDataDilation_opNorm_le
+#print axioms RidgeCCA.ridgeDataDilation_opNorm_le
+#check @RidgeCCA.ridgeDataDilation_crossGram_opNorm_le_one
+#print axioms RidgeCCA.ridgeDataDilation_crossGram_opNorm_le_one
+#check @RidgeCCA.whitenedWeightXX_opNorm_le_one
+#print axioms RidgeCCA.whitenedWeightXX_opNorm_le_one
+#check @RidgeCCA.whitenedWeightYY_opNorm_le_one
+#print axioms RidgeCCA.whitenedWeightYY_opNorm_le_one
+#check @RidgeCCA.whitenedWeightXY_opNorm_le_half
+#print axioms RidgeCCA.whitenedWeightXY_opNorm_le_half
+#check @RidgeCCA.whitenedSamplePencilWeights_opNorm_le
+#print axioms RidgeCCA.whitenedSamplePencilWeights_opNorm_le
+#check @RidgeCCA.empiricalGram_fromCols_eq_blocks
+#print axioms RidgeCCA.empiricalGram_fromCols_eq_blocks
+#check @RidgeCCA.ridgeWhitenedSample_transpose_mul
+#print axioms RidgeCCA.ridgeWhitenedSample_transpose_mul
+#check @RidgeCCA.whitenedRidgePencil_eq_dilation
+#print axioms RidgeCCA.whitenedRidgePencil_eq_dilation
+#check @RidgeCCA.edgeModeWeight_eq_whitenedWeight_quadratics
+#print axioms RidgeCCA.edgeModeWeight_eq_whitenedWeight_quadratics
+#check @RidgeCCA.whitenedWeightXX
+#print axioms RidgeCCA.whitenedWeightXX
+#check @RidgeCCA.whitenedWeightYY
+#print axioms RidgeCCA.whitenedWeightYY
+#check @RidgeCCA.whitenedWeightXY
+#print axioms RidgeCCA.whitenedWeightXY
+#check @RidgeCCA.ridgeDataDilation_frobenius_sub
+#print axioms RidgeCCA.ridgeDataDilation_frobenius_sub
+#check @RidgeCCA.whitenedWeightXX_frobenius_sub
+#print axioms RidgeCCA.whitenedWeightXX_frobenius_sub
+#check @RidgeCCA.whitenedWeightYY_frobenius_sub
+#print axioms RidgeCCA.whitenedWeightYY_frobenius_sub
+#check @RidgeCCA.whitenedWeightXY_frobenius_sub
+#print axioms RidgeCCA.whitenedWeightXY_frobenius_sub
+#check @RidgeCCA.frobenius_mul_le_of_opNorm_le_one
+#print axioms RidgeCCA.frobenius_mul_le_of_opNorm_le_one
+#check @RidgeCCA.whitenedProduct_frobenius_sub_le
+#print axioms RidgeCCA.whitenedProduct_frobenius_sub_le
+
+-- Appendix C, normalized weighted traces at the fitted leading root.
+#check @RidgeCCA.fittedRidgeEntryTrace_bandwidth_sub_le
+#print axioms RidgeCCA.fittedRidgeEntryTrace_bandwidth_sub_le
+#check @RidgeCCA.smoothedRidgeTraceMatrix_data_sub_le
+#print axioms RidgeCCA.smoothedRidgeTraceMatrix_data_sub_le
+#check @RidgeCCA.smoothedRidgeTraceMatrix_data_lipschitzWith
+#print axioms RidgeCCA.smoothedRidgeTraceMatrix_data_lipschitzWith
+#check @RidgeCCA.smoothedRidgeTrace_eq_fittedWeightedResolventTrace
+#print axioms RidgeCCA.smoothedRidgeTrace_eq_fittedWeightedResolventTrace
+#check @RidgeCCA.smoothedRidgeTraceMatrix_eq_fittedWeightedResolventTrace
+#print axioms RidgeCCA.smoothedRidgeTraceMatrix_eq_fittedWeightedResolventTrace
+#check @RidgeCCA.realMatrix_opNorm_le_frobenius
+#print axioms RidgeCCA.realMatrix_opNorm_le_frobenius
+#check @RidgeCCA.selectedRidgeRoot_frobenius_sub_le
+#print axioms RidgeCCA.selectedRidgeRoot_frobenius_sub_le
+#check @RidgeCCA.empiricalRidgeRoot_frobenius_sub_le
+#print axioms RidgeCCA.empiricalRidgeRoot_frobenius_sub_le
+#check @RidgeCCA.realMatrix_complex_opNorm_eq_general
+#print axioms RidgeCCA.realMatrix_complex_opNorm_eq_general
+#check @RidgeCCA.fittedResolvent_isUnit_and_norm_le
+#print axioms RidgeCCA.fittedResolvent_isUnit_and_norm_le
+#check @RidgeCCA.fittedResolvent_sub_le
+#print axioms RidgeCCA.fittedResolvent_sub_le
+#check @RidgeCCA.fittedWeightedResolventTrace_sub_le
+#print axioms RidgeCCA.fittedWeightedResolventTrace_sub_le
+#check @RidgeCCA.OrderedPencilBasis.weighted_resolvent_trace_re
+#print axioms RidgeCCA.OrderedPencilBasis.weighted_resolvent_trace_re
+#check @RidgeCCA.fittedRidgeEntryTrace
+#print axioms RidgeCCA.fittedRidgeEntryTrace
+#check @RidgeCCA.fittedRidgeEntryTrace_re
+#print axioms RidgeCCA.fittedRidgeEntryTrace_re
+#check @RidgeCCA.fittedRidgeEntryTrace_sub_le
+#print axioms RidgeCCA.fittedRidgeEntryTrace_sub_le
+#check @RidgeCCA.fittedWeightedResolventTrace
+#print axioms RidgeCCA.fittedWeightedResolventTrace
+
+-- Appendix C, concentration of the fitted trace entries under Gaussian sampling.
+#check @RidgeCCA.centered_subgaussian_of_smooth_approx
+#print axioms RidgeCCA.centered_subgaussian_of_smooth_approx
+#check @ProbabilityTheory.gaussianConcentrationConst
+#print axioms ProbabilityTheory.gaussianConcentrationConst
+#check @ProbabilityTheory.coe_gaussianConcentrationConst
+#print axioms ProbabilityTheory.coe_gaussianConcentrationConst
+#check @ProbabilityTheory.integral_comp_rotation_swap_prod
+#print axioms ProbabilityTheory.integral_comp_rotation_swap_prod
+#check @ProbabilityTheory.integral_exp_inner_gradient_prod_stdGaussian_le
+#print axioms ProbabilityTheory.integral_exp_inner_gradient_prod_stdGaussian_le
+#check @ProbabilityTheory.hasSubgaussianMGF_sub_integral_stdGaussian
+#print axioms ProbabilityTheory.hasSubgaussianMGF_sub_integral_stdGaussian
+#check @RidgeCCA.gaussianRotation_smooth_subgaussian
+#print axioms RidgeCCA.gaussianRotation_smooth_subgaussian
+#check @ProbabilityTheory.stdGaussian_map_toDual
+#print axioms ProbabilityTheory.stdGaussian_map_toDual
+#check @ProbabilityTheory.IsGaussian.integrable_exp_mul_norm
+#print axioms ProbabilityTheory.IsGaussian.integrable_exp_mul_norm
+#check @ProbabilityTheory.IsGaussian.integrable_exp_of_abs_le_add_mul_norm
+#print axioms ProbabilityTheory.IsGaussian.integrable_exp_of_abs_le_add_mul_norm
+#check @ProbabilityTheory.IsGaussian.integrable_of_abs_le_add_mul_norm
+#print axioms ProbabilityTheory.IsGaussian.integrable_of_abs_le_add_mul_norm
+#check @ProbabilityTheory.IsGaussian.integrable_exp_of_norm_gradient_le
+#print axioms ProbabilityTheory.IsGaussian.integrable_exp_of_norm_gradient_le
+#check @ProbabilityTheory.IsGaussian.integrable_of_norm_gradient_le
+#print axioms ProbabilityTheory.IsGaussian.integrable_of_norm_gradient_le
+#check @hasDerivAt_comp_quarterCircle
+#print axioms hasDerivAt_comp_quarterCircle
+#check @sub_eq_integral_quarterCircle
+#print axioms sub_eq_integral_quarterCircle
+#check @exp_mul_integral_le_integral_exp
+#print axioms exp_mul_integral_le_integral_exp
+#check @RidgeCCA.centered_tail_of_identDistrib_subgaussian
+#print axioms RidgeCCA.centered_tail_of_identDistrib_subgaussian
+#check @RidgeCCA.fittedTrace_gaussian_exponent
+#print axioms RidgeCCA.fittedTrace_gaussian_exponent
+#check @lipschitzWith_of_norm_gradient_le
+#print axioms lipschitzWith_of_norm_gradient_le
+#check @abs_le_of_norm_gradient_le
+#print axioms abs_le_of_norm_gradient_le
+#check @abs_inner_gradient_le
+#print axioms abs_inner_gradient_le
+#check @ContDiff.continuous_gradient
+#print axioms ContDiff.continuous_gradient
+#check @RidgeCCA.exists_smooth_lipschitz_dist_le
+#print axioms RidgeCCA.exists_smooth_lipschitz_dist_le
+#check @RidgeCCA.gaussianTraceRows
+#print axioms RidgeCCA.gaussianTraceRows
+#check @RidgeCCA.gaussianTraceRows_lipschitzWith
+#print axioms RidgeCCA.gaussianTraceRows_lipschitzWith
+#check @RidgeCCA.gaussianTraceRows_row_law
+#print axioms RidgeCCA.gaussianTraceRows_row_law
+#check @RidgeCCA.gaussianTraceRows_identDistrib
+#print axioms RidgeCCA.gaussianTraceRows_identDistrib
+#check @RidgeCCA.hasSubgaussianMGF_centered_stdGaussian_of_lipschitz
+#print axioms RidgeCCA.hasSubgaussianMGF_centered_stdGaussian_of_lipschitz
+#check @RidgeCCA.gaussian_smoothedRidgeTraceMatrix_entry_tail
+#print axioms RidgeCCA.gaussian_smoothedRidgeTraceMatrix_entry_tail
+#check @RidgeCCA.SphericalDesign.gaussian_smoothedTrace_entry_tail
+#print axioms RidgeCCA.SphericalDesign.gaussian_smoothedTrace_entry_tail
+
+-- Appendix C, deterministic penalty dependence of the real smoothed trace.
+#check @RidgeCCA.expected_smoothedRidgeTraceMatrix_penalty_lipschitzOnWith
+#print axioms RidgeCCA.expected_smoothedRidgeTraceMatrix_penalty_lipschitzOnWith
+#check @RidgeCCA.fittedWeightedResolventTrace_abs_re_le
+#print axioms RidgeCCA.fittedWeightedResolventTrace_abs_re_le
+#check @RidgeCCA.fittedWeightedResolventTrace_weight_sub_re_le
+#print axioms RidgeCCA.fittedWeightedResolventTrace_weight_sub_re_le
+#check @RidgeCCA.fittedWeightedResolventTrace_zero_re
+#print axioms RidgeCCA.fittedWeightedResolventTrace_zero_re
+#check @RidgeCCA.ridgeWhitenedSample_penalty_sub_le
+#print axioms RidgeCCA.ridgeWhitenedSample_penalty_sub_le
+#check @RidgeCCA.smoothedRidgeTraceMatrix_penalty_lipschitzOnWith
+#print axioms RidgeCCA.smoothedRidgeTraceMatrix_penalty_lipschitzOnWith
+#check @RidgeCCA.smoothedRidgeTraceMatrix_penalty_sub_le
+#print axioms RidgeCCA.smoothedRidgeTraceMatrix_penalty_sub_le
+#check @RidgeCCA.whitenedProduct_opNorm_sub_le
+#print axioms RidgeCCA.whitenedProduct_opNorm_sub_le
+#check @RidgeCCA.whitenedSamplePencilWeights_penalty_sub_le
+#print axioms RidgeCCA.whitenedSamplePencilWeights_penalty_sub_le
+
+-- Appendix C, uniform concentration of centered smoothed trace entries.
+#check @RidgeCCA.SphericalDesign.gaussian_centeredTrace_uniform_on_compact
+#print axioms RidgeCCA.SphericalDesign.gaussian_centeredTrace_uniform_on_compact
+#check @RidgeCCA.aemeasurable_compact_ciSup_of_continuous
+#print axioms RidgeCCA.aemeasurable_compact_ciSup_of_continuous
+#check @RidgeCCA.centeredTraceSup_aemeasurable_of_integrable
+#print axioms RidgeCCA.centeredTraceSup_aemeasurable_of_integrable
+#check @RidgeCCA.exists_penaltyNet
+#print axioms RidgeCCA.exists_penaltyNet
+#check @RidgeCCA.gaussian_centeredTraceSup_aemeasurable
+#print axioms RidgeCCA.gaussian_centeredTraceSup_aemeasurable
+#check @RidgeCCA.gaussian_smoothedRidgeTraceMatrix_finiteNet_tail
+#print axioms RidgeCCA.gaussian_smoothedRidgeTraceMatrix_finiteNet_tail
+#check @RidgeCCA.gaussian_smoothedTrace_entry_uniform_tail
+#print axioms RidgeCCA.gaussian_smoothedTrace_entry_uniform_tail
+#check @RidgeCCA.gaussian_smoothedTrace_uniform_concentration
+#print axioms RidgeCCA.gaussian_smoothedTrace_uniform_concentration
+#check @RidgeCCA.traceNetMesh
+#print axioms RidgeCCA.traceNetMesh
+#check @RidgeCCA.traceNetMesh_div_sq_tendsto_zero
+#print axioms RidgeCCA.traceNetMesh_div_sq_tendsto_zero
+#check @RidgeCCA.traceNetMesh_eventually_pos_le_one
+#print axioms RidgeCCA.traceNetMesh_eventually_pos_le_one
+#check @RidgeCCA.traceNetMesh_exp_tendsto_zero
+#print axioms RidgeCCA.traceNetMesh_exp_tendsto_zero
+#check @RidgeCCA.traceNetMesh_inv_sq_le
+#print axioms RidgeCCA.traceNetMesh_inv_sq_le
+
+#check @RidgeCCA.compact_uniform_of_sequential
+#print axioms RidgeCCA.compact_uniform_of_sequential
+#check @RidgeCCA.deterministicCenter_tendsto_of_real_tails
+#print axioms RidgeCCA.deterministicCenter_tendsto_of_real_tails
+#check @RidgeCCA.matrixEntry_real_tail_of_opNorm
+#print axioms RidgeCCA.matrixEntry_real_tail_of_opNorm
+#check @RidgeCCA.expectedMatrixEntry_tendsto_of_tails
+#print axioms RidgeCCA.expectedMatrixEntry_tendsto_of_tails
+#check @RidgeCCA.traceMatrix_tendsto_of_entries
+#print axioms RidgeCCA.traceMatrix_tendsto_of_entries
+#check @RidgeCCA.uniformTraceTail_of_centered_entries
+#print axioms RidgeCCA.uniformTraceTail_of_centered_entries
+#check @RidgeCCA.SphericalDesign.gaussian_fittedTrace_entry_sub_expectation_uniform_tail
+#print axioms RidgeCCA.SphericalDesign.gaussian_fittedTrace_entry_sub_expectation_uniform_tail
+#check @RidgeCCA.SphericalDesign.gaussian_fittedTrace_entry_sub_expectation_on_sequence
+#print axioms RidgeCCA.SphericalDesign.gaussian_fittedTrace_entry_sub_expectation_on_sequence
+#check @RidgeCCA.SphericalDesign.gaussian_fittedTrace_entry_sub_expectation_on_sequence_real
+#print axioms RidgeCCA.SphericalDesign.gaussian_fittedTrace_entry_sub_expectation_on_sequence_real
+#check @RidgeCCA.SphericalDesign.fittedSchurTraceLimit
+#print axioms RidgeCCA.SphericalDesign.fittedSchurTraceLimit
+#check @RidgeCCA.SphericalDesign.HasMovingBulkTraceEstimatesOn
+#print axioms RidgeCCA.SphericalDesign.HasMovingBulkTraceEstimatesOn
+#check @RidgeCCA.SphericalDesign.gaussian_expectedTrace_uniform_to_explicitSchur
+#print axioms RidgeCCA.SphericalDesign.gaussian_expectedTrace_uniform_to_explicitSchur
+
+#check @RidgeCCA.uniform_transform_tail_on_compact
+#print axioms RidgeCCA.uniform_transform_tail_on_compact
+#check @RidgeCCA.uniform_pair_tail_of_marginals
+#print axioms RidgeCCA.uniform_pair_tail_of_marginals
+#check @RidgeCCA.correction_inverse_continuousOn
+#print axioms RidgeCCA.correction_inverse_continuousOn
+#check @RidgeCCA.compact_inverse_opNorm_bound
+#print axioms RidgeCCA.compact_inverse_opNorm_bound
+#check @RidgeCCA.compact_uniform_inverse_perturbation
+#print axioms RidgeCCA.compact_uniform_inverse_perturbation
+#check @RidgeCCA.uniform_inverse_tail_on_compact
+#print axioms RidgeCCA.uniform_inverse_tail_on_compact
+#check @RidgeCCA.SphericalDesign.fittedSchurMarginalTraces
+#print axioms RidgeCCA.SphericalDesign.fittedSchurMarginalTraces
+#check @RidgeCCA.SphericalDesign.fittedSchurCorrection_inverse
+#print axioms RidgeCCA.SphericalDesign.fittedSchurCorrection_inverse
+#check @RidgeCCA.SphericalDesign.fittedSchurTraceFactorization
+#print axioms RidgeCCA.SphericalDesign.fittedSchurTraceFactorization
+#check @RidgeCCA.SphericalDesign.continuous_dysonCoefficient
+#print axioms RidgeCCA.SphericalDesign.continuous_dysonCoefficient
+#check @RidgeCCA.SphericalDesign.uniform_correctionProduct_tail
+#print axioms RidgeCCA.SphericalDesign.uniform_correctionProduct_tail
+#check @RidgeCCA.SphericalDesign.gaussian_smoothedTrace_inverse_uniform_to_schur
+#print axioms RidgeCCA.SphericalDesign.gaussian_smoothedTrace_inverse_uniform_to_schur
+
+#check @RidgeCCA.SphericalDesign.correctionTraceWeight
+#print axioms RidgeCCA.SphericalDesign.correctionTraceWeight
+#check @RidgeCCA.SphericalDesign.correctionTraceWeight_tendsto_one
+#print axioms RidgeCCA.SphericalDesign.correctionTraceWeight_tendsto_one
+#check @RidgeCCA.SphericalDesign.smoothedRidgeTraceMatrix_eq_traceWeight
+#print axioms RidgeCCA.SphericalDesign.smoothedRidgeTraceMatrix_eq_traceWeight
+#check @RidgeCCA.uniform_trace_scalar_rescaling_tail
+#print axioms RidgeCCA.uniform_trace_scalar_rescaling_tail
+
+#check @RidgeCCA.IsNormalizedLeadingRidgeDirection.trainingScoreCovariance_eq
+#print axioms RidgeCCA.IsNormalizedLeadingRidgeDirection.trainingScoreCovariance_eq
+#check @RidgeCCA.covarianceCongruence_continuousOn
+#print axioms RidgeCCA.covarianceCongruence_continuousOn
+#check @RidgeCCA.uniform_covarianceCongruence_tail
+#print axioms RidgeCCA.uniform_covarianceCongruence_tail
+#check @RidgeCCA.uniform_covarianceCongruence_set_tail
+#print axioms RidgeCCA.uniform_covarianceCongruence_set_tail
+#check @RidgeCCA.SphericalDesign.limitingTrainingScoreCovariance
+#print axioms RidgeCCA.SphericalDesign.limitingTrainingScoreCovariance
+#check @RidgeCCA.SphericalDesign.limitingTrainingScoreCovariance_continuousAt
+#print axioms RidgeCCA.SphericalDesign.limitingTrainingScoreCovariance_continuousAt
+#check @RidgeCCA.SphericalDesign.gaussian_trainingScoreCovariance_uniform_on_compact
+#print axioms RidgeCCA.SphericalDesign.gaussian_trainingScoreCovariance_uniform_on_compact
+#check @RidgeCCA.SphericalDesign.gaussian_smoothedCovariance_uniform_to_congruence
+#print axioms RidgeCCA.SphericalDesign.gaussian_smoothedCovariance_uniform_to_congruence
+
+#check @RidgeCCA.SphericalDesign.explicitScoreVariance_edge_kernel
+#print axioms RidgeCCA.SphericalDesign.explicitScoreVariance_edge_kernel
+#check @RidgeCCA.SphericalDesign.explicitScoreVariance_edge_kernel_entries
+#print axioms RidgeCCA.SphericalDesign.explicitScoreVariance_edge_kernel_entries
+#check @RidgeCCA.SphericalDesign.explicitScoreVariance_edge_marginals
+#print axioms RidgeCCA.SphericalDesign.explicitScoreVariance_edge_marginals
+#check @RidgeCCA.SphericalDesign.edgeCovariance_cancellation
+#print axioms RidgeCCA.SphericalDesign.edgeCovariance_cancellation
+#check @RidgeCCA.SphericalDesign.edgeCovariance_cancellation_of_marginals
+#print axioms RidgeCCA.SphericalDesign.edgeCovariance_cancellation_of_marginals
+#check @RidgeCCA.SphericalDesign.limitingCorrectedScoreCovariance
+#print axioms RidgeCCA.SphericalDesign.limitingCorrectedScoreCovariance
+#check @RidgeCCA.SphericalDesign.limitingCorrectedScoreCovariance_eq_diagonal_of_edge
+#print axioms RidgeCCA.SphericalDesign.limitingCorrectedScoreCovariance_eq_diagonal_of_edge
+#check @RidgeCCA.SphericalDesign.limitingCorrectedScoreCovariance_eq_diagonal_of_le_critical
+#print axioms RidgeCCA.SphericalDesign.limitingCorrectedScoreCovariance_eq_diagonal_of_le_critical
+#check @RidgeCCA.SphericalDesign.limitingCorrectedScoreCovariance_eq_fresh_of_le_critical
+#print axioms RidgeCCA.SphericalDesign.limitingCorrectedScoreCovariance_eq_fresh_of_le_critical
+
+#check @RidgeCCA.SphericalDesign.outlierCovariance_spectral_sq
+#print axioms RidgeCCA.SphericalDesign.outlierCovariance_spectral_sq
+#check @RidgeCCA.SphericalDesign.outlierCovariance_penalty_slope
+#print axioms RidgeCCA.SphericalDesign.outlierCovariance_penalty_slope
+#check @RidgeCCA.SphericalDesign.outlierCovariance_slope_balance
+#print axioms RidgeCCA.SphericalDesign.outlierCovariance_slope_balance
+#check @RidgeCCA.SphericalDesign.outlierCovariance_congruence
+#print axioms RidgeCCA.SphericalDesign.outlierCovariance_congruence
+#check @RidgeCCA.SphericalDesign.limitingCorrectedScoreCovariance_eq_fresh_of_edge_lt
+#print axioms RidgeCCA.SphericalDesign.limitingCorrectedScoreCovariance_eq_fresh_of_edge_lt
+#check @RidgeCCA.SphericalDesign.limitingCorrectedScoreCovariance_cross_of_edge_lt
+#print axioms RidgeCCA.SphericalDesign.limitingCorrectedScoreCovariance_cross_of_edge_lt
+#check @RidgeCCA.SphericalDesign.limitingCorrectedScoreCovariance_eq_fresh
+#print axioms RidgeCCA.SphericalDesign.limitingCorrectedScoreCovariance_eq_fresh
+
+#check @RidgeCCA.SphericalDesign.gaussian_smoothedCovariance_uniform_to_fresh
+#print axioms RidgeCCA.SphericalDesign.gaussian_smoothedCovariance_uniform_to_fresh
+
+#check @RidgeCCA.SphericalDesign.gaussian_smoothedCorrSq_uniform_to_fresh
+#print axioms RidgeCCA.SphericalDesign.gaussian_smoothedCorrSq_uniform_to_fresh
+
+#check @RidgeCCA.firstGridMaximizer
+#print axioms RidgeCCA.firstGridMaximizer
+#check @RidgeCCA.firstGridMaximizer_spec
+#print axioms RidgeCCA.firstGridMaximizer_spec
+#check @RidgeCCA.denseGrid_of_coverRadius_tendsto
+#print axioms RidgeCCA.denseGrid_of_coverRadius_tendsto
+#check @RidgeCCA.denseGrid_score_selection
+#print axioms RidgeCCA.denseGrid_score_selection
+#check @RidgeCCA.selected_scores_tendsto_of_joint_tail
+#print axioms RidgeCCA.selected_scores_tendsto_of_joint_tail
+#check @RidgeCCA.SphericalDesign.denseGrid_oracle_attainment
+#print axioms RidgeCCA.SphericalDesign.denseGrid_oracle_attainment
+#check @RidgeCCA.SphericalDesign.limitingScoreCorrSq_le_oracle
+#print axioms RidgeCCA.SphericalDesign.limitingScoreCorrSq_le_oracle
+#check @RidgeCCA.SphericalDesign.gaussian_smoothed_grid_score_limits
+#print axioms RidgeCCA.SphericalDesign.gaussian_smoothed_grid_score_limits
+#check @RidgeCCA.SphericalDesign.denseGrid_score_pair_mean
+#print axioms RidgeCCA.SphericalDesign.denseGrid_score_pair_mean
+#check @RidgeCCA.SphericalDesign.SelectedGridScoreLimits
+#print axioms RidgeCCA.SphericalDesign.SelectedGridScoreLimits
+#check @RidgeCCA.SphericalDesign.gaussian_denseGrid_oracle_tuning
+#print axioms RidgeCCA.SphericalDesign.gaussian_denseGrid_oracle_tuning
+
+#check @RidgeCCA.denseGrid_decision_limits_of_utility_lower
+#print axioms RidgeCCA.denseGrid_decision_limits_of_utility_lower
+#check @RidgeCCA.expected_utility_lower_of_score_limit
+#print axioms RidgeCCA.expected_utility_lower_of_score_limit
+#check @RidgeCCA.SphericalDesign.gridReportedScore
+#print axioms RidgeCCA.SphericalDesign.gridReportedScore
+#check @RidgeCCA.SphericalDesign.gridFirstPenalty
+#print axioms RidgeCCA.SphericalDesign.gridFirstPenalty
+#check @RidgeCCA.SphericalDesign.gridRidgeDirection
+#print axioms RidgeCCA.SphericalDesign.gridRidgeDirection
+#check @RidgeCCA.SphericalDesign.gridRidgeAction
+#print axioms RidgeCCA.SphericalDesign.gridRidgeAction
+#check @RidgeCCA.SphericalDesign.gridRidge_score_le_utility
+#print axioms RidgeCCA.SphericalDesign.gridRidge_score_le_utility
+#check @RidgeCCA.SphericalDesign.gridRidge_score_eq_utility_ae
+#print axioms RidgeCCA.SphericalDesign.gridRidge_score_eq_utility_ae
+#check @RidgeCCA.SphericalDesign.measurable_gridReportedScore
+#print axioms RidgeCCA.SphericalDesign.measurable_gridReportedScore
+#check @RidgeCCA.SphericalDesign.measurable_gridFirstPenalty
+#print axioms RidgeCCA.SphericalDesign.measurable_gridFirstPenalty
+#check @RidgeCCA.SphericalDesign.measurable_gridRidgeAction_of_mem
+#print axioms RidgeCCA.SphericalDesign.measurable_gridRidgeAction_of_mem
+#check @RidgeCCA.SphericalDesign.SphericalGridBulkEstimates
+#print axioms RidgeCCA.SphericalDesign.SphericalGridBulkEstimates
+#check @RidgeCCA.SphericalDesign.SphericalGridOptimization
+#print axioms RidgeCCA.SphericalDesign.SphericalGridOptimization
+#check @RidgeCCA.SphericalDesign.sphericalGrid_selected_utility_lower
+#print axioms RidgeCCA.SphericalDesign.sphericalGrid_selected_utility_lower
+#check @RidgeCCA.SphericalDesign.HasMovingBulkTraceEstimatesOn.comp_hasLaw
+#print axioms RidgeCCA.SphericalDesign.HasMovingBulkTraceEstimatesOn.comp_hasLaw
+#check @RidgeCCA.SphericalDesign.StandardGaussianMovingBulkEstimates
+#print axioms RidgeCCA.SphericalDesign.StandardGaussianMovingBulkEstimates
+#check @RidgeCCA.SphericalDesign.StandardGaussianMovingBulkEstimates.of_aligned_rows
+#print axioms RidgeCCA.SphericalDesign.StandardGaussianMovingBulkEstimates.of_aligned_rows
+#check @RidgeCCA.SphericalDesign.StandardGaussianMovingBulkEstimates.sphericalGrid
+#print axioms RidgeCCA.SphericalDesign.StandardGaussianMovingBulkEstimates.sphericalGrid
+#check @RidgeCCA.SphericalDesign.SphericalGridDecisionLimits
+#print axioms RidgeCCA.SphericalDesign.SphericalGridDecisionLimits
+#check @RidgeCCA.SphericalDesign.gaussian_denseGrid_bayes_minimax
+#print axioms RidgeCCA.SphericalDesign.gaussian_denseGrid_bayes_minimax
+
+-- Weighted bulk measures for moving Gaussian penalties.
+#check @RidgeCCA.SphericalDesign.bulkCauchyLimit
+#print axioms RidgeCCA.SphericalDesign.bulkCauchyLimit
+#check @RidgeCCA.SphericalDesign.canonicalBulk_transform_tendsto
+#print axioms RidgeCCA.SphericalDesign.canonicalBulk_transform_tendsto
+#check @RidgeCCA.SphericalDesign.canonicalBulk_edge_upper
+#print axioms RidgeCCA.SphericalDesign.canonicalBulk_edge_upper
+#check @RidgeCCA.BulkMarkedMode
+#print axioms RidgeCCA.BulkMarkedMode
+#check @RidgeCCA.SphericalDesign.CanonicalBulkSample
+#print axioms RidgeCCA.SphericalDesign.CanonicalBulkSample
+#check @RidgeCCA.SphericalDesign.canonicalBulk_weakLimit
+#print axioms RidgeCCA.SphericalDesign.canonicalBulk_weakLimit
+#check @RidgeCCA.SphericalDesign.canonicalBulk_weakLimit_with_edge
+#print axioms RidgeCCA.SphericalDesign.canonicalBulk_weakLimit_with_edge
+#check @RidgeCCA.SphericalDesign.StandardGaussianLocalSchurEstimates
+#print axioms RidgeCCA.SphericalDesign.StandardGaussianLocalSchurEstimates
+#check @RidgeCCA.SphericalDesign.StandardGaussianMovingBulkEstimates.of_local
+#print axioms RidgeCCA.SphericalDesign.StandardGaussianMovingBulkEstimates.of_local
+#check @RidgeCCA.SphericalDesign.canonicalBulkLaw
+#print axioms RidgeCCA.SphericalDesign.canonicalBulkLaw
+#check @RidgeCCA.SphericalDesign.canonicalBulkGram
+#print axioms RidgeCCA.SphericalDesign.canonicalBulkGram
+#check @RidgeCCA.SphericalDesign.canonicalBulkRows
+#print axioms RidgeCCA.SphericalDesign.canonicalBulkRows
+#check @RidgeCCA.SphericalDesign.canonicalBulkGram_eq_rows
+#print axioms RidgeCCA.SphericalDesign.canonicalBulkGram_eq_rows
+#check @RidgeCCA.SphericalDesign.canonicalBulkRows_hasLaw
+#print axioms RidgeCCA.SphericalDesign.canonicalBulkRows_hasLaw
+#check @RidgeCCA.SphericalDesign.canonicalBulkRows_coordinates
+#print axioms RidgeCCA.SphericalDesign.canonicalBulkRows_coordinates
+#check @RidgeCCA.SphericalDesign.canonicalBulkRows_design_bound
+#print axioms RidgeCCA.SphericalDesign.canonicalBulkRows_design_bound
+#check @RidgeCCA.bulkEmpiricalModes
+#print axioms RidgeCCA.bulkEmpiricalModes
+#check @RidgeCCA.bulkEmpiricalModes_integral
+#print axioms RidgeCCA.bulkEmpiricalModes_integral
+#check @RidgeCCA.bulkMarkedEntryTest
+#print axioms RidgeCCA.bulkMarkedEntryTest
+#check @RidgeCCA.bulkMarkedEntryTest_eq_of_resolvents
+#print axioms RidgeCCA.bulkMarkedEntryTest_eq_of_resolvents
+#check @RidgeCCA.bulkMarkedMatrixMeasure
+#print axioms RidgeCCA.bulkMarkedMatrixMeasure
+#check @RidgeCCA.bulkMarkedTraceMeasure
+#print axioms RidgeCCA.bulkMarkedTraceMeasure
+#check @RidgeCCA.bulkMarkedMatrixMeasure_posSemidef
+#print axioms RidgeCCA.bulkMarkedMatrixMeasure_posSemidef
+#check @RidgeCCA.bulkMarkedMatrixMeasure_trace
+#print axioms RidgeCCA.bulkMarkedMatrixMeasure_trace
+#check @RidgeCCA.bulkMarkedMatrixMeasure_integral_entry
+#print axioms RidgeCCA.bulkMarkedMatrixMeasure_integral_entry
+#check @RidgeCCA.weightedBulk_weakLimit_of_transforms
+#print axioms RidgeCCA.weightedBulk_weakLimit_of_transforms
+#check @RidgeCCA.bulkResolventKernel
+#print axioms RidgeCCA.bulkResolventKernel
+#check @RidgeCCA.bulkResolventKernel_closedSpan
+#print axioms RidgeCCA.bulkResolventKernel_closedSpan
+#check @RidgeCCA.bulkFiniteMeasure_ext_resolvent
+#print axioms RidgeCCA.bulkFiniteMeasure_ext_resolvent
+#check @RidgeCCA.common_limit_of_compact_test_fiber
+#print axioms RidgeCCA.common_limit_of_compact_test_fiber
+#check @RidgeCCA.common_limit_of_compact_separating_tests
+#print axioms RidgeCCA.common_limit_of_compact_separating_tests
+#check @RidgeCCA.finiteMeasure_limit_of_determining_tests
+#print axioms RidgeCCA.finiteMeasure_limit_of_determining_tests
+#check @RidgeCCA.weakBulkScalar_limit
+#print axioms RidgeCCA.weakBulkScalar_limit
+#check @RidgeCCA.weakBulkScalar_ae_le_of_vanishing_tests
+#print axioms RidgeCCA.weakBulkScalar_ae_le_of_vanishing_tests
+#check @RidgeCCA.ridgeEdgeTraceTest_ae_le_of_weakLimit
+#print axioms RidgeCCA.ridgeEdgeTraceTest_ae_le_of_weakLimit
+
+-- Proposition C.2, finite-sample scalar edge equation.
+#check @RidgeCCA.finiteEdgeEquation
+#print axioms RidgeCCA.finiteEdgeEquation
+#check @RidgeCCA.finiteEdgeMap
+#print axioms RidgeCCA.finiteEdgeMap
+#check @RidgeCCA.finiteEdgeEquation_hasDerivAt
+#print axioms RidgeCCA.finiteEdgeEquation_hasDerivAt
+#check @RidgeCCA.finiteEdgeEquation_deriv_pos
+#print axioms RidgeCCA.finiteEdgeEquation_deriv_pos
+#check @RidgeCCA.finiteEdgeMap_hasDerivAt
+#print axioms RidgeCCA.finiteEdgeMap_hasDerivAt
+#check @RidgeCCA.finiteEdgeMap_curvature_eq
+#print axioms RidgeCCA.finiteEdgeMap_curvature_eq
+#check @RidgeCCA.finiteEdgeMap_curvature_neg
+#print axioms RidgeCCA.finiteEdgeMap_curvature_neg
+#check @RidgeCCA.finiteEdge_denominator_pos
+#print axioms RidgeCCA.finiteEdge_denominator_pos
+#check @RidgeCCA.finiteEdgeEquation_tendsto_firstPole
+#print axioms RidgeCCA.finiteEdgeEquation_tendsto_firstPole
+#check @RidgeCCA.finiteEdgeEquation_zero
+#print axioms RidgeCCA.finiteEdgeEquation_zero
+#check @RidgeCCA.finiteEdgeEquation_strictMonoOn
+#print axioms RidgeCCA.finiteEdgeEquation_strictMonoOn
+#check @RidgeCCA.finiteEdgeEquation_unique_before_pole
+#print axioms RidgeCCA.finiteEdgeEquation_unique_before_pole
+#check @RidgeCCA.finiteEdgeMap_stationary_iff
+#print axioms RidgeCCA.finiteEdgeMap_stationary_iff
+#check @RidgeCCA.finiteSchurEdge_unique_before_pole
+#print axioms RidgeCCA.finiteSchurEdge_unique_before_pole
+#check @RidgeCCA.ridgeHat_finiteSchurEdge
+#print axioms RidgeCCA.ridgeHat_finiteSchurEdge
+
+-- Proposition C.2, critical branch and shifted edge derivative.
+#check @RidgeCCA.finiteShiftedEdge
+#print axioms RidgeCCA.finiteShiftedEdge
+#check @RidgeCCA.finiteShiftedEdge_hasDerivAt
+#print axioms RidgeCCA.finiteShiftedEdge_hasDerivAt
+#check @RidgeCCA.finiteShiftedEdge_deriv_gt
+#print axioms RidgeCCA.finiteShiftedEdge_deriv_gt
+#check @RidgeCCA.finiteShiftedEdge_strictMonoOn
+#print axioms RidgeCCA.finiteShiftedEdge_strictMonoOn
+#check @RidgeCCA.ridgeHat_finiteShiftedEdge_hasDerivAt
+#print axioms RidgeCCA.ridgeHat_finiteShiftedEdge_hasDerivAt
+#check @RidgeCCA.ridgeHat_finiteShiftedEdge_strictMonoOn
+#print axioms RidgeCCA.ridgeHat_finiteShiftedEdge_strictMonoOn
+#check @RidgeCCA.finiteSchurCriticalPoint_analyticAt
+#print axioms RidgeCCA.finiteSchurCriticalPoint_analyticAt
+#check @RidgeCCA.finiteSchurCriticalPoint_differentiableAt
+#print axioms RidgeCCA.finiteSchurCriticalPoint_differentiableAt
+#check @RidgeCCA.finiteSchurWeights
+#print axioms RidgeCCA.finiteSchurWeights
+#check @RidgeCCA.finiteSchurCriticalPoint
+#print axioms RidgeCCA.finiteSchurCriticalPoint
+#check @RidgeCCA.finiteSchurCriticalPoint_spec
+#print axioms RidgeCCA.finiteSchurCriticalPoint_spec
+#check @RidgeCCA.finiteSchurWeights_exists_neg
+#print axioms RidgeCCA.finiteSchurWeights_exists_neg
+#check @RidgeCCA.finiteSchurCriticalPoint_denominator_pos
+#print axioms RidgeCCA.finiteSchurCriticalPoint_denominator_pos
+#check @RidgeCCA.finiteEdgeEnvelope_hasDerivAt
+#print axioms RidgeCCA.finiteEdgeEnvelope_hasDerivAt
+
+-- Proposition C.2, existence of the finite conditional edge.
+#check @RidgeCCA.finiteShiftedEdge_existsUnique_zero
+#print axioms RidgeCCA.finiteShiftedEdge_existsUnique_zero
+#check @RidgeCCA.finiteConditionalEdge
+#print axioms RidgeCCA.finiteConditionalEdge
+#check @RidgeCCA.finiteConditionalEdge_eq_zero_of_nonpos
+#print axioms RidgeCCA.finiteConditionalEdge_eq_zero_of_nonpos
+#check @RidgeCCA.finiteConditionalEdge_spec
+#print axioms RidgeCCA.finiteConditionalEdge_spec
+#check @RidgeCCA.ridgeHat_finiteConditionalEdge
+#print axioms RidgeCCA.ridgeHat_finiteConditionalEdge
+#check @RidgeCCA.finiteShiftedEdge_tendsto_atBot_zero
+#print axioms RidgeCCA.finiteShiftedEdge_tendsto_atBot_zero
+#check @RidgeCCA.finiteShiftedEdge_neg_near_zero
+#print axioms RidgeCCA.finiteShiftedEdge_neg_near_zero
+#check @RidgeCCA.finiteShiftedEdge_pos_near_right
+#print axioms RidgeCCA.finiteShiftedEdge_pos_near_right
+#check @RidgeCCA.finiteEdgeMap_sub_eq_at_solution
+#print axioms RidgeCCA.finiteEdgeMap_sub_eq_at_solution
+#check @RidgeCCA.finiteEdgeMap_le_at_criticalPoint
+#print axioms RidgeCCA.finiteEdgeMap_le_at_criticalPoint
+
+-- Proposition C.2, measurability of the finite conditional edge.
+#check @RidgeCCA.ridgeHatConditionalEdge
+#print axioms RidgeCCA.ridgeHatConditionalEdge
+#check @RidgeCCA.ridgeHatConditionalEdge_continuous
+#print axioms RidgeCCA.ridgeHatConditionalEdge_continuous
+#check @RidgeCCA.ridgeHatConditionalEdge_measurable
+#print axioms RidgeCCA.ridgeHatConditionalEdge_measurable
+#check @RidgeCCA.ridgeHatConditionalEdge_ccaAnalysisRows_measurable
+#print axioms RidgeCCA.ridgeHatConditionalEdge_ccaAnalysisRows_measurable
+#check @RidgeCCA.finiteConditionalEdge_bounds
+#print axioms RidgeCCA.finiteConditionalEdge_bounds
+#check @RidgeCCA.finiteConditionalEdge_continuousOn
+#print axioms RidgeCCA.finiteConditionalEdge_continuousOn
+#check @RidgeCCA.ridgeHatSpectrum
+#print axioms RidgeCCA.ridgeHatSpectrum
+#check @RidgeCCA.ridgeHatSpectrum_nonneg
+#print axioms RidgeCCA.ridgeHatSpectrum_nonneg
+#check @RidgeCCA.ridgeHatMatrix_continuous_data
+#print axioms RidgeCCA.ridgeHatMatrix_continuous_data
+#check @RidgeCCA.ridgeHatSpectrum_continuous
+#print axioms RidgeCCA.ridgeHatSpectrum_continuous
+#check @RidgeCCA.finiteSpectrumMax_continuous
+#print axioms RidgeCCA.finiteSpectrumMax_continuous
+#check @RidgeCCA.finiteSchurCriticalPoint_analyticAt_spectrum
+#print axioms RidgeCCA.finiteSchurCriticalPoint_analyticAt_spectrum
+#check @RidgeCCA.finiteShiftedEdge_continuousAt_spectrum
+#print axioms RidgeCCA.finiteShiftedEdge_continuousAt_spectrum
+
+-- Conditional edge convergence under weak spectral convergence.
+#check @RidgeCCA.hatSpectral_fixed_tests
+#print axioms RidgeCCA.hatSpectral_fixed_tests
+#check @RidgeCCA.hatLimitMap
+#print axioms RidgeCCA.hatLimitMap
+#check @RidgeCCA.hatLimitEquation
+#print axioms RidgeCCA.hatLimitEquation
+#check @RidgeCCA.HasWeakHatLimit
+#print axioms RidgeCCA.HasWeakHatLimit
+#check @RidgeCCA.hatLimitEquation_crossing
+#print axioms RidgeCCA.hatLimitEquation_crossing
+#check @RidgeCCA.finiteSchurCriticalPoint_shiftedEdge_tendsto
+#print axioms RidgeCCA.finiteSchurCriticalPoint_shiftedEdge_tendsto
+#check @RidgeCCA.finiteEdgeMap_trial_upper
+#print axioms RidgeCCA.finiteEdgeMap_trial_upper
+#check @RidgeCCA.hatSpectral_edge_tendsto
+#print axioms RidgeCCA.hatSpectral_edge_tendsto
+#check @RidgeCCA.hatSpectral_fixedLevel_tendsto
+#print axioms RidgeCCA.hatSpectral_fixedLevel_tendsto
+#check @RidgeCCA.finiteConditionalEdge_tendsto_of_residual
+#print axioms RidgeCCA.finiteConditionalEdge_tendsto_of_residual
+#check @RidgeCCA.finiteConditionalEdge_error_le
+#print axioms RidgeCCA.finiteConditionalEdge_error_le
+#check @RidgeCCA.ridgeHatConditionalEdge_tendsInProbability
+#print axioms RidgeCCA.ridgeHatConditionalEdge_tendsInProbability
+
+-- The ridge transform of the observation Gram spectrum.
+#check @RidgeCCA.centeredRidgeHatMatrix_mulVec_one
+#print axioms RidgeCCA.centeredRidgeHatMatrix_mulVec_one
+#check @RidgeCCA.centeredRidgeHatSpectrum_exists_zero
+#print axioms RidgeCCA.centeredRidgeHatSpectrum_exists_zero
+#check @RidgeCCA.ccaAnalysisRows_centered_ridgeHatSpectrum_exists_zero
+#print axioms RidgeCCA.ccaAnalysisRows_centered_ridgeHatSpectrum_exists_zero
+#check @RidgeCCA.rowGramSpectrum
+#print axioms RidgeCCA.rowGramSpectrum
+#check @RidgeCCA.ridgeHatMatrix_eigenvalues_eq
+#print axioms RidgeCCA.ridgeHatMatrix_eigenvalues_eq
+#check @RidgeCCA.ridgeHatSpectrum_eq_rowGram
+#print axioms RidgeCCA.ridgeHatSpectrum_eq_rowGram
+#check @RidgeCCA.ridgeHatSpectrum_eq_iff
+#print axioms RidgeCCA.ridgeHatSpectrum_eq_iff
+#check @RidgeCCA.ridgeHatSpectrum_ccaAnalysisRows_eq
+#print axioms RidgeCCA.ridgeHatSpectrum_ccaAnalysisRows_eq
+#check @RidgeCCA.ridgeHatSpectrum_empiricalAverage
+#print axioms RidgeCCA.ridgeHatSpectrum_empiricalAverage
+#check @RidgeCCA.ridgeHatSpectrum_max_eq
+#print axioms RidgeCCA.ridgeHatSpectrum_max_eq
+#check @RidgeCCA.hermitian_ridge_eigenvalues
+#print axioms RidgeCCA.hermitian_ridge_eigenvalues
+#check @RidgeCCA.rowGram_posSemidef
+#print axioms RidgeCCA.rowGram_posSemidef
+#check @RidgeCCA.ridgeHatMatrix_mul_add_rowGram
+#print axioms RidgeCCA.ridgeHatMatrix_mul_add_rowGram
+
+-- The companion Marchenko–Pastur law and the ridge-transformed spectral limits.
+#check @RidgeCCA.ridgeHatSpectralLimits_companionMarchenkoPastur
+#print axioms RidgeCCA.ridgeHatSpectralLimits_companionMarchenkoPastur
+#check @RidgeCCA.ridgeHatConditionalEdge_of_companionGramLimits
+#print axioms RidgeCCA.ridgeHatConditionalEdge_of_companionGramLimits
+#check @RidgeCCA.ridgeHatMax_tendsInProbability_of_gram
+#print axioms RidgeCCA.ridgeHatMax_tendsInProbability_of_gram
+#check @RidgeCCA.ridgeHatWeak_tendsInProbability_of_gram
+#print axioms RidgeCCA.ridgeHatWeak_tendsInProbability_of_gram
+#check @RidgeCCA.hasWeakHatLimit_ridgeTransform
+#print axioms RidgeCCA.hasWeakHatLimit_ridgeTransform
+#check @RidgeCCA.companionMarchenkoPastur_upperEndpoint
+#print axioms RidgeCCA.companionMarchenkoPastur_upperEndpoint
+#check @RidgeCCA.companionRidgeHatLaw_upperEndpoint
+#print axioms RidgeCCA.companionRidgeHatLaw_upperEndpoint
+#check @RidgeCCA.companionRidgeHatLaw_singleton_zero
+#print axioms RidgeCCA.companionRidgeHatLaw_singleton_zero
+#check @RidgeCCA.ridgeHatLaw_ae_mem
+#print axioms RidgeCCA.ridgeHatLaw_ae_mem
+#check @RidgeCCA.ridgeHatLaw_singleton_zero
+#print axioms RidgeCCA.ridgeHatLaw_singleton_zero
+#check @RidgeCCA.ridgeHatLaw_upperEndpoint
+#print axioms RidgeCCA.ridgeHatLaw_upperEndpoint
+#check @RidgeCCA.companionMarchenkoPastur
+#print axioms RidgeCCA.companionMarchenkoPastur
+#check @RidgeCCA.companionMarchenkoPastur_isFiniteMeasure
+#print axioms RidgeCCA.companionMarchenkoPastur_isFiniteMeasure
+#check @RidgeCCA.companionMarchenkoPastur_ae_mem
+#print axioms RidgeCCA.companionMarchenkoPastur_ae_mem
+#check @RidgeCCA.companionMarchenkoPastur_singleton_zero
+#print axioms RidgeCCA.companionMarchenkoPastur_singleton_zero
+
+-- The interior population critical point and its finite-sample limits.
+#check @RidgeCCA.ridgeHatCriticalPointLimits_of_companionGramLimits
+#print axioms RidgeCCA.ridgeHatCriticalPointLimits_of_companionGramLimits
+#check @RidgeCCA.companionHatLaw
+#print axioms RidgeCCA.companionHatLaw
+#check @RidgeCCA.companionHatEdge
+#print axioms RidgeCCA.companionHatEdge
+#check @RidgeCCA.companionHatEquation_tendsto_atTop
+#print axioms RidgeCCA.companionHatEquation_tendsto_atTop
+#check @RidgeCCA.companionHatEquation_existsUnique
+#print axioms RidgeCCA.companionHatEquation_existsUnique
+#check @RidgeCCA.companionSchurCriticalPoint
+#print axioms RidgeCCA.companionSchurCriticalPoint
+#check @RidgeCCA.companionSchurCriticalPoint_spec
+#print axioms RidgeCCA.companionSchurCriticalPoint_spec
+#check @RidgeCCA.companionHatMap_deriv_eq_zero_iff
+#print axioms RidgeCCA.companionHatMap_deriv_eq_zero_iff
+#check @RidgeCCA.companionHatMap_curvature_neg
+#print axioms RidgeCCA.companionHatMap_curvature_neg
+#check @RidgeCCA.hatLimitEquation_deriv_pos
+#print axioms RidgeCCA.hatLimitEquation_deriv_pos
+#check @RidgeCCA.hatLimitMap_curvature_neg
+#print axioms RidgeCCA.hatLimitMap_curvature_neg
+#check @RidgeCCA.hatLimitMap_hasDerivAt
+#print axioms RidgeCCA.hatLimitMap_hasDerivAt
+#check @RidgeCCA.hatLimitEquation_zero
+#print axioms RidgeCCA.hatLimitEquation_zero
+#check @RidgeCCA.hatLimitEquation_continuousOn_prePole
+#print axioms RidgeCCA.hatLimitEquation_continuousOn_prePole
+#check @RidgeCCA.hatLimitEquation_existsUnique_of_tendsto
+#print axioms RidgeCCA.hatLimitEquation_existsUnique_of_tendsto
+#check @RidgeCCA.hatLimitEquation_tendsto_atTop_of_edgeMass
+#print axioms RidgeCCA.hatLimitEquation_tendsto_atTop_of_edgeMass
+#check @RidgeCCA.companionRidgeHatLaw_edgeMass
+#print axioms RidgeCCA.companionRidgeHatLaw_edgeMass
+
+-- The zero of the population shifted Schur edge.
+#check @RidgeCCA.companionShiftedEdge_pos_near_right
+#print axioms RidgeCCA.companionShiftedEdge_pos_near_right
+#check @RidgeCCA.companionShiftedEdge_existsUnique_zero
+#print axioms RidgeCCA.companionShiftedEdge_existsUnique_zero
+#check @RidgeCCA.companionConditionalEdge
+#print axioms RidgeCCA.companionConditionalEdge
+#check @RidgeCCA.companionConditionalEdge_spec
+#print axioms RidgeCCA.companionConditionalEdge_spec
+#check @RidgeCCA.ridgeHatConditionalEdge_tendsTo_companionConditionalEdge
+#print axioms RidgeCCA.ridgeHatConditionalEdge_tendsTo_companionConditionalEdge
+#check @RidgeCCA.companionShiftedEdge_tendsto_atBot_zero
+#print axioms RidgeCCA.companionShiftedEdge_tendsto_atBot_zero
+#check @RidgeCCA.companionShiftedEdge_neg_near_zero
+#print axioms RidgeCCA.companionShiftedEdge_neg_near_zero
+#check @RidgeCCA.companionShiftedEdge_increment
+#print axioms RidgeCCA.companionShiftedEdge_increment
+#check @RidgeCCA.companionShiftedEdge_strictMonoOn
+#print axioms RidgeCCA.companionShiftedEdge_strictMonoOn
+#check @RidgeCCA.hatLimitEquation_map_continuousAt_prePole
+#print axioms RidgeCCA.hatLimitEquation_map_continuousAt_prePole
+#check @RidgeCCA.companionSchurCriticalPoint_continuousAt_prePole
+#print axioms RidgeCCA.companionSchurCriticalPoint_continuousAt_prePole
+#check @RidgeCCA.companionShiftedEdge_continuousOn
+#print axioms RidgeCCA.companionShiftedEdge_continuousOn
+#check @RidgeCCA.companionShiftedEdge
+#print axioms RidgeCCA.companionShiftedEdge
+#check @RidgeCCA.hatMapKernel_integrable
+#print axioms RidgeCCA.hatMapKernel_integrable
+#check @RidgeCCA.companionHatMap_le_at_criticalPoint
+#print axioms RidgeCCA.companionHatMap_le_at_criticalPoint
+#check @RidgeCCA.companionMP_rational_integral
+#print axioms RidgeCCA.companionMP_rational_integral
+#check @RidgeCCA.companionMarchenkoPastur_isProbabilityMeasure
+#print axioms RidgeCCA.companionMarchenkoPastur_isProbabilityMeasure
+#check @RidgeCCA.companionMarchenkoPastur_resolvent
+#print axioms RidgeCCA.companionMarchenkoPastur_resolvent
+#check @RidgeCCA.companionMarchenkoPastur_resolvent_quadratic
+#print axioms RidgeCCA.companionMarchenkoPastur_resolvent_quadratic
+#check @RidgeCCA.companionMarchenkoPastur_integral
+#print axioms RidgeCCA.companionMarchenkoPastur_integral
+#check @RidgeCCA.companionMP_linear_pos
+#print axioms RidgeCCA.companionMP_linear_pos
+#check @RidgeCCA.companionMarchenkoPastur_resolvent_integrable
+#print axioms RidgeCCA.companionMarchenkoPastur_resolvent_integrable
+#check @RidgeCCA.companionMP_integral_substitution
+#print axioms RidgeCCA.companionMP_integral_substitution
+#check @RidgeCCA.SphericalDesign.companionConditionalEdge_eq_candidateEdge
+#print axioms RidgeCCA.SphericalDesign.companionConditionalEdge_eq_candidateEdge
+#check @RidgeCCA.SphericalDesign.candidateEdge_shiftedEdge_spec
+#print axioms RidgeCCA.SphericalDesign.candidateEdge_shiftedEdge_spec
+#check @RidgeCCA.dysonHatCoefficient
+#print axioms RidgeCCA.dysonHatCoefficient
+#check @RidgeCCA.dysonHatCoefficient_den_pos
+#print axioms RidgeCCA.dysonHatCoefficient_den_pos
+#check @RidgeCCA.hat_zero_scalarSpectralSq_of_resolventQuadratic
+#print axioms RidgeCCA.hat_zero_scalarSpectralSq_of_resolventQuadratic
+#check @RidgeCCA.SphericalDesign.candidateEdge_mem_companionHatInterval
+#print axioms RidgeCCA.SphericalDesign.candidateEdge_mem_companionHatInterval
+#check @RidgeCCA.SphericalDesign.candidateEdge_firstTrace_before_companionPole
+#print axioms RidgeCCA.SphericalDesign.candidateEdge_firstTrace_before_companionPole
+#check @RidgeCCA.SphericalDesign.stationaryPoint_secondMarginal_gt_neg_sqrt
+#print axioms RidgeCCA.SphericalDesign.stationaryPoint_secondMarginal_gt_neg_sqrt
+#check @RidgeCCA.SphericalDesign.companionConditionalEdge_eq_candidate_of_hat_zero
+#print axioms RidgeCCA.SphericalDesign.companionConditionalEdge_eq_candidate_of_hat_zero
+#check @RidgeCCA.finiteSchurFirstPole
+#print axioms RidgeCCA.finiteSchurFirstPole
+#check @RidgeCCA.finiteSchurFirstPole_spec
+#print axioms RidgeCCA.finiteSchurFirstPole_spec
+#check @RidgeCCA.finiteSchurFirstPole_tendsto
+#print axioms RidgeCCA.finiteSchurFirstPole_tendsto
+#check @RidgeCCA.hatSpectral_moving_test
+#print axioms RidgeCCA.hatSpectral_moving_test
+#check @RidgeCCA.hatSpectral_moving_equation
+#print axioms RidgeCCA.hatSpectral_moving_equation
+#check @RidgeCCA.hatSpectral_moving_equation_deriv
+#print axioms RidgeCCA.hatSpectral_moving_equation_deriv
+#check @RidgeCCA.finiteSchurCriticalPoint_tendsto_moving
+#print axioms RidgeCCA.finiteSchurCriticalPoint_tendsto_moving
+#check @RidgeCCA.hatLimitMap_curvature_eq
+#print axioms RidgeCCA.hatLimitMap_curvature_eq
+#check @RidgeCCA.hatSpectral_moving_curvature
+#print axioms RidgeCCA.hatSpectral_moving_curvature
+#check @RidgeCCA.hatSpectral_selected_curvature_tendsto
+#print axioms RidgeCCA.hatSpectral_selected_curvature_tendsto
+#check @RidgeCCA.ridgeHatConditionalEdge_poleDistance_curvature
+#print axioms RidgeCCA.ridgeHatConditionalEdge_poleDistance_curvature
+#check @RidgeCCA.exists_radius_around_moving_center
+#print axioms RidgeCCA.exists_radius_around_moving_center
+#check @RidgeCCA.exists_common_radius_around_moving_centers
+#print axioms RidgeCCA.exists_common_radius_around_moving_centers
+#check @RidgeCCA.SchurEdgeRegularAt
+#print axioms RidgeCCA.SchurEdgeRegularAt
+#check @RidgeCCA.hatPoleMargin
+#print axioms RidgeCCA.hatPoleMargin
+#check @RidgeCCA.hatSpectral_moving_pole_separation
+#print axioms RidgeCCA.hatSpectral_moving_pole_separation
+#check @RidgeCCA.hatShiftedSlope
+#print axioms RidgeCCA.hatShiftedSlope
+#check @RidgeCCA.hatShiftedSlope_bounds
+#print axioms RidgeCCA.hatShiftedSlope_bounds
+#check @RidgeCCA.hatSpectral_moving_shiftedSlope_tendsto
+#print axioms RidgeCCA.hatSpectral_moving_shiftedSlope_tendsto
+#check @RidgeCCA.hatSpectral_regular_near_center
+#print axioms RidgeCCA.hatSpectral_regular_near_center
+#check @RidgeCCA.ridgeHatConditionalEdge_uniform_regularity
+#print axioms RidgeCCA.ridgeHatConditionalEdge_uniform_regularity
+#check @RidgeCCA.finiteShiftedEdge_signed_sandwich
+#print axioms RidgeCCA.finiteShiftedEdge_signed_sandwich
+#check @RidgeCCA.ridgeHatConditionalEdge_signed_offsets
+#print axioms RidgeCCA.ridgeHatConditionalEdge_signed_offsets
+#check @RidgeCCA.ccaAnalysisRows_zero_eq_schurProjection
+#print axioms RidgeCCA.ccaAnalysisRows_zero_eq_schurProjection
+#check @RidgeCCA.contrast_shift_charpoly
+#print axioms RidgeCCA.contrast_shift_charpoly
+#check @RidgeCCA.diagonal_zero_update_charpoly
+#print axioms RidgeCCA.diagonal_zero_update_charpoly
+#check @RidgeCCA.fanJohnstoneSchurWeight_centered_charpoly
+#print axioms RidgeCCA.fanJohnstoneSchurWeight_centered_charpoly
+#check @RidgeCCA.fanJohnstoneSchurWeight_isHermitian
+#print axioms RidgeCCA.fanJohnstoneSchurWeight_isHermitian
+#check @RidgeCCA.fanJohnstoneSchurWeight_known_charpoly
+#print axioms RidgeCCA.fanJohnstoneSchurWeight_known_charpoly
+#check @RidgeCCA.fanJohnstoneSignedCovariance_isHermitian
+#print axioms RidgeCCA.fanJohnstoneSignedCovariance_isHermitian
+#check @RidgeCCA.fanJohnstone_fixed_design_tail
+#print axioms RidgeCCA.fanJohnstone_fixed_design_tail
+#check @RidgeCCA.fanJohnstone_offset_regular
+#print axioms RidgeCCA.fanJohnstone_offset_regular
+#check @RidgeCCA.finiteEdgeMap_sub_update_zero
+#print axioms RidgeCCA.finiteEdgeMap_sub_update_zero
+#check @RidgeCCA.finiteSchurCriticalPoint_measurable_levels
+#print axioms RidgeCCA.finiteSchurCriticalPoint_measurable_levels
+#check @RidgeCCA.finiteSchurWeights_update_sq
+#print axioms RidgeCCA.finiteSchurWeights_update_sq
+#check @RidgeCCA.finiteShiftedEdge_delete_zero_mode
+#print axioms RidgeCCA.finiteShiftedEdge_delete_zero_mode
+#check @RidgeCCA.finiteShiftedEdge_measurable_levels
+#print axioms RidgeCCA.finiteShiftedEdge_measurable_levels
+#check @RidgeCCA.finiteSpectrumMax_update_eq
+#print axioms RidgeCCA.finiteSpectrumMax_update_eq
+#check @RidgeCCA.hasWeakHatLimit_update
+#print axioms RidgeCCA.hasWeakHatLimit_update
+#check @RidgeCCA.hatSpectral_effective_regular
+#print axioms RidgeCCA.hatSpectral_effective_regular
+#check @RidgeCCA.hermitian_affine_charpoly
+#print axioms RidgeCCA.hermitian_affine_charpoly
+#check @RidgeCCA.prod_fixedOffsets_edgeRate_of_uniform_fiber
+#print axioms RidgeCCA.prod_fixedOffsets_edgeRate_of_uniform_fiber
+#check @RidgeCCA.prod_isBoundedInProbabilityAtRate_of_uniform_fiber
+#print axioms RidgeCCA.prod_isBoundedInProbabilityAtRate_of_uniform_fiber
+#check @RidgeCCA.prod_tail_le_of_good_fiber
+#print axioms RidgeCCA.prod_tail_le_of_good_fiber
+#check @RidgeCCA.ridgeHatSchurResidual_measurable
+#print axioms RidgeCCA.ridgeHatSchurResidual_measurable
+#check @RidgeCCA.schurObservationProjection_transpose
+#print axioms RidgeCCA.schurObservationProjection_transpose
+#check @RidgeCCA.schurZeroMode_spec
+#print axioms RidgeCCA.schurZeroMode_spec
+#check @RidgeCCA.signedSampleSchurMinEigenvalue_eq_fanJohnstone
+#print axioms RidgeCCA.signedSampleSchurMinEigenvalue_eq_fanJohnstone
+#check @RidgeCCA.signedSampleSchurMinEigenvalue_measurable
+#print axioms RidgeCCA.signedSampleSchurMinEigenvalue_measurable
+#check @RidgeCCA.signedSampleSchur_eq_fanJohnstone
+#print axioms RidgeCCA.signedSampleSchur_eq_fanJohnstone
+#check @RidgeCCA.schurMinEigenvalue_fixedOffset_of_fanJohnstone
+#print axioms RidgeCCA.schurMinEigenvalue_fixedOffset_of_fanJohnstone
+#check @RidgeCCA.fanJohnstone_inverseStieltjes_normalization
+#print axioms RidgeCCA.fanJohnstone_inverseStieltjes_normalization
+#check @RidgeCCA.SphericalDesign.canonicalBulkViewPair_measurePreserving
+#print axioms RidgeCCA.SphericalDesign.canonicalBulkViewPair_measurePreserving
+#check @RidgeCCA.SphericalDesign.canonicalBulk_schurMinEigenvalue_fixedOffset_of_fanJohnstone
+#print axioms RidgeCCA.SphericalDesign.canonicalBulk_schurMinEigenvalue_fixedOffset_of_fanJohnstone
+#check @RidgeCCA.summable_inv_sq_of_strictMono
+#print axioms RidgeCCA.summable_inv_sq_of_strictMono
+#check @RidgeCCA.tendsToZeroInProbability_of_strictMono_sampleSize
+#print axioms RidgeCCA.tendsToZeroInProbability_of_strictMono_sampleSize
+#check @RidgeCCA.centeredRowGramSpectrum_multiset
+#print axioms RidgeCCA.centeredRowGramSpectrum_multiset
+#check @RidgeCCA.centeredRowGramSpectrum_sum
+#print axioms RidgeCCA.centeredRowGramSpectrum_sum
+#check @RidgeCCA.centeredRowGramSpectrum_iSup
+#print axioms RidgeCCA.centeredRowGramSpectrum_iSup
+#check @RidgeCCA.rowGramSpectrum_change_divisor
+#print axioms RidgeCCA.rowGramSpectrum_change_divisor
+#check @RidgeCCA.rowGramSpectrum_transpose_sum
+#print axioms RidgeCCA.rowGramSpectrum_transpose_sum
+#check @RidgeCCA.rowGramSpectrum_transpose_average
+#print axioms RidgeCCA.rowGramSpectrum_transpose_average
+#check @RidgeCCA.featureGramMarchenkoPastur_of_pos
+#print axioms RidgeCCA.featureGramMarchenkoPastur_of_pos
+#check @RidgeCCA.companionMarchenkoPastur_integral_eq_feature
+#print axioms RidgeCCA.companionMarchenkoPastur_integral_eq_feature
+#check @RidgeCCA.rowGramWeak_of_featureGramWeak
+#print axioms RidgeCCA.rowGramWeak_of_featureGramWeak
+#check @RidgeCCA.gaussianGramArray_coordinates
+#print axioms RidgeCCA.gaussianGramArray_coordinates
+#check @RidgeCCA.gaussianGramArray_coordinate_moments
+#print axioms RidgeCCA.gaussianGramArray_coordinate_moments
+#check @RidgeCCA.gaussianGramArray_slice_measurePreserving
+#print axioms RidgeCCA.gaussianGramArray_slice_measurePreserving
+#check @RidgeCCA.gaussianGramArray_transpose_slice_measurePreserving
+#print axioms RidgeCCA.gaussianGramArray_transpose_slice_measurePreserving
+#check @RidgeCCA.IsCenteringContrast.measurePreserving_gaussianDesignLaw
+#print axioms RidgeCCA.IsCenteringContrast.measurePreserving_gaussianDesignLaw
+#check @RidgeCCA.featureEigenvalues_eq_rowGramSpectrum
+#print axioms RidgeCCA.featureEigenvalues_eq_rowGramSpectrum
+#check @RidgeCCA.rowGramSpectrum_iSup_transpose
+#print axioms RidgeCCA.rowGramSpectrum_iSup_transpose
+#check @RidgeCCA.gaussianDesignLaw_transpose
+#print axioms RidgeCCA.gaussianDesignLaw_transpose
+#check @RidgeCCA.gaussianRawGramLimits_of_standard
+#print axioms RidgeCCA.gaussianRawGramLimits_of_standard
+#check @RidgeCCA.gaussianGram_centered_limits_of_raw
+#print axioms RidgeCCA.gaussianGram_centered_limits_of_raw
+#check @RidgeCCA.canonicalGaussianGramLimits_of_standard
+#print axioms RidgeCCA.canonicalGaussianGramLimits_of_standard
+#check @RidgeCCA.SphericalDesign.canonicalBulk_schurMinEigenvalue_fixedOffset_of_standardGram
+#print axioms RidgeCCA.SphericalDesign.canonicalBulk_schurMinEigenvalue_fixedOffset_of_standardGram
+
+-- Proposition C.2, the conditional Stieltjes transform at the empirical center.
+#check @RidgeCCA.finiteEdgeMap_exists_upper
+#print axioms RidgeCCA.finiteEdgeMap_exists_upper
+#check @RidgeCCA.finiteEdgeMap_upperBranch_unique
+#print axioms RidgeCCA.finiteEdgeMap_upperBranch_unique
+#check @RidgeCCA.finiteEdgeMap_upperBranch_localization_bound
+#print axioms RidgeCCA.finiteEdgeMap_upperBranch_localization_bound
+#check @RidgeCCA.finiteEdge_localization_radius
+#print axioms RidgeCCA.finiteEdge_localization_radius
+#check @RidgeCCA.finiteEdgeMapComplex_ofReal
+#print axioms RidgeCCA.finiteEdgeMapComplex_ofReal
+#check @RidgeCCA.finiteEdgeMap_half_curvature
+#print axioms RidgeCCA.finiteEdgeMap_half_curvature
+#check @RidgeCCA.finiteEdgeMapComplex_quadratic_identity
+#print axioms RidgeCCA.finiteEdgeMapComplex_quadratic_identity
+#check @RidgeCCA.finiteEdgeMapComplex_quadratic_bound
+#print axioms RidgeCCA.finiteEdgeMapComplex_quadratic_bound
+#check @RidgeCCA.finiteSignedStieltjes_eq_of_solution
+#print axioms RidgeCCA.finiteSignedStieltjes_eq_of_solution
+#check @RidgeCCA.finiteSignedStieltjes_spec
+#print axioms RidgeCCA.finiteSignedStieltjes_spec
+#check @RidgeCCA.finiteStieltjes_regularEdge_sqrt
+#print axioms RidgeCCA.finiteStieltjes_regularEdge_sqrt
+#check @RidgeCCA.conditionalEdgeTransformRegular_of_fanJohnstone
+#print axioms RidgeCCA.conditionalEdgeTransformRegular_of_fanJohnstone
+#check @RidgeCCA.ridgeHatConditionalEdge_transform_regularity
+#print axioms RidgeCCA.ridgeHatConditionalEdge_transform_regularity
+#check @RidgeCCA.ridgeHatConditionalEdge_stieltjes_sqrt
+#print axioms RidgeCCA.ridgeHatConditionalEdge_stieltjes_sqrt
+#check @RidgeCCA.fanJohnstone_aspect_scales
+#print axioms RidgeCCA.fanJohnstone_aspect_scales
+#check @RidgeCCA.schurZeroMode_measurable
+#print axioms RidgeCCA.schurZeroMode_measurable
+#check @RidgeCCA.finiteSignedStieltjes_measurable_upper
+#print axioms RidgeCCA.finiteSignedStieltjes_measurable_upper
+#check @RidgeCCA.ridgeHatConditionalStieltjes_measurable
+#print axioms RidgeCCA.ridgeHatConditionalStieltjes_measurable
+#check @RidgeCCA.signedSampleSchurNormalizedTrace_eq_fanJohnstone
+#print axioms RidgeCCA.signedSampleSchurNormalizedTrace_eq_fanJohnstone
+#check @RidgeCCA.fanJohnstone_averaged_fixed_design_tail
+#print axioms RidgeCCA.fanJohnstone_averaged_fixed_design_tail
+#check @RidgeCCA.exists_measurable_common_typical_event
+#print axioms RidgeCCA.exists_measurable_common_typical_event
+#check @RidgeCCA.prod_restricted_tail_le_of_good_fiber
+#print axioms RidgeCCA.prod_restricted_tail_le_of_good_fiber
+#check @RidgeCCA.signedSampleSchurNormalizedTrace_measurable
+#print axioms RidgeCCA.signedSampleSchurNormalizedTrace_measurable
+#check @RidgeCCA.ridgeHatConditionalEdge_averagedLocalLaw
+#print axioms RidgeCCA.ridgeHatConditionalEdge_averagedLocalLaw
+#check @RidgeCCA.signedSampleSchur_dyadic_count_atSize
+#print axioms RidgeCCA.signedSampleSchur_dyadic_count_atSize
+#check @RidgeCCA.ridgeHatConditionalEdge_dyadic_count
+#print axioms RidgeCCA.ridgeHatConditionalEdge_dyadic_count
+#check @RidgeCCA.ridgeHatConditionalEdge_typical_conditionalTail
+#print axioms RidgeCCA.ridgeHatConditionalEdge_typical_conditionalTail
+#check @RidgeCCA.EdgeRadiusGrid.count_le_of_dyadic
+#print axioms RidgeCCA.EdgeRadiusGrid.count_le_of_dyadic
+#check @RidgeCCA.hasUniformEdgeTruncation_iff_sup
+#print axioms RidgeCCA.hasUniformEdgeTruncation_iff_sup
+#check @RidgeCCA.cutoffSmoothedRidgeTraceAtSize_tendsTo
+#print axioms RidgeCCA.cutoffSmoothedRidgeTraceAtSize_tendsTo
+#print axioms RidgeCCA.HasRidgeMatrixWeakLimitAtSize.trace
+#print axioms RidgeCCA.ridgeEdgeTraceTest_le_window
+#print axioms RidgeCCA.ridgeTrace_boundary_of_windowCounts
+#print axioms RidgeCCA.smoothedRidgeTrace_randomLevel_for_measure
+#check @RidgeCCA.smoothedRidgeTrace_randomLevel_of_weakLimit
+#print axioms RidgeCCA.smoothedRidgeTrace_randomLevel_of_weakLimit
+#print axioms RidgeCCA.SphericalDesign.canonicalBulkGram_eq_projectedViews
+#print axioms RidgeCCA.SphericalDesign.canonicalBulk_commonWeakLimit_along
+#print axioms RidgeCCA.SphericalDesign.canonicalBulk_commonWeakLimit_successor
+#print axioms RidgeCCA.SphericalDesign.canonicalBulk_randomLevelEdgeEstimates_of_standardGram
+#check @RidgeCCA.SphericalDesign.canonicalBulk_smoothedRidgeTrace_randomLevel_successor
+#print axioms RidgeCCA.SphericalDesign.canonicalBulk_smoothedRidgeTrace_randomLevel_successor
+#print axioms RidgeCCA.RandomLevelEdgeEstimates.comp_hasLaw
+#print axioms RidgeCCA.HasRidgeMatrixWeakLimitAtSize.comp_hasLaw
+#print axioms RidgeCCA.SphericalDesign.reducedBulkSample_hasLaw
+#print axioms RidgeCCA.SphericalDesign.canonicalBulkGram_reducedBulkRows
+#print axioms RidgeCCA.SphericalDesign.canonicalBulkGram_reducedBulkSample
+#print axioms RidgeCCA.SphericalDesign.canonicalBulk_randomLevel_on_extension
+#check @RidgeCCA.SphericalDesign.gaussian_fittedTraceMatrix_tendsTo_of_gramLimits
+#print axioms RidgeCCA.SphericalDesign.gaussian_fittedTraceMatrix_tendsTo_of_gramLimits
+#print axioms RidgeCCA.SphericalDesign.canonicalBulk_randomLevel_with_boundary_on_extension
+#print axioms RidgeCCA.SphericalDesign.canonicalBulk_weightedIntegral_boundary_of_gramLimits
+#print axioms RidgeCCA.SphericalDesign.canonicalBulk_weightedResolvent_exterior
+#check @RidgeCCA.SphericalDesign.canonicalBulk_weightedResolventIntegral_eq_schur_of_gramLimits
+#print axioms RidgeCCA.SphericalDesign.canonicalBulk_weightedResolventIntegral_eq_schur_of_gramLimits
+#check @RidgeCCA.SphericalDesign.gaussian_fittedTraceMatrix_tendsTo_explicitSchur_of_gramLimits
+#print axioms RidgeCCA.SphericalDesign.gaussian_fittedTraceMatrix_tendsTo_explicitSchur_of_gramLimits
+#print axioms RidgeCCA.uniformTrace_of_convergent_sequences
+#check @RidgeCCA.SphericalDesign.gaussian_expectedTrace_uniform_to_explicitSchur_of_gramLimits
+#print axioms RidgeCCA.SphericalDesign.gaussian_expectedTrace_uniform_to_explicitSchur_of_gramLimits
+#print axioms RidgeCCA.SphericalDesign.smoothedTrace_inverse_uniform_of_trace_and_root
+#check @RidgeCCA.SphericalDesign.gaussian_smoothedTrace_inverse_uniform_to_schur_of_gramLimits
+#print axioms RidgeCCA.SphericalDesign.gaussian_smoothedTrace_inverse_uniform_to_schur_of_gramLimits
+#print axioms RidgeCCA.SphericalDesign.smoothedCovariance_uniform_of_inverse_and_training
+#check @RidgeCCA.SphericalDesign.gaussian_smoothedCovariance_uniform_to_congruence_of_gramLimits
+#print axioms RidgeCCA.SphericalDesign.gaussian_smoothedCovariance_uniform_to_congruence_of_gramLimits
+#print axioms RidgeCCA.SphericalDesign.gaussian_smoothedCovariance_uniform_to_fresh_of_corrected_limit
+#check @RidgeCCA.SphericalDesign.gaussian_smoothedCovariance_uniform_to_fresh_of_gramLimits
+#print axioms RidgeCCA.SphericalDesign.gaussian_smoothedCovariance_uniform_to_fresh_of_gramLimits
+#print axioms RidgeCCA.SphericalDesign.gaussian_smoothedCorrSq_uniform_to_fresh_of_covariance
+#check @RidgeCCA.SphericalDesign.gaussian_smoothedCorrSq_uniform_to_fresh_of_gramLimits
+#print axioms RidgeCCA.SphericalDesign.gaussian_smoothedCorrSq_uniform_to_fresh_of_gramLimits
+#print axioms RidgeCCA.SphericalDesign.gaussian_smoothed_grid_score_limits_of_tracking
+#print axioms RidgeCCA.SphericalDesign.gaussian_denseGrid_oracle_tuning_of_uniform_scores
+#check @RidgeCCA.SphericalDesign.gaussian_denseGrid_oracle_tuning_of_gramLimits
+#print axioms RidgeCCA.SphericalDesign.gaussian_denseGrid_oracle_tuning_of_gramLimits
+#print axioms RidgeCCA.SphericalDesign.sphericalGrid_selected_utility_lower_of_score_limits
+#print axioms RidgeCCA.SphericalDesign.gaussian_denseGrid_bayes_minimax_of_utility_lower
+#check @RidgeCCA.SphericalDesign.gaussian_denseGrid_bayes_minimax_of_gramLimits
+#print axioms RidgeCCA.SphericalDesign.gaussian_denseGrid_bayes_minimax_of_gramLimits
+#print axioms RidgeCCA.SphericalDesign.signed_edge_eq_exterior
+#check @RidgeCCA.SphericalDesign.analytic_edge_coordinates_on_compact
+#print axioms RidgeCCA.SphericalDesign.analytic_edge_coordinates_on_compact
+#print axioms RidgeCCA.SphericalDesign.scalarSpectralSq_deriv_neg_of_stability_det_pos
+#print axioms RidgeCCA.SphericalDesign.informative_of_population_witness
+#print axioms RidgeCCA.SphericalDesign.population_witness_minimum_gap
+#print axioms RidgeCCA.SphericalDesign.gaussian_paired_secondRoot_uniform_on_compacts_of_fanSunWang
+#check @RidgeCCA.SphericalDesign.gaussian_uniform_separation_of_population_witness
+#print axioms RidgeCCA.SphericalDesign.gaussian_uniform_separation_of_population_witness
+#check @RidgeCCA.SphericalDesign.gaussian_fixedBandwidth_limits_of_gramLimits
+#print axioms RidgeCCA.abs_smoothedInverseWeight_sub_le
+#print axioms RidgeCCA.fixedBandwidth_bulkTrace_at_random_level
+#print axioms RidgeCCA.SphericalDesign.gaussian_fittedTrace_fixedBandwidth_of_weakLimit
+#print axioms RidgeCCA.SphericalDesign.fixedBandwidth_integral_tendsto
+#print axioms RidgeCCA.SphericalDesign.canonicalBulk_fixedBandwidth_boundary_of_gramLimits
+#print axioms RidgeCCA.SphericalDesign.fixedBandwidth_integral_sub_le
+#print axioms RidgeCCA.SphericalDesign.fixedBandwidth_distortion_of_trace_isBigO
+#print axioms RidgeCCA.SphericalDesign.canonicalBulk_fixedBandwidth_separated_of_gramLimits
+#print axioms RidgeCCA.SphericalDesign.gaussian_fixedBandwidth_covariance_correlation_of_trace
+#print axioms RidgeCCA.SphericalDesign.analyticAt_weightedCauchyEntry
+#print axioms RidgeCCA.SphericalDesign.weightedCauchyEntry_re
+#print axioms RidgeCCA.SphericalDesign.weightedCauchyEntry_real
+#print axioms RidgeCCA.SphericalDesign.fixedBandwidth_eq_re_of_analytic_continuation
+#print axioms RidgeCCA.SphericalDesign.dysonWeightedTrace_eq_neg_inverse_mul
+#print axioms RidgeCCA.SphericalDesign.canonicalBulk_fixedBandwidth_analyticSchur
+#print axioms RidgeCCA.SphericalDesign.gaussian_fixedBandwidth_limits_of_gramLimits
+#print axioms RidgeCCA.SphericalDesign.fixedBandwidth_edge_squaredCorrelation_of_covariance
+#print axioms RidgeCCA.SphericalDesign.exists_complex_germ_of_real_analytic
+#print axioms RidgeCCA.SphericalDesign.fixedBandwidth_edgeRay_of_complex_remainder
+#print axioms RidgeCCA.SphericalDesign.fixedBandwidth_edgeRay_of_real_remainder
+#print axioms RidgeCCA.SphericalDesign.weightedSchur_signed_real_expansion
+#print axioms RidgeCCA.SphericalDesign.fixedBandwidth_edge_covariance_of_trace
+#print axioms RidgeCCA.SphericalDesign.canonicalBulk_fixedBandwidth_edge_trace_of_gramLimits
+#print axioms RidgeCCA.SphericalDesign.canonicalBulk_fixedBandwidth_edge_distortion_of_gramLimits
+#print axioms RidgeCCA.SphericalDesign.gaussian_fixedBandwidth_directionLimit_of_trace
+#check @RidgeCCA.SphericalDesign.gaussian_fixedBandwidth_distortion_of_gramLimits
+#print axioms RidgeCCA.SphericalDesign.gaussian_fixedBandwidth_distortion_of_gramLimits
+#print axioms RidgeCCA.spectralScale_transpose
+#print axioms RidgeCCA.spectralScale_isUnit
+#print axioms RidgeCCA.spectralRows_apply
+#print axioms RidgeCCA.spectralMatrix_isHermitian
+#print axioms RidgeCCA.spectralRidge_identity
+#print axioms RidgeCCA.spectralRidgeDirection_of_congruence
+#print axioms RidgeCCA.ridgePairObjective_smul_of_pos
+#print axioms RidgeCCA.IsNormalizedLeadingRidgeDirection.maximizes_ridgePairObjective
+#print axioms RidgeCCA.scoreCorrSq_smul_blocks
+#print axioms RidgeCCA.spectralScale_blocks
+#check @RidgeCCA.spectralRidge_representation
+#print axioms RidgeCCA.spectralRidge_representation
+#print axioms RidgeCCA.spectralMatrix_gt_iff_ridgeRoot_gt
+#print axioms RidgeCCA.SphericalDesign.candidateEdge_lt_of_penalties_lt
+#print axioms RidgeCCA.SphericalDesign.critical_lt_edge_of_level_lt
+#print axioms RidgeCCA.SphericalDesign.gaussian_paired_full_root_above_moving_threshold
+#check @RidgeCCA.SphericalDesign.gaussian_paired_spectralLeadingEigenvalue_lower_bound
+#print axioms RidgeCCA.SphericalDesign.gaussian_paired_spectralLeadingEigenvalue_lower_bound
+#print axioms RidgeCCA.spectralLeadingEigenvalue_le_of_gram_norm
+#print axioms RidgeCCA.SphericalDesign.prob_tendsto_one_of_compl_tendsto_zero
+#check @RidgeCCA.SphericalDesign.gaussian_paired_spectralLeadingEigenvalue_upper_bound
+#print axioms RidgeCCA.SphericalDesign.gaussian_paired_spectralLeadingEigenvalue_upper_bound
+#check @RidgeCCA.SphericalDesign.gaussian_paired_spectralPenalties_compact
+#print axioms RidgeCCA.SphericalDesign.gaussian_paired_spectralPenalties_compact
+#print axioms RidgeCCA.normalizedSpectralDirection
+#print axioms RidgeCCA.spectral_normalizedDirection_spec
+#print axioms RidgeCCA.smoothedDirectionCorrSqWithDivisor
+#print axioms RidgeCCA.SphericalDesign.gaussian_smoothed_direction_errors_on_compact
+#check @RidgeCCA.SphericalDesign.gaussian_spectralCorrSq_consistent_of_gramLimits
+#print axioms RidgeCCA.SphericalDesign.gaussian_spectralCorrSq_consistent_of_gramLimits
+
+#print axioms RidgeCCA.retainedRowMean
+#print axioms RidgeCCA.recenteredLeaveOneOutGram
+#print axioms RidgeCCA.residual_recenter_after_deletion
+#print axioms RidgeCCA.heldOutResidual_eq_smul_centered
+#print axioms RidgeCCA.recenteredLeaveOneOutGram_apply
+#print axioms RidgeCCA.recenteredDeletionMatrix
+#print axioms RidgeCCA.recenteredDeletionMatrix_eq_smul
+#print axioms RidgeCCA.recenteredLeaveOneOut_pencil_eq_sub
+#print axioms RidgeCCA.recenteredLeaveOneOut_pencil_rank_le_two
+#print axioms RidgeCCA.traceStageRowMatrix
+#print axioms RidgeCCA.traceStageMean
+#print axioms RidgeCCA.traceStageRowMatrix_scores
+#print axioms RidgeCCA.traceStageMean_eq_normalizedTraceMatrix
+#print axioms RidgeCCA.meanScoreOuter
+#print axioms RidgeCCA.meanScoreOuter_smul
+#print axioms RidgeCCA.covarianceCorrSq_meanScoreOuter_smul
+#print axioms RidgeCCA.centeredTraceStage_covariance
+#print axioms RidgeCCA.rankTwoDeletion_score_eq
+#print axioms RidgeCCA.reducedRidgeInverseAt_leading_eq
+#print axioms RidgeCCA.recenteredDeletedScore_eq
+#print axioms RidgeCCA.recenteredDeletionMatrix_eq_traceStage
+#print axioms RidgeCCA.retainedMean_pooledCorrSq
+#print axioms RidgeCCA.crossCovarianceMatrix_eq_zero_of_indepFun
+#print axioms RidgeCCA.scoreCorrSq_zero_crossCovariance
+#print axioms RidgeCCA.null_grid_regret
+#print axioms RidgeCCA.pairedSelection_multiset_eq
+#print axioms RidgeCCA.reportedSignedCorrelation
+#print axioms RidgeCCA.reportedSignedCorrelation_sq
+#print axioms RidgeCCA.reportedCorrSq_empirical_second_moment
+#print axioms RidgeCCA.bandwidth_error_decomposition
+#print axioms RidgeCCA.oracleScaleRoot
+#print axioms RidgeCCA.oracleScalarSignal
+#print axioms RidgeCCA.oracleScoreParameter
+#print axioms RidgeCCA.oracleScaleRoot_zero
+#print axioms RidgeCCA.oracleScalarSignal_zero
+#print axioms RidgeCCA.oracleScalarSignal_of_overlaps
+#print axioms RidgeCCA.oracleScalarSignal_deriv_zero
+#print axioms RidgeCCA.oracle_score_quadratic_onset
+#print axioms RidgeCCA.oracleOverlap_expansion
+#print axioms RidgeCCA.oracleScalarSignal_expansion
+#print axioms RidgeCCA.scoreCovarianceBlock
+#print axioms RidgeCCA.memLp_linearScore
+#print axioms RidgeCCA.covariance_linearScores
+#print axioms RidgeCCA.variance_linearScore
+#print axioms RidgeCCA.freshScoreCorrSq_eq_scoreCorrSq
+#print axioms RidgeCCA.condDistrib_independent_fresh
+#print axioms RidgeCCA.conditionalFreshScoreCorrSq_eq_scoreCorrSq
+#print axioms RidgeCCA.signedFreshScoreCorrelation
+#print axioms RidgeCCA.signedFreshScoreCorrelation_sq
+#print axioms RidgeCCA.spherical_signedFreshScoreCorrelation_max
+#print axioms RidgeCCA.signedFreshScoreCorrelation_pos_scale
+#print axioms RidgeCCA.scoreCorrSq_block_scale
+#print axioms RidgeCCA.freshScoreCorrSq_mem_of_signed_bound
+#print axioms RidgeCCA.loss_eq_oracle_shortfall_add_tuningRegret
+#print axioms RidgeCCA.affineScoreRisk
+#print axioms RidgeCCA.affineScoreRisk_decomposition
+#print axioms RidgeCCA.affineScoreRisk_minimizer
+#print axioms RidgeCCA.affineScoreRisk_iInf_div_variance
+#print axioms RidgeCCA.affineScoreRisk_iInf_swap
+#print axioms RidgeCCA.conditionalFreshScoreRisk_iInf_eq_one_sub_scoreCorrSq
+#print axioms RidgeCCA.IsOracleFreshScore
+#print axioms RidgeCCA.oracleFreshScore_of_overlap_choice
+#print axioms RidgeCCA.oracle_balanced_overlap
+#print axioms RidgeCCA.oracleFreshScore_nonneg_lt_signal
+#print axioms RidgeCCA.oracleFreshScore_monotonicity

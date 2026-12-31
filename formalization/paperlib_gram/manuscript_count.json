@@ -1,0 +1,68 @@
+{
+ "format": 1,
+ "imports": [
+  "ManuscriptSchur",
+  "Mathlib.Analysis.Matrix.Spectrum",
+  "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+  "Mathlib.Basic.Complex.BigOperators",
+  "Mathlib.Tactic"
+ ],
+ "all_imports": [
+  "ManuscriptSchur"
+ ],
+ "sources": [
+  {
+   "module": "RidgeCCA.HermitianComplexification",
+   "path": "RidgeCCA/HermitianComplexification.lean",
+   "sha256_lf": "fee0a7e8a6f8225aac75644ef116f7c6be9936f4bdf3d31fad92e76125e34d5d",
+   "ranges": [
+    [
+     5,
+     29
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.HermitianResolventTrace",
+   "path": "RidgeCCA/HermitianResolventTrace.lean",
+   "sha256_lf": "b3507aeafbb6baec771b849910ed04d35378a520d82d0cc9402b1cbddf7cc211",
+   "ranges": [
+    [
+     7,
+     45
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.ResolventWindowCount",
+   "path": "RidgeCCA/ResolventWindowCount.lean",
+   "sha256_lf": "9670d9799e912c5d74e6fe48a74f72b0f67fb3f27da1d51473067908fd616a7d",
+   "ranges": [
+    [
+     7,
+     64
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.SchurResolventWindowCount",
+   "path": "RidgeCCA/SchurResolventWindowCount.lean",
+   "sha256_lf": "dcc29a2c73be16e229208234a5076a2ed61057f8a7253b53f252a73bb7731295",
+   "ranges": [
+    [
+     9,
+     41
+    ],
+    [
+     60,
+     60
+    ]
+   ],
+   "close_sections": 1
+  }
+ ],
+ "output_sha256_lf": "29116d702498c361385cb69488ec6e54118f02c53b2d4e10033bc8ecfcbfce9d"
+}

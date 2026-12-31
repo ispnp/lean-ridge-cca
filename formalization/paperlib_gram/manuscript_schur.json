@@ -1,0 +1,4181 @@
+{
+ "format": 1,
+ "imports": [
+  "Mathlib.Algebra.BigOperators.Field",
+  "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+  "Mathlib.Algebra.FreeAlgebra",
+  "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+  "Mathlib.Algebra.Order.Star.Real",
+  "Mathlib.Algebra.Polynomial.Roots",
+  "Mathlib.Analysis.Analytic.ChangeOrigin",
+  "Mathlib.Analysis.Analytic.Constructions",
+  "Mathlib.Analysis.Analytic.Linear",
+  "Mathlib.Analysis.Analytic.OfScalars",
+  "Mathlib.Analysis.Analytic.Order",
+  "Mathlib.Analysis.Analytic.Uniqueness",
+  "Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Commute",
+  "Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Isometric",
+  "Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order",
+  "Mathlib.Analysis.CStarAlgebra.Matrix",
+  "Mathlib.Analysis.Calculus.ContDiff.Basic",
+  "Mathlib.Analysis.Calculus.ContDiff.Deriv",
+  "Mathlib.Analysis.Calculus.ContDiff.Operations",
+  "Mathlib.Analysis.Calculus.Deriv.Add",
+  "Mathlib.Analysis.Calculus.Deriv.Comp",
+  "Mathlib.Analysis.Calculus.Deriv.Inv",
+  "Mathlib.Analysis.Calculus.Deriv.Inverse",
+  "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+  "Mathlib.Analysis.Calculus.Deriv.Mul",
+  "Mathlib.Analysis.Calculus.Deriv.Pow",
+  "Mathlib.Analysis.Calculus.Deriv.Prod",
+  "Mathlib.Analysis.Calculus.Deriv.Slope",
+  "Mathlib.Analysis.Calculus.DerivativeTest",
+  "Mathlib.Analysis.Calculus.FDeriv.Analytic",
+  "Mathlib.Analysis.Calculus.ImplicitContDiff",
+  "Mathlib.Analysis.Calculus.InverseFunctionTheorem.Analytic",
+  "Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv",
+  "Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas",
+  "Mathlib.Analysis.Calculus.LineDeriv.Basic",
+  "Mathlib.Analysis.Calculus.ParametricIntegral",
+  "Mathlib.Analysis.InnerProductSpace.Adjoint",
+  "Mathlib.Analysis.InnerProductSpace.LinearMap",
+  "Mathlib.Analysis.InnerProductSpace.PiL2",
+  "Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional",
+  "Mathlib.Analysis.InnerProductSpace.Projection.Reflection",
+  "Mathlib.Analysis.InnerProductSpace.Spectrum",
+  "Mathlib.Analysis.Matrix.HermitianFunctionalCalculus",
+  "Mathlib.Analysis.Matrix.MeasurableSpace",
+  "Mathlib.Analysis.Matrix.Normed",
+  "Mathlib.Analysis.Matrix.Order",
+  "Mathlib.Analysis.Matrix.PosDef",
+  "Mathlib.Analysis.Matrix.Spectrum",
+  "Mathlib.Analysis.Normed.Lp.MeasurableSpace",
+  "Mathlib.Analysis.Normed.Module.Normalize",
+  "Mathlib.Analysis.Normed.Module.WeakDual",
+  "Mathlib.Analysis.PSeries",
+  "Mathlib.Analysis.Real.Sqrt",
+  "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+  "Mathlib.Analysis.SpecialFunctions.Exponential",
+  "Mathlib.Analysis.SpecialFunctions.ImproperIntegrals",
+  "Mathlib.Analysis.SpecialFunctions.Integrability.Basic",
+  "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+  "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics",
+  "Mathlib.Analysis.SpecialFunctions.Pow.Continuity",
+  "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+  "Mathlib.Analysis.SpecialFunctions.Sqrt",
+  "Mathlib.Analysis.SpecialFunctions.Trigonometric.Series",
+  "Mathlib.Analysis.SpecificLimits.Basic",
+  "Mathlib.Basic.Complex.BigOperators",
+  "Mathlib.Basic.Real.Basic",
+  "Mathlib.Basic.Real.Star",
+  "Mathlib.Data.Fin.Embedding",
+  "Mathlib.Data.Finset.Card",
+  "Mathlib.Data.Matrix.Block",
+  "Mathlib.Data.Matrix.ColumnRowPartitioned",
+  "Mathlib.Data.Matrix.Mul",
+  "Mathlib.Data.Nat.Log",
+  "Mathlib.Data.Sym.Sym2",
+  "Mathlib.LinearAlgebra.Determinant",
+  "Mathlib.LinearAlgebra.FiniteDimensional.Basic",
+  "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+  "Mathlib.LinearAlgebra.Finsupp.LinearCombination",
+  "Mathlib.LinearAlgebra.Matrix.Charpoly.Basic",
+  "Mathlib.LinearAlgebra.Matrix.Hadamard",
+  "Mathlib.LinearAlgebra.Matrix.Hermitian",
+  "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+  "Mathlib.LinearAlgebra.Matrix.Notation",
+  "Mathlib.LinearAlgebra.Matrix.PosDef",
+  "Mathlib.LinearAlgebra.Matrix.Rank",
+  "Mathlib.LinearAlgebra.Matrix.SchurComplement",
+  "Mathlib.LinearAlgebra.Matrix.ToLin",
+  "Mathlib.LinearAlgebra.Matrix.ToLinearEquiv",
+  "Mathlib.LinearAlgebra.Matrix.Trace",
+  "Mathlib.LinearAlgebra.Trace",
+  "Mathlib.MeasureTheory.Constructions.BorelSpace.Real",
+  "Mathlib.MeasureTheory.Constructions.HaarToSphere",
+  "Mathlib.MeasureTheory.Constructions.Pi",
+  "Mathlib.MeasureTheory.Covering.BesicovitchVectorSpace",
+  "Mathlib.MeasureTheory.Function.ConvergenceInMeasure",
+  "Mathlib.MeasureTheory.Function.EssSup",
+  "Mathlib.MeasureTheory.Function.JacobianOneDim",
+  "Mathlib.MeasureTheory.Function.L2Space",
+  "Mathlib.MeasureTheory.Function.LocallyIntegrable",
+  "Mathlib.MeasureTheory.Integral.Bochner.Basic",
+  "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap",
+  "Mathlib.MeasureTheory.Integral.Bochner.Set",
+  "Mathlib.MeasureTheory.Integral.BoundedContinuousFunction",
+  "Mathlib.MeasureTheory.Integral.DominatedConvergence",
+  "Mathlib.MeasureTheory.Integral.Pi",
+  "Mathlib.MeasureTheory.Integral.Prod",
+  "Mathlib.MeasureTheory.MeasurableSpace.Embedding",
+  "Mathlib.MeasureTheory.Measure.Dirac.Basic",
+  "Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace",
+  "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+  "Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar",
+  "Mathlib.MeasureTheory.Measure.Map",
+  "Mathlib.MeasureTheory.Measure.Prod",
+  "Mathlib.MeasureTheory.Measure.Prokhorov",
+  "Mathlib.MeasureTheory.Measure.Real",
+  "Mathlib.MeasureTheory.Measure.Tilted",
+  "Mathlib.MeasureTheory.Measure.WithDensity",
+  "Mathlib.MeasureTheory.VectorMeasure.Integral",
+  "Mathlib.Order.Filter.AtTopBot.Finite",
+  "Mathlib.Order.Filter.Prod",
+  "Mathlib.Probability.ConditionalProbability",
+  "Mathlib.Probability.Distributions.Gaussian.Fernique",
+  "Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic",
+  "Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence",
+  "Mathlib.Probability.Distributions.Gaussian.Multivariate",
+  "Mathlib.Probability.Distributions.Gaussian.Real",
+  "Mathlib.Probability.HasLaw",
+  "Mathlib.Probability.Independence.Basic",
+  "Mathlib.Probability.Independence.InfinitePi",
+  "Mathlib.Probability.Kernel.Composition.WithDensity",
+  "Mathlib.Probability.Kernel.Defs",
+  "Mathlib.Probability.Kernel.Disintegration.Integral",
+  "Mathlib.Probability.Kernel.Disintegration.Unique",
+  "Mathlib.Probability.Kernel.MeasurableIntegral",
+  "Mathlib.Probability.Moments.Basic",
+  "Mathlib.Probability.Moments.Covariance",
+  "Mathlib.Probability.Moments.SubGaussian",
+  "Mathlib.Probability.Moments.Variance",
+  "Mathlib.Probability.ProductMeasure",
+  "Mathlib.Tactic",
+  "Mathlib.Tactic.Abel",
+  "Mathlib.Tactic.Choose",
+  "Mathlib.Tactic.Convert",
+  "Mathlib.Tactic.FieldSimp",
+  "Mathlib.Tactic.FinCases",
+  "Mathlib.Tactic.FunProp",
+  "Mathlib.Tactic.GCongr",
+  "Mathlib.Tactic.Linarith",
+  "Mathlib.Tactic.Positivity",
+  "Mathlib.Tactic.Ring",
+  "Mathlib.Topology.Algebra.Module.FiniteDimension",
+  "Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli",
+  "Mathlib.Topology.ContinuousMap.Bounded.Basic",
+  "Mathlib.Topology.ContinuousMap.Bounded.Normed",
+  "Mathlib.Topology.ContinuousMap.Compact",
+  "Mathlib.Topology.ContinuousMap.Units",
+  "Mathlib.Topology.Instances.Matrix",
+  "Mathlib.Topology.Instances.Real.Lemmas",
+  "Mathlib.Topology.Maps.Proper.Basic",
+  "Mathlib.Topology.MetricSpace.Equicontinuity",
+  "Mathlib.Topology.MetricSpace.Lipschitz",
+  "Mathlib.Topology.MetricSpace.Pseudo.Constructions",
+  "Mathlib.Topology.Order.Compact",
+  "Mathlib.Topology.Order.IntermediateValue",
+  "Mathlib.Topology.Order.Lattice",
+  "Mathlib.Topology.Order.ProjIcc",
+  "RidgeCCA.GramLawInterface"
+ ],
+ "sources": [
+  {
+   "module": "RidgeCCA.RidgeRoots",
+   "path": "RidgeCCA/RidgeRoots.lean",
+   "sha256_lf": "d251e3edd30637a5aa0a4dd22d2ccffd367cd80e00502cc1343fa01d5beb2469",
+   "ranges": [
+    [
+     6,
+     6
+    ],
+    [
+     8,
+     11
+    ],
+    [
+     13,
+     13
+    ],
+    [
+     15,
+     15
+    ],
+    [
+     17,
+     18
+    ],
+    [
+     20,
+     20
+    ],
+    [
+     22,
+     25
+    ],
+    [
+     78,
+     78
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.SphericalBulkExterior",
+   "path": "RidgeCCA/SphericalBulkExterior.lean",
+   "sha256_lf": "910f3ee3acb307f15d9764575c6ba90913ad0b85f3b7737ed74eadd15608c2f5",
+   "ranges": [
+    [
+     7,
+     7
+    ],
+    [
+     9,
+     12
+    ],
+    [
+     14,
+     15
+    ],
+    [
+     17,
+     19
+    ],
+    [
+     268,
+     268
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.SampleCentering",
+   "path": "RidgeCCA/SampleCentering.lean",
+   "sha256_lf": "e51e2d03d31652948565f2732b78030cd0e4545d0e5619d9bfcb4a073ce83187",
+   "ranges": [
+    [
+     10,
+     10
+    ],
+    [
+     12,
+     12
+    ],
+    [
+     14,
+     14
+    ],
+    [
+     16,
+     17
+    ],
+    [
+     19,
+     19
+    ],
+    [
+     21,
+     23
+    ],
+    [
+     40,
+     44
+    ],
+    [
+     46,
+     55
+    ],
+    [
+     115,
+     115
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.CompanionMarchenkoPastur",
+   "path": "RidgeCCA/CompanionMarchenkoPastur.lean",
+   "sha256_lf": "59a0b24f8ffcb2fbfb8f9519caf7bb93dbf64dbb7ebebccf1949b4ccadeb4bb4",
+   "ranges": [
+    [
+     9,
+     9
+    ],
+    [
+     11,
+     14
+    ],
+    [
+     16,
+     24
+    ],
+    [
+     26,
+     57
+    ],
+    [
+     59,
+     65
+    ],
+    [
+     67,
+     79
+    ],
+    [
+     86,
+     86
+    ]
+   ],
+   "close_sections": 1,
+   "compatibility_edits": [
+    {
+     "before": "hpow.mono_set (fun s hs ↦",
+     "after": "hpow.mono_set (fun s (hs : s ∈ Ioo a b) ↦",
+     "occurrences": 1
+    }
+   ]
+  },
+  {
+   "module": "RidgeCCA.RidgeHatLawSupport",
+   "path": "RidgeCCA/RidgeHatLawSupport.lean",
+   "sha256_lf": "ff8312a19988b7a1f74ba71bb47b4c42c66cbe96e6398355afa29ef7830e3ba9",
+   "ranges": [
+    [
+     7,
+     7
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     12,
+     12
+    ],
+    [
+     14,
+     24
+    ],
+    [
+     58,
+     58
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.Tuning",
+   "path": "RidgeCCA/Tuning.lean",
+   "sha256_lf": "1579f69d95289538096e8a7ddf2b88d3c0a6655b626697c01ef96c93bfacc345",
+   "ranges": [
+    [
+     6,
+     6
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     12,
+     12
+    ],
+    [
+     14,
+     14
+    ],
+    [
+     16,
+     17
+    ],
+    [
+     19,
+     19
+    ],
+    [
+     65,
+     65
+    ],
+    [
+     67,
+     67
+    ],
+    [
+     69,
+     72
+    ],
+    [
+     105,
+     106
+    ],
+    [
+     161,
+     161
+    ],
+    [
+     163,
+     163
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.DeletedRayleigh",
+   "path": "RidgeCCA/DeletedRayleigh.lean",
+   "sha256_lf": "04de1ca2179028d0d7d748f02a4a0f0e66d3e7d29238cf718cd69cf5c6a649c4",
+   "ranges": [
+    [
+     8,
+     8
+    ],
+    [
+     10,
+     14
+    ],
+    [
+     16,
+     17
+    ],
+    [
+     19,
+     20
+    ],
+    [
+     22,
+     24
+    ],
+    [
+     52,
+     53
+    ],
+    [
+     201,
+     201
+    ],
+    [
+     303,
+     303
+    ],
+    [
+     305,
+     305
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.EdgeConfinementRate",
+   "path": "RidgeCCA/EdgeConfinementRate.lean",
+   "sha256_lf": "df157cdfe311b236fa2c25c1a1ed3034d559f5b83a921a0f39d58e0f326626f2",
+   "ranges": [
+    [
+     6,
+     6
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     11,
+     12
+    ],
+    [
+     14,
+     18
+    ],
+    [
+     53,
+     53
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.GaussianBulkTransformRows",
+   "path": "RidgeCCA/GaussianBulkTransformRows.lean",
+   "sha256_lf": "5f1f8730745b1e8c8077ba9807f4ec470b2cae225eee481f30ceae0a059cd757",
+   "ranges": [
+    [
+     7,
+     7
+    ],
+    [
+     9,
+     12
+    ],
+    [
+     14,
+     16
+    ],
+    [
+     18,
+     20
+    ],
+    [
+     144,
+     144
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.FiniteScalarEdgeCalculus",
+   "path": "RidgeCCA/FiniteScalarEdgeCalculus.lean",
+   "sha256_lf": "51169b9fa938cf40575956dfffe7d051f26cc7e9d5047571a6e0f3e1217ed0a0",
+   "ranges": [
+    [
+     9,
+     9
+    ],
+    [
+     11,
+     11
+    ],
+    [
+     13,
+     13
+    ],
+    [
+     15,
+     16
+    ],
+    [
+     18,
+     20
+    ],
+    [
+     22,
+     24
+    ],
+    [
+     26,
+     37
+    ],
+    [
+     39,
+     51
+    ],
+    [
+     53,
+     68
+    ],
+    [
+     70,
+     90
+    ],
+    [
+     92,
+     98
+    ],
+    [
+     100,
+     100
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.GaussianLinearForm",
+   "path": "RidgeCCA/GaussianLinearForm.lean",
+   "sha256_lf": "62f718c93d420761bc09eb85c845dfb62e0eb53fbe57d68396102467023e8301",
+   "ranges": [
+    [
+     10,
+     10
+    ],
+    [
+     12,
+     12
+    ],
+    [
+     14,
+     14
+    ],
+    [
+     16,
+     17
+    ],
+    [
+     19,
+     20
+    ],
+    [
+     27,
+     29
+    ],
+    [
+     105,
+     105
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.FanJohnstoneWeightCharpoly",
+   "path": "RidgeCCA/FanJohnstoneWeightCharpoly.lean",
+   "sha256_lf": "8fe7052e33cb26c1f0a4b3d23ee5b27c280f1fae8d1f622f9eeca7e8f3a6510a",
+   "ranges": [
+    [
+     7,
+     7
+    ],
+    [
+     9,
+     11
+    ],
+    [
+     13,
+     20
+    ],
+    [
+     22,
+     27
+    ],
+    [
+     29,
+     37
+    ],
+    [
+     39,
+     62
+    ],
+    [
+     64,
+     76
+    ],
+    [
+     78,
+     78
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.FiniteSchurFirstPole",
+   "path": "RidgeCCA/FiniteSchurFirstPole.lean",
+   "sha256_lf": "cd07e5b965f416737ab564c4ec75c8eed6b99ff26ffd685838c8b3ce7cf7c360",
+   "ranges": [
+    [
+     6,
+     6
+    ],
+    [
+     8,
+     11
+    ],
+    [
+     13,
+     15
+    ],
+    [
+     44,
+     51
+    ],
+    [
+     53,
+     53
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.GaussianRowRotation",
+   "path": "RidgeCCA/GaussianRowRotation.lean",
+   "sha256_lf": "fc1a09562c2c0c3cad5ca5c9d9de0b7c338ab06c641fc861e89c17a36c91fe6f",
+   "ranges": [
+    [
+     8,
+     8
+    ],
+    [
+     10,
+     14
+    ],
+    [
+     16,
+     16
+    ],
+    [
+     18,
+     18
+    ],
+    [
+     20,
+     21
+    ],
+    [
+     23,
+     25
+    ],
+    [
+     31,
+     56
+    ],
+    [
+     119,
+     119
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.SchurRegularityNeighborhood",
+   "path": "RidgeCCA/SchurRegularityNeighborhood.lean",
+   "sha256_lf": "d8df45333af52ff88197b0bdf3d61f9504803c0055319f25ba918d3cfa4dd949",
+   "ranges": [
+    [
+     7,
+     7
+    ],
+    [
+     9,
+     12
+    ],
+    [
+     14,
+     29
+    ],
+    [
+     45,
+     45
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.MeasurableSelection",
+   "path": "RidgeCCA/MeasurableSelection.lean",
+   "sha256_lf": "b4368efb84b7a09414dd7ac9cd9701e51d4015d00dc558e11d01c6e8ecfb6433",
+   "ranges": [
+    [
+     11,
+     11
+    ],
+    [
+     13,
+     16
+    ],
+    [
+     18,
+     19
+    ],
+    [
+     21,
+     21
+    ],
+    [
+     23,
+     25
+    ],
+    [
+     27,
+     33
+    ],
+    [
+     35,
+     93
+    ],
+    [
+     95,
+     131
+    ],
+    [
+     133,
+     133
+    ]
+   ],
+   "close_sections": 1,
+   "compatibility_edits": [
+    {
+     "before": "        apply IsClosed.inter (hG.preimage (by fun_prop))",
+     "after": "        change IsClosed (((fun z : (X × V) × K ↦ (z.1.1, z.2.val)) ⁻¹' G) ∩\n          {z : (X × V) × K | ∀ j ∈ s, z.2.val j = z.1.2 j})\n        apply IsClosed.inter (hG.preimage (by fun_prop))",
+     "occurrences": 1
+    },
+    {
+     "before": "        change IsClosed {z : (X × V) × K | ∀ j ∈ s, z.2.val j = z.1.2 j}\n",
+     "after": "",
+     "occurrences": 1
+    }
+   ]
+  },
+  {
+   "module": "RidgeCCA.RidgeNormalization",
+   "path": "RidgeCCA/RidgeNormalization.lean",
+   "sha256_lf": "f5706d8006b394acf2da8d43f311e2d15970a0604c52f31e750972446f4dab19",
+   "ranges": [
+    [
+     9,
+     9
+    ],
+    [
+     11,
+     14
+    ],
+    [
+     16,
+     16
+    ],
+    [
+     18,
+     18
+    ],
+    [
+     20,
+     21
+    ],
+    [
+     23,
+     23
+    ],
+    [
+     25,
+     29
+    ],
+    [
+     100,
+     100
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.PosteriorOracleMatrix",
+   "path": "RidgeCCA/PosteriorOracleMatrix.lean",
+   "sha256_lf": "62aa15de4849d2ae7d850683067d956b58b42b50b506e09d2dfcbf0dd46c4e3e",
+   "ranges": [
+    [
+     6,
+     6
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     11,
+     11
+    ],
+    [
+     13,
+     13
+    ],
+    [
+     35,
+     35
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.CenteringContrast",
+   "path": "RidgeCCA/CenteringContrast.lean",
+   "sha256_lf": "59ab0a12e287928507882cb006c671f5b9880cb1d034f63f815a66a7c8a1e489",
+   "ranges": [
+    [
+     7,
+     7
+    ],
+    [
+     9,
+     11
+    ],
+    [
+     13,
+     15
+    ],
+    [
+     17,
+     54
+    ],
+    [
+     76,
+     76
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.CompanionHatEdgeMass",
+   "path": "RidgeCCA/CompanionHatEdgeMass.lean",
+   "sha256_lf": "660f5248113b8517dc60cb01bcd6cfebb693f5e68a4d606d4104b03b2c2fa4da",
+   "ranges": [
+    [
+     7,
+     7
+    ],
+    [
+     9,
+     12
+    ],
+    [
+     14,
+     23
+    ],
+    [
+     25,
+     35
+    ],
+    [
+     37,
+     107
+    ],
+    [
+     109,
+     109
+    ]
+   ],
+   "close_sections": 1,
+   "compatibility_edits": [
+    {
+     "before": "rw [Measure.add_apply]",
+     "after": "rw [_root_.add_apply]",
+     "occurrences": 1
+    }
+   ]
+  },
+  {
+   "module": "RidgeCCA.GramSubsequenceTransfer",
+   "path": "RidgeCCA/GramSubsequenceTransfer.lean",
+   "sha256_lf": "e378f1c583418d1e3c6a6054e280488ed04e9aa47a78bea9fafe63764f12a0f1",
+   "ranges": [
+    [
+     7,
+     7
+    ],
+    [
+     9,
+     11
+    ],
+    [
+     13,
+     13
+    ],
+    [
+     15,
+     15
+    ],
+    [
+     17,
+     18
+    ],
+    [
+     20,
+     24
+    ],
+    [
+     26,
+     46
+    ],
+    [
+     48,
+     48
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.WeakBulkScalarCompact",
+   "path": "RidgeCCA/WeakBulkScalarCompact.lean",
+   "sha256_lf": "9e96190a59ce986f0d096878829e94aeee3931add2c462e88e50e68ea580317f",
+   "ranges": [
+    [
+     8,
+     8
+    ],
+    [
+     10,
+     13
+    ],
+    [
+     15,
+     15
+    ],
+    [
+     17,
+     31
+    ],
+    [
+     41,
+     52
+    ],
+    [
+     136,
+     136
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.OrderedPencil",
+   "path": "RidgeCCA/OrderedPencil.lean",
+   "sha256_lf": "4c7fc869f54c94a7cb130c0f4dc38bcc189e8eba5caf4aaccc42f3845248d952",
+   "ranges": [
+    [
+     8,
+     8
+    ],
+    [
+     10,
+     13
+    ],
+    [
+     15,
+     16
+    ],
+    [
+     18,
+     18
+    ],
+    [
+     20,
+     21
+    ],
+    [
+     23,
+     31
+    ],
+    [
+     33,
+     33
+    ],
+    [
+     35,
+     68
+    ],
+    [
+     70,
+     70
+    ],
+    [
+     72,
+     73
+    ],
+    [
+     75,
+     76
+    ],
+    [
+     78,
+     80
+    ],
+    [
+     90,
+     93
+    ],
+    [
+     95,
+     96
+    ],
+    [
+     98,
+     119
+    ],
+    [
+     121,
+     151
+    ],
+    [
+     153,
+     167
+    ],
+    [
+     169,
+     173
+    ],
+    [
+     175,
+     176
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.FanJohnstoneMarginalTransfer",
+   "path": "RidgeCCA/FanJohnstoneMarginalTransfer.lean",
+   "sha256_lf": "bcd12be30d2970704cfd1ead6b8b7f85ccd12be509c459a61adcd37008c445b0",
+   "ranges": [
+    [
+     8,
+     8
+    ],
+    [
+     10,
+     13
+    ],
+    [
+     15,
+     51
+    ],
+    [
+     53,
+     80
+    ],
+    [
+     118,
+     118
+    ]
+   ],
+   "close_sections": 1,
+   "compatibility_edits": [
+    {
+     "before": "measure_mono fun x hx ↦ hx.1",
+     "after": "measure_mono fun x (hx : x ∈ Prod.mk y ⁻¹' A) ↦ hx.1",
+     "occurrences": 1
+    }
+   ]
+  },
+  {
+   "module": "RidgeCCA.FiniteScalarEdgePole",
+   "path": "RidgeCCA/FiniteScalarEdgePole.lean",
+   "sha256_lf": "014b4aa30fdd139bced58042331d3d2cd8e79fd52021b4c87b25029becca2d53",
+   "ranges": [
+    [
+     6,
+     6
+    ],
+    [
+     8,
+     11
+    ],
+    [
+     13,
+     17
+    ],
+    [
+     19,
+     25
+    ],
+    [
+     27,
+     64
+    ],
+    [
+     66,
+     66
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.StrongSignalSeparation",
+   "path": "RidgeCCA/StrongSignalSeparation.lean",
+   "sha256_lf": "f4aa0734230a1600b337225f44513203de0516ddf89a4070e6e4765b4e286a41",
+   "ranges": [
+    [
+     10,
+     10
+    ],
+    [
+     12,
+     13
+    ],
+    [
+     15,
+     16
+    ],
+    [
+     18,
+     22
+    ],
+    [
+     24,
+     27
+    ],
+    [
+     79,
+     79
+    ],
+    [
+     106,
+     106
+    ],
+    [
+     150,
+     152
+    ],
+    [
+     258,
+     258
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.RidgeMatrixBounds",
+   "path": "RidgeCCA/RidgeMatrixBounds.lean",
+   "sha256_lf": "b0a2f572c3902b4c7529e55300fea48250700834d0dca6325a48d7ad1a339385",
+   "ranges": [
+    [
+     9,
+     9
+    ],
+    [
+     11,
+     13
+    ],
+    [
+     15,
+     15
+    ],
+    [
+     17,
+     17
+    ],
+    [
+     19,
+     20
+    ],
+    [
+     22,
+     22
+    ],
+    [
+     24,
+     28
+    ],
+    [
+     30,
+     34
+    ],
+    [
+     36,
+     48
+    ],
+    [
+     50,
+     53
+    ],
+    [
+     65,
+     71
+    ],
+    [
+     73,
+     102
+    ],
+    [
+     162,
+     162
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.GaussianCenteringContrast",
+   "path": "RidgeCCA/GaussianCenteringContrast.lean",
+   "sha256_lf": "ca8339f9e4592db7613b4751da24bc473bf7432c2837d0b50f07ace243438fd2",
+   "ranges": [
+    [
+     8,
+     8
+    ],
+    [
+     10,
+     13
+    ],
+    [
+     15,
+     18
+    ],
+    [
+     20,
+     32
+    ],
+    [
+     48,
+     50
+    ],
+    [
+     52,
+     61
+    ],
+    [
+     63,
+     72
+    ],
+    [
+     74,
+     80
+    ],
+    [
+     82,
+     88
+    ],
+    [
+     90,
+     96
+    ],
+    [
+     98,
+     98
+    ],
+    [
+     100,
+     128
+    ],
+    [
+     130,
+     130
+    ],
+    [
+     142,
+     142
+    ],
+    [
+     182,
+     182
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.HatSpectralEdgeProbability",
+   "path": "RidgeCCA/HatSpectralEdgeProbability.lean",
+   "sha256_lf": "b14fccfbc1a7b4729c0d3a7173245c845e3c9fb80506ebe70b11b100e7e8805f",
+   "ranges": [
+    [
+     9,
+     9
+    ],
+    [
+     11,
+     14
+    ],
+    [
+     16,
+     24
+    ],
+    [
+     72,
+     72
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.HermitianEigenvalueIncrement",
+   "path": "RidgeCCA/HermitianEigenvalueIncrement.lean",
+   "sha256_lf": "a86bff138e36caff7d181c2ca5b53615c8b35e4dc9c6f64c3e7836c3cd1de534",
+   "ranges": [
+    [
+     8,
+     8
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     13,
+     14
+    ],
+    [
+     16,
+     16
+    ],
+    [
+     18,
+     31
+    ],
+    [
+     33,
+     58
+    ],
+    [
+     60,
+     60
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.PenaltyRootPerturbation",
+   "path": "RidgeCCA/PenaltyRootPerturbation.lean",
+   "sha256_lf": "4be134ca2c9ff5e934983ed29519f86540843311e496face53af105d9e81f041",
+   "ranges": [
+    [
+     8,
+     8
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     13,
+     14
+    ],
+    [
+     16,
+     16
+    ],
+    [
+     74,
+     89
+    ],
+    [
+     91,
+     98
+    ],
+    [
+     100,
+     102
+    ],
+    [
+     134,
+     134
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.PencilResolventExpansion",
+   "path": "RidgeCCA/PencilResolventExpansion.lean",
+   "sha256_lf": "19041484233faf7b2909b3b7d3661bdd49858cecac8f0c43194c7f700cb61f64",
+   "ranges": [
+    [
+     6,
+     6
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     12,
+     12
+    ],
+    [
+     14,
+     24
+    ],
+    [
+     26,
+     31
+    ],
+    [
+     33,
+     42
+    ],
+    [
+     53,
+     53
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.SchurRootCount",
+   "path": "RidgeCCA/SchurRootCount.lean",
+   "sha256_lf": "dd982e6803d303f89bfa0de7336481984de33e1f32b66f92f15d73005c80c673",
+   "ranges": [
+    [
+     8,
+     8
+    ],
+    [
+     10,
+     13
+    ],
+    [
+     15,
+     16
+    ],
+    [
+     18,
+     18
+    ],
+    [
+     20,
+     20
+    ],
+    [
+     28,
+     49
+    ],
+    [
+     153,
+     153
+    ],
+    [
+     155,
+     157
+    ],
+    [
+     205,
+     206
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.FiniteScalarEdge",
+   "path": "RidgeCCA/FiniteScalarEdge.lean",
+   "sha256_lf": "acbf5976087fd52df35c3152ae4a4cc2f39770d6490e421930e87246e754a8ac",
+   "ranges": [
+    [
+     8,
+     8
+    ],
+    [
+     10,
+     13
+    ],
+    [
+     15,
+     17
+    ],
+    [
+     19,
+     30
+    ],
+    [
+     32,
+     52
+    ],
+    [
+     54,
+     61
+    ],
+    [
+     63,
+     63
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.BulkResolventTraces",
+   "path": "RidgeCCA/BulkResolventTraces.lean",
+   "sha256_lf": "1720e4fe2f692b1260340466bb2b84347e6b0e0fd55040112ca2262ee5d0d6d8",
+   "ranges": [
+    [
+     8,
+     8
+    ],
+    [
+     10,
+     13
+    ],
+    [
+     15,
+     17
+    ],
+    [
+     19,
+     23
+    ],
+    [
+     36,
+     36
+    ],
+    [
+     145,
+     145
+    ],
+    [
+     371,
+     371
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.DeletedRoots",
+   "path": "RidgeCCA/DeletedRoots.lean",
+   "sha256_lf": "60345c9918a58f24d75da7947a7a1e76b8ed45a87013d17de7cc4733da608af1",
+   "ranges": [
+    [
+     5,
+     5
+    ],
+    [
+     7,
+     9
+    ],
+    [
+     11,
+     12
+    ],
+    [
+     14,
+     14
+    ],
+    [
+     16,
+     17
+    ],
+    [
+     19,
+     31
+    ],
+    [
+     93,
+     93
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.RidgeSchurOrder",
+   "path": "RidgeCCA/RidgeSchurOrder.lean",
+   "sha256_lf": "ca33088ec0a0422c4cae1c56ef1bd7a2a2d04e1e09c371aa7d10b67c1dd836e4",
+   "ranges": [
+    [
+     7,
+     7
+    ],
+    [
+     9,
+     11
+    ],
+    [
+     13,
+     54
+    ],
+    [
+     56,
+     56
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.HermitianRidgeEigenvalues",
+   "path": "RidgeCCA/HermitianRidgeEigenvalues.lean",
+   "sha256_lf": "02aff2425426fc86064a62bd9945dfcee3ef3968f06a2002584e6f40b8764479",
+   "ranges": [
+    [
+     7,
+     7
+    ],
+    [
+     9,
+     11
+    ],
+    [
+     13,
+     48
+    ],
+    [
+     50,
+     50
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.HermitianEigenvalueContinuity",
+   "path": "RidgeCCA/HermitianEigenvalueContinuity.lean",
+   "sha256_lf": "813bbb328f28524dec0381b1969f3499ae8ca3f900809e00138e30a4593defd8",
+   "ranges": [
+    [
+     6,
+     6
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     11,
+     12
+    ],
+    [
+     14,
+     34
+    ],
+    [
+     36,
+     46
+    ],
+    [
+     48,
+     48
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.LeadingResolventOrder",
+   "path": "RidgeCCA/LeadingResolventOrder.lean",
+   "sha256_lf": "201f2eebd27f0e0909d8b9b0422899a1a718e505848d36dc2818a21eb366eb77",
+   "ranges": [
+    [
+     7,
+     7
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     12,
+     13
+    ],
+    [
+     15,
+     15
+    ],
+    [
+     17,
+     18
+    ],
+    [
+     20,
+     36
+    ],
+    [
+     77,
+     77
+    ]
+   ],
+   "close_sections": 1,
+   "compatibility_edits": [
+    {
+     "before": "private theorem outer_posSemidef",
+     "after": "omit [Fintype d] in\nprivate theorem outer_posSemidef",
+     "occurrences": 1
+    }
+   ]
+  },
+  {
+   "module": "RidgeCCA.FiniteSchurScalarEdge",
+   "path": "RidgeCCA/FiniteSchurScalarEdge.lean",
+   "sha256_lf": "9b4567f33e8ea6bf9979bf255cccd9056382edebf733ac1ca1825e670be9e13d",
+   "ranges": [
+    [
+     7,
+     7
+    ],
+    [
+     9,
+     12
+    ],
+    [
+     14,
+     49
+    ],
+    [
+     71,
+     71
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.SignedSampleSchurFormula",
+   "path": "RidgeCCA/SignedSampleSchurFormula.lean",
+   "sha256_lf": "8f2a93248d97aa11225d3d345bf017141e7b5580bec8475df791d78900a63fb3",
+   "ranges": [
+    [
+     6,
+     6
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     12,
+     12
+    ],
+    [
+     14,
+     17
+    ],
+    [
+     19,
+     22
+    ],
+    [
+     24,
+     62
+    ],
+    [
+     64,
+     64
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.MeasurableRidgeBasis",
+   "path": "RidgeCCA/MeasurableRidgeBasis.lean",
+   "sha256_lf": "0b48ea212c28c9e28a12c17b42043e5e28e35b4dd13386cd3ebf54b206186039",
+   "ranges": [
+    [
+     9,
+     9
+    ],
+    [
+     11,
+     14
+    ],
+    [
+     16,
+     17
+    ],
+    [
+     19,
+     19
+    ],
+    [
+     21,
+     24
+    ],
+    [
+     26,
+     30
+    ],
+    [
+     32,
+     62
+    ],
+    [
+     64,
+     65
+    ],
+    [
+     67,
+     68
+    ],
+    [
+     73,
+     76
+    ],
+    [
+     78,
+     81
+    ],
+    [
+     83,
+     84
+    ],
+    [
+     91,
+     93
+    ],
+    [
+     95,
+     97
+    ],
+    [
+     108,
+     131
+    ],
+    [
+     133,
+     140
+    ],
+    [
+     182,
+     182
+    ]
+   ],
+   "close_sections": 1,
+   "compatibility_edits": [
+    {
+     "before": "private theorem spectralGraph_closed : IsClosed (spectralGraph (d := d)) := by\n  classical\n",
+     "after": "private theorem spectralGraph_closed : IsClosed (spectralGraph (d := d)) := by\n  classical\n  simp only [spectralGraph, ofPred_and]\n",
+     "occurrences": 1
+    }
+   ]
+  },
+  {
+   "module": "RidgeCCA.LeadingRootShiftOrder",
+   "path": "RidgeCCA/LeadingRootShiftOrder.lean",
+   "sha256_lf": "d5c5034384d9246fc47f254c7a8b5bf148649cb61fc6cac8026f916dc7eecdad",
+   "ranges": [
+    [
+     6,
+     6
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     11,
+     12
+    ],
+    [
+     14,
+     14
+    ],
+    [
+     16,
+     20
+    ],
+    [
+     22,
+     32
+    ],
+    [
+     34,
+     50
+    ],
+    [
+     64,
+     64
+    ]
+   ],
+   "close_sections": 1,
+   "compatibility_edits": [
+    {
+     "before": "Matrix.posSemidef_is_closed.mem_of_tendsto",
+     "after": "_root_.isClosed_setOfPred_posSemidef.mem_of_tendsto",
+     "occurrences": 1
+    }
+   ]
+  },
+  {
+   "module": "RidgeCCA.FiniteEdgeBranch",
+   "path": "RidgeCCA/FiniteEdgeBranch.lean",
+   "sha256_lf": "80b955923a908afcc68d4d8445ed7452cd650917f97fa8013f23dce24d7a8415",
+   "ranges": [
+    [
+     6,
+     6
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     12,
+     14
+    ],
+    [
+     16,
+     21
+    ],
+    [
+     23,
+     34
+    ],
+    [
+     36,
+     44
+    ],
+    [
+     46,
+     61
+    ],
+    [
+     63,
+     63
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.RidgeHatContraction",
+   "path": "RidgeCCA/RidgeHatContraction.lean",
+   "sha256_lf": "91b235a3bc90462b18fe85af61728e722cbf78cbb8c3acb65bb96603a00a0cc5",
+   "ranges": [
+    [
+     6,
+     6
+    ],
+    [
+     8,
+     11
+    ],
+    [
+     13,
+     37
+    ],
+    [
+     39,
+     39
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.RidgeHatGramIdentity",
+   "path": "RidgeCCA/RidgeHatGramIdentity.lean",
+   "sha256_lf": "4953a8f44893b2e2d6a38bddbc3b2975a26c8f593020722e5566e5977744840b",
+   "ranges": [
+    [
+     6,
+     6
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     12,
+     16
+    ],
+    [
+     18,
+     39
+    ],
+    [
+     41,
+     41
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.SignedSchurDerivative",
+   "path": "RidgeCCA/SignedSchurDerivative.lean",
+   "sha256_lf": "a3c9dfedb2e40d3cd681b6509197920f3090e9408d5d64af593c57f0bc480962",
+   "ranges": [
+    [
+     8,
+     8
+    ],
+    [
+     10,
+     13
+    ],
+    [
+     15,
+     15
+    ],
+    [
+     17,
+     21
+    ],
+    [
+     23,
+     39
+    ],
+    [
+     41,
+     45
+    ],
+    [
+     60,
+     60
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.SignedSampleSchurRoot",
+   "path": "RidgeCCA/SignedSampleSchurRoot.lean",
+   "sha256_lf": "5a8153cdc42694d17720cd4218bceea57bfa0f0e5b92f380e4bf87bb76bb4656",
+   "ranges": [
+    [
+     8,
+     8
+    ],
+    [
+     10,
+     12
+    ],
+    [
+     14,
+     15
+    ],
+    [
+     17,
+     42
+    ],
+    [
+     59,
+     59
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.FiniteEdgeEnvelope",
+   "path": "RidgeCCA/FiniteEdgeEnvelope.lean",
+   "sha256_lf": "aaf1d1faf8faad15bd49fdbaed16a13718b70475aa767f97c645f3b554a829d0",
+   "ranges": [
+    [
+     6,
+     6
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     11,
+     43
+    ],
+    [
+     45,
+     45
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.FiniteEdgeImplicit",
+   "path": "RidgeCCA/FiniteEdgeImplicit.lean",
+   "sha256_lf": "277e11bd9740ecd102d2a590352491088dd492f63488ef23306a800db8fe8cb6",
+   "ranges": [
+    [
+     8,
+     8
+    ],
+    [
+     10,
+     10
+    ],
+    [
+     12,
+     12
+    ],
+    [
+     14,
+     15
+    ],
+    [
+     17,
+     57
+    ],
+    [
+     59,
+     63
+    ],
+    [
+     65,
+     65
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.FiniteEdgeMaximum",
+   "path": "RidgeCCA/FiniteEdgeMaximum.lean",
+   "sha256_lf": "ac66a049fcd423ff9c202e492ac9de3b4d3fab1333f20679ecf8d650d9c36180",
+   "ranges": [
+    [
+     6,
+     6
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     12,
+     39
+    ],
+    [
+     41,
+     68
+    ],
+    [
+     70,
+     70
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.HatSpectralWeakTests",
+   "path": "RidgeCCA/HatSpectralWeakTests.lean",
+   "sha256_lf": "b1fa5eda1ec8ab473c17f0c2fd87537b6262eccb4f4df56de198d5498f0b96a2",
+   "ranges": [
+    [
+     9,
+     9
+    ],
+    [
+     11,
+     14
+    ],
+    [
+     16,
+     19
+    ],
+    [
+     21,
+     23
+    ],
+    [
+     25,
+     27
+    ],
+    [
+     29,
+     44
+    ],
+    [
+     46,
+     82
+    ],
+    [
+     84,
+     84
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.RidgeHatSpectrumContinuity",
+   "path": "RidgeCCA/RidgeHatSpectrumContinuity.lean",
+   "sha256_lf": "494d8e4efa8fb126b4a5864ddca221b0f5fb4b2e64efabc303f063a488070a32",
+   "ranges": [
+    [
+     6,
+     6
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     11,
+     12
+    ],
+    [
+     14,
+     19
+    ],
+    [
+     21,
+     24
+    ],
+    [
+     26,
+     43
+    ],
+    [
+     45,
+     53
+    ],
+    [
+     55,
+     55
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.SignedSchurDerivativeOrder",
+   "path": "RidgeCCA/SignedSchurDerivativeOrder.lean",
+   "sha256_lf": "be8302265196bc18c6cffc1f8025d0a16cac91dff36103d8f2317b6d4125fc32",
+   "ranges": [
+    [
+     7,
+     7
+    ],
+    [
+     9,
+     12
+    ],
+    [
+     14,
+     18
+    ],
+    [
+     20,
+     51
+    ],
+    [
+     53,
+     53
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.FiniteShiftedEdgeDerivative",
+   "path": "RidgeCCA/FiniteShiftedEdgeDerivative.lean",
+   "sha256_lf": "7f6b779f25a9b9a24b90136083fae09815c0ff924a27ac7214d83b9658d1882d",
+   "ranges": [
+    [
+     8,
+     8
+    ],
+    [
+     10,
+     12
+    ],
+    [
+     14,
+     17
+    ],
+    [
+     19,
+     28
+    ],
+    [
+     30,
+     40
+    ],
+    [
+     42,
+     52
+    ],
+    [
+     54,
+     54
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.GramRidgeWeakTransfer",
+   "path": "RidgeCCA/GramRidgeWeakTransfer.lean",
+   "sha256_lf": "1a8b9016918cc8d19dae26411e01b939420d97733232a925d85a0aa574bdb454",
+   "ranges": [
+    [
+     7,
+     7
+    ],
+    [
+     9,
+     12
+    ],
+    [
+     14,
+     17
+    ],
+    [
+     19,
+     31
+    ],
+    [
+     33,
+     43
+    ],
+    [
+     45,
+     80
+    ],
+    [
+     82,
+     82
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.HatLimitCrossing",
+   "path": "RidgeCCA/HatLimitCrossing.lean",
+   "sha256_lf": "c8d8d745903512c5f5b6b834ecc76180aa6d25b49d2015c0a4fdcd6cc478bbea",
+   "ranges": [
+    [
+     7,
+     7
+    ],
+    [
+     9,
+     11
+    ],
+    [
+     13,
+     19
+    ],
+    [
+     21,
+     33
+    ],
+    [
+     35,
+     54
+    ],
+    [
+     56,
+     75
+    ],
+    [
+     77,
+     95
+    ],
+    [
+     97,
+     97
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.CenteredRidgeHatKernel",
+   "path": "RidgeCCA/CenteredRidgeHatKernel.lean",
+   "sha256_lf": "1629bc1355507e4858527875375856f7fee949ab7ad8298312df93089ad53426",
+   "ranges": [
+    [
+     7,
+     7
+    ],
+    [
+     9,
+     12
+    ],
+    [
+     14,
+     24
+    ],
+    [
+     26,
+     41
+    ],
+    [
+     50,
+     50
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.RidgeHatSpectrumMap",
+   "path": "RidgeCCA/RidgeHatSpectrumMap.lean",
+   "sha256_lf": "8834a464614bf5a3078f3acf5c1e6dc8ff1e1c902ad3b07c6735966362bb9139",
+   "ranges": [
+    [
+     9,
+     9
+    ],
+    [
+     11,
+     14
+    ],
+    [
+     16,
+     20
+    ],
+    [
+     22,
+     31
+    ],
+    [
+     33,
+     37
+    ],
+    [
+     72,
+     92
+    ],
+    [
+     94,
+     94
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.SignedSchurIncrement",
+   "path": "RidgeCCA/SignedSchurIncrement.lean",
+   "sha256_lf": "978ca4de172496ba9494639a881010952b368e522c8ba0a6377c785b4f509476",
+   "ranges": [
+    [
+     6,
+     6
+    ],
+    [
+     8,
+     11
+    ],
+    [
+     13,
+     13
+    ],
+    [
+     15,
+     27
+    ],
+    [
+     29,
+     46
+    ],
+    [
+     48,
+     59
+    ],
+    [
+     61,
+     61
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.FanJohnstoneDeletedWeight",
+   "path": "RidgeCCA/FanJohnstoneDeletedWeight.lean",
+   "sha256_lf": "7e036d2602fae0655d85c91373030c276fce4805ed175730aa8ef9ece12ce9e3",
+   "ranges": [
+    [
+     7,
+     7
+    ],
+    [
+     9,
+     11
+    ],
+    [
+     13,
+     28
+    ],
+    [
+     30,
+     39
+    ],
+    [
+     41,
+     57
+    ],
+    [
+     59,
+     99
+    ],
+    [
+     101,
+     101
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.FiniteEdgeSpectralContinuity",
+   "path": "RidgeCCA/FiniteEdgeSpectralContinuity.lean",
+   "sha256_lf": "eb87df46ff0f76d802fb75a838dbcc0250b4011de88178558ccfb0a87821ab71",
+   "ranges": [
+    [
+     9,
+     9
+    ],
+    [
+     11,
+     11
+    ],
+    [
+     13,
+     13
+    ],
+    [
+     15,
+     16
+    ],
+    [
+     18,
+     24
+    ],
+    [
+     26,
+     67
+    ],
+    [
+     69,
+     84
+    ],
+    [
+     86,
+     86
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.FiniteShiftedEdgeRight",
+   "path": "RidgeCCA/FiniteShiftedEdgeRight.lean",
+   "sha256_lf": "3e4ae49b55dddb03dee6875accfc6a87db68c97b2fceea8f475d7fd659aa76c8",
+   "ranges": [
+    [
+     7,
+     7
+    ],
+    [
+     9,
+     9
+    ],
+    [
+     11,
+     11
+    ],
+    [
+     13,
+     14
+    ],
+    [
+     16,
+     63
+    ],
+    [
+     65,
+     65
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.HatCriticalPointStability",
+   "path": "RidgeCCA/HatCriticalPointStability.lean",
+   "sha256_lf": "fbc0b9c9bd53543bbd603cda1022e6e4ca42afcff1de7c4ddd193e4ecbe4b76d",
+   "ranges": [
+    [
+     6,
+     6
+    ],
+    [
+     8,
+     11
+    ],
+    [
+     13,
+     25
+    ],
+    [
+     27,
+     38
+    ],
+    [
+     40,
+     61
+    ],
+    [
+     63,
+     126
+    ],
+    [
+     128,
+     128
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.SchurEdgeRegularAt",
+   "path": "RidgeCCA/SchurEdgeRegularAt.lean",
+   "sha256_lf": "a9c018278f0104deaaa637917a926082460ecc767606a5cfa454975a6beee055",
+   "ranges": [
+    [
+     6,
+     6
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     12,
+     25
+    ],
+    [
+     27,
+     27
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.HatEquationInteriorSolution",
+   "path": "RidgeCCA/HatEquationInteriorSolution.lean",
+   "sha256_lf": "78667902c1c6c2b876880979e77ca0d53de119cb86d1e210ba8b8fd4d1405f9b",
+   "ranges": [
+    [
+     7,
+     7
+    ],
+    [
+     9,
+     12
+    ],
+    [
+     14,
+     16
+    ],
+    [
+     18,
+     57
+    ],
+    [
+     59,
+     81
+    ],
+    [
+     83,
+     83
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.HatEquationPole",
+   "path": "RidgeCCA/HatEquationPole.lean",
+   "sha256_lf": "df80fc65139aa27041eefd4d9d41605170909a0bd9df5752280e856f7b2a961d",
+   "ranges": [
+    [
+     7,
+     7
+    ],
+    [
+     9,
+     12
+    ],
+    [
+     14,
+     23
+    ],
+    [
+     25,
+     88
+    ],
+    [
+     90,
+     90
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.HatLimitMapDerivative",
+   "path": "RidgeCCA/HatLimitMapDerivative.lean",
+   "sha256_lf": "0bc209a8c6058915c3be950cdfa38a983fdd6a71270a877679a31926554e34d5",
+   "ranges": [
+    [
+     8,
+     8
+    ],
+    [
+     10,
+     13
+    ],
+    [
+     15,
+     35
+    ],
+    [
+     37,
+     69
+    ],
+    [
+     71,
+     71
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.HatMovingPoleSeparation",
+   "path": "RidgeCCA/HatMovingPoleSeparation.lean",
+   "sha256_lf": "1a836848444dacea291d3031a42a4d0fa70645be24ae8b87c96b767788fb27f1",
+   "ranges": [
+    [
+     7,
+     7
+    ],
+    [
+     9,
+     12
+    ],
+    [
+     14,
+     17
+    ],
+    [
+     19,
+     84
+    ],
+    [
+     86,
+     86
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.CenteredGramContrastSpectrum",
+   "path": "RidgeCCA/CenteredGramContrastSpectrum.lean",
+   "sha256_lf": "6bc08aab569c8096d1d48c79fcfd63649216a8ad041facfda3092d083580fc60",
+   "ranges": [
+    [
+     8,
+     8
+    ],
+    [
+     10,
+     12
+    ],
+    [
+     14,
+     38
+    ],
+    [
+     40,
+     51
+    ],
+    [
+     53,
+     83
+    ],
+    [
+     85,
+     110
+    ],
+    [
+     112,
+     112
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.GramCompanionTransfer",
+   "path": "RidgeCCA/GramCompanionTransfer.lean",
+   "sha256_lf": "596b70b436679fb4764e717eaa9ce663b2c2120fda9a1dd0a6a31759f3eb30e1",
+   "ranges": [
+    [
+     9,
+     9
+    ],
+    [
+     11,
+     14
+    ],
+    [
+     16,
+     39
+    ],
+    [
+     41,
+     56
+    ],
+    [
+     58,
+     63
+    ],
+    [
+     65,
+     69
+    ],
+    [
+     71,
+     75
+    ],
+    [
+     77,
+     94
+    ],
+    [
+     96,
+     117
+    ],
+    [
+     119,
+     138
+    ],
+    [
+     140,
+     140
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.RidgeHatGramLimits",
+   "path": "RidgeCCA/RidgeHatGramLimits.lean",
+   "sha256_lf": "fa71577003c00068513c7eae892b47f9c2487cb0760f3bda60f22cf7e3d3e4b9",
+   "ranges": [
+    [
+     10,
+     10
+    ],
+    [
+     12,
+     15
+    ],
+    [
+     17,
+     17
+    ],
+    [
+     19,
+     34
+    ],
+    [
+     36,
+     61
+    ],
+    [
+     63,
+     63
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.SignedSchurEigenvalue",
+   "path": "RidgeCCA/SignedSchurEigenvalue.lean",
+   "sha256_lf": "eb31435f6603412342df210524211e159ae56f82536e855d9b53339e5c1ecdf0",
+   "ranges": [
+    [
+     7,
+     7
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     12,
+     13
+    ],
+    [
+     15,
+     16
+    ],
+    [
+     18,
+     28
+    ],
+    [
+     30,
+     32
+    ],
+    [
+     34,
+     41
+    ],
+    [
+     43,
+     50
+    ],
+    [
+     75,
+     75
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.FiniteShiftedEdgeLeft",
+   "path": "RidgeCCA/FiniteShiftedEdgeLeft.lean",
+   "sha256_lf": "8b9a32490544367f560a095b3f0fae45d7cb4ab29a3a6ba4a37f6335c4e5a0db",
+   "ranges": [
+    [
+     6,
+     6
+    ],
+    [
+     8,
+     11
+    ],
+    [
+     13,
+     36
+    ],
+    [
+     38,
+     57
+    ],
+    [
+     59,
+     64
+    ],
+    [
+     66,
+     66
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.HatSpectralEdgeLimit",
+   "path": "RidgeCCA/HatSpectralEdgeLimit.lean",
+   "sha256_lf": "5f84542caf52e61a610882b0fb747e0acefcd897d28f0ed1e750536b4f18eee2",
+   "ranges": [
+    [
+     8,
+     8
+    ],
+    [
+     10,
+     13
+    ],
+    [
+     15,
+     39
+    ],
+    [
+     61,
+     61
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.FanJohnstoneInput",
+   "path": "RidgeCCA/FanJohnstoneInput.lean",
+   "sha256_lf": "fce6001748df5aa9a53cc767dcac0acb50c7f456a81aec6a657a3a66fcdf6950",
+   "ranges": [
+    [
+     10,
+     10
+    ],
+    [
+     12,
+     14
+    ],
+    [
+     16,
+     18
+    ],
+    [
+     20,
+     22
+    ],
+    [
+     24,
+     41
+    ],
+    [
+     43,
+     43
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.CompanionHatCriticalPoint",
+   "path": "RidgeCCA/CompanionHatCriticalPoint.lean",
+   "sha256_lf": "63f7422c8d72021995f7cb7434a0957dc2e6c36a61e2aac1098d9570e2ab8da6",
+   "ranges": [
+    [
+     10,
+     10
+    ],
+    [
+     12,
+     15
+    ],
+    [
+     17,
+     19
+    ],
+    [
+     21,
+     24
+    ],
+    [
+     26,
+     28
+    ],
+    [
+     30,
+     38
+    ],
+    [
+     40,
+     47
+    ],
+    [
+     49,
+     53
+    ],
+    [
+     55,
+     66
+    ],
+    [
+     92,
+     92
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.HatLimitCurvature",
+   "path": "RidgeCCA/HatLimitCurvature.lean",
+   "sha256_lf": "9a8165a9e63ebec4e6e28d1d159cebffa00f88315911d44620f8817368ca9372",
+   "ranges": [
+    [
+     8,
+     8
+    ],
+    [
+     10,
+     13
+    ],
+    [
+     15,
+     42
+    ],
+    [
+     44,
+     69
+    ],
+    [
+     71,
+     91
+    ],
+    [
+     93,
+     93
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.CompanionRidgeHatLimits",
+   "path": "RidgeCCA/CompanionRidgeHatLimits.lean",
+   "sha256_lf": "eb888b9715ca3f28601eee5b1314aa5881e01fd2b21c5af0bed0034cc5ca5e58",
+   "ranges": [
+    [
+     8,
+     8
+    ],
+    [
+     10,
+     13
+    ],
+    [
+     15,
+     19
+    ],
+    [
+     21,
+     21
+    ],
+    [
+     23,
+     47
+    ],
+    [
+     77,
+     77
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.SmallestSchurSign",
+   "path": "RidgeCCA/SmallestSchurSign.lean",
+   "sha256_lf": "b2e7aec10a3c77c69adf15f47d1ebb4d7090499ca60b33e05770b88867359b71",
+   "ranges": [
+    [
+     8,
+     8
+    ],
+    [
+     10,
+     12
+    ],
+    [
+     14,
+     15
+    ],
+    [
+     17,
+     19
+    ],
+    [
+     21,
+     49
+    ],
+    [
+     51,
+     61
+    ],
+    [
+     63,
+     63
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.FiniteConditionalEdge",
+   "path": "RidgeCCA/FiniteConditionalEdge.lean",
+   "sha256_lf": "09bc206218e8baa157e2a446bb616fc29a485b7393f89c407da5352b7f4412cb",
+   "ranges": [
+    [
+     9,
+     9
+    ],
+    [
+     11,
+     14
+    ],
+    [
+     16,
+     39
+    ],
+    [
+     41,
+     43
+    ],
+    [
+     45,
+     48
+    ],
+    [
+     50,
+     68
+    ],
+    [
+     84,
+     84
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.FanJohnstoneCanonicalLaw",
+   "path": "RidgeCCA/FanJohnstoneCanonicalLaw.lean",
+   "sha256_lf": "ad1877bd42685d3e5831041cdb13da8aec23cfdef842f01b6e8b7c261467ed23",
+   "ranges": [
+    [
+     7,
+     7
+    ],
+    [
+     9,
+     11
+    ],
+    [
+     13,
+     17
+    ],
+    [
+     19,
+     42
+    ],
+    [
+     44,
+     44
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.GaussianGramArray",
+   "path": "RidgeCCA/GaussianGramArray.lean",
+   "sha256_lf": "fc72b2566ffb0efed99e2cd2673733aba91e2312e6916ade3335bfcbcd279c8f",
+   "ranges": [
+    [
+     10,
+     10
+    ],
+    [
+     12,
+     12
+    ],
+    [
+     14,
+     14
+    ],
+    [
+     16,
+     16
+    ],
+    [
+     87,
+     103
+    ],
+    [
+     105,
+     105
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.GaussianRawGramLimits",
+   "path": "RidgeCCA/GaussianRawGramLimits.lean",
+   "sha256_lf": "bfb7f2f3e526a3dc02377e9989d5752cf01a4276f50ba7ad5246873cabba8dca",
+   "ranges": [
+    [
+     11,
+     11
+    ],
+    [
+     13,
+     16
+    ],
+    [
+     18,
+     28
+    ],
+    [
+     30,
+     51
+    ],
+    [
+     53,
+     58
+    ],
+    [
+     60,
+     64
+    ],
+    [
+     66,
+     74
+    ],
+    [
+     76,
+     117
+    ],
+    [
+     119,
+     119
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.CompanionShiftedEdge",
+   "path": "RidgeCCA/CompanionShiftedEdge.lean",
+   "sha256_lf": "8426cea51e3f129354c7126c12ad0e8e4280a00be1026b6114ccaa55637d94b7",
+   "ranges": [
+    [
+     8,
+     8
+    ],
+    [
+     10,
+     13
+    ],
+    [
+     15,
+     18
+    ],
+    [
+     20,
+     31
+    ],
+    [
+     33,
+     71
+    ],
+    [
+     73,
+     73
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.HatMovingKernels",
+   "path": "RidgeCCA/HatMovingKernels.lean",
+   "sha256_lf": "e85f49e4f0c1c763c1b8555ed0ed13bf5618d963aff4b704b02c5f63cd6d3345",
+   "ranges": [
+    [
+     10,
+     10
+    ],
+    [
+     12,
+     15
+    ],
+    [
+     17,
+     46
+    ],
+    [
+     48,
+     71
+    ],
+    [
+     73,
+     87
+    ],
+    [
+     89,
+     115
+    ],
+    [
+     117,
+     117
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.FanJohnstoneSchurMatrix",
+   "path": "RidgeCCA/FanJohnstoneSchurMatrix.lean",
+   "sha256_lf": "36bb2d1b0aa2afe3ff5aae336d0991f2ddb0ea8301329afcb345397def3266e5",
+   "ranges": [
+    [
+     8,
+     8
+    ],
+    [
+     10,
+     13
+    ],
+    [
+     15,
+     17
+    ],
+    [
+     19,
+     24
+    ],
+    [
+     26,
+     31
+    ],
+    [
+     33,
+     50
+    ],
+    [
+     52,
+     57
+    ],
+    [
+     59,
+     66
+    ],
+    [
+     68,
+     73
+    ],
+    [
+     75,
+     95
+    ],
+    [
+     97,
+     100
+    ],
+    [
+     102,
+     102
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.FanJohnstoneSchurMeasurability",
+   "path": "RidgeCCA/FanJohnstoneSchurMeasurability.lean",
+   "sha256_lf": "70783cb33ec452aa698f0b4271ba87e0a9aab963dc1fd7ca73e6067b2a624180",
+   "ranges": [
+    [
+     9,
+     9
+    ],
+    [
+     11,
+     14
+    ],
+    [
+     16,
+     69
+    ],
+    [
+     71,
+     110
+    ],
+    [
+     112,
+     121
+    ],
+    [
+     123,
+     126
+    ],
+    [
+     128,
+     134
+    ],
+    [
+     136,
+     142
+    ],
+    [
+     144,
+     151
+    ],
+    [
+     153,
+     166
+    ],
+    [
+     168,
+     171
+    ],
+    [
+     173,
+     181
+    ],
+    [
+     183,
+     187
+    ],
+    [
+     189,
+     199
+    ],
+    [
+     201,
+     211
+    ],
+    [
+     213,
+     213
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.SmallestSchurSlope",
+   "path": "RidgeCCA/SmallestSchurSlope.lean",
+   "sha256_lf": "aa0ae8701cfce197561aca5db630c8340a4f8a0dce4fa8c2a505368f79c35104",
+   "ranges": [
+    [
+     6,
+     6
+    ],
+    [
+     8,
+     11
+    ],
+    [
+     13,
+     14
+    ],
+    [
+     16,
+     32
+    ],
+    [
+     34,
+     51
+    ],
+    [
+     53,
+     53
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.ConditionalEdgeResidual",
+   "path": "RidgeCCA/ConditionalEdgeResidual.lean",
+   "sha256_lf": "e0f115e96d9f3409675e5395a57b32d89e729acd366bc9bd1306937cff4c9d42",
+   "ranges": [
+    [
+     6,
+     6
+    ],
+    [
+     8,
+     11
+    ],
+    [
+     13,
+     41
+    ],
+    [
+     43,
+     63
+    ],
+    [
+     65,
+     65
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.FiniteConditionalEdgeContinuity",
+   "path": "RidgeCCA/FiniteConditionalEdgeContinuity.lean",
+   "sha256_lf": "5b65c1c243564290ca664e9c3aab8c50a265480c9d3997809a51ecd0f702a877",
+   "ranges": [
+    [
+     6,
+     6
+    ],
+    [
+     8,
+     11
+    ],
+    [
+     13,
+     21
+    ],
+    [
+     23,
+     67
+    ],
+    [
+     69,
+     69
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.GaussianGramCenteringLimits",
+   "path": "RidgeCCA/GaussianGramCenteringLimits.lean",
+   "sha256_lf": "08b0953bad2f71f50d014671dafcb0ee2a6cc940932fc907eaabc972b2f2d25b",
+   "ranges": [
+    [
+     10,
+     10
+    ],
+    [
+     12,
+     15
+    ],
+    [
+     17,
+     25
+    ],
+    [
+     27,
+     52
+    ],
+    [
+     54,
+     142
+    ],
+    [
+     144,
+     144
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.CompanionShiftedEdgeContinuity",
+   "path": "RidgeCCA/CompanionShiftedEdgeContinuity.lean",
+   "sha256_lf": "4fca3ebdccc3909153a0d84fccc3b3f82569a6750a14891a9b965f42f8f8056f",
+   "ranges": [
+    [
+     8,
+     8
+    ],
+    [
+     10,
+     13
+    ],
+    [
+     15,
+     59
+    ],
+    [
+     61,
+     114
+    ],
+    [
+     116,
+     129
+    ],
+    [
+     131,
+     131
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.CompanionShiftedEdgeLeft",
+   "path": "RidgeCCA/CompanionShiftedEdgeLeft.lean",
+   "sha256_lf": "3b7c3556c0cd4cd0affc43ed232894a098d80a2c8115a4d0e87f13087f5836a4",
+   "ranges": [
+    [
+     7,
+     7
+    ],
+    [
+     9,
+     12
+    ],
+    [
+     14,
+     56
+    ],
+    [
+     58,
+     62
+    ],
+    [
+     64,
+     64
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.CompanionShiftedEdgeMonotone",
+   "path": "RidgeCCA/CompanionShiftedEdgeMonotone.lean",
+   "sha256_lf": "803b4636ae5961f5ca0ec036349d5ed6b258ae081fdb051b5b30ef43148887ac",
+   "ranges": [
+    [
+     7,
+     7
+    ],
+    [
+     9,
+     11
+    ],
+    [
+     13,
+     43
+    ],
+    [
+     45,
+     53
+    ],
+    [
+     55,
+     55
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.CompanionShiftedEdgeRight",
+   "path": "RidgeCCA/CompanionShiftedEdgeRight.lean",
+   "sha256_lf": "d01ce991f67dc712ee2b2c6a97d1fd05e89f999e480b7ed9ea6c40e9fe120259",
+   "ranges": [
+    [
+     6,
+     6
+    ],
+    [
+     8,
+     11
+    ],
+    [
+     13,
+     26
+    ],
+    [
+     28,
+     78
+    ],
+    [
+     80,
+     80
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.HatMovingCriticalPoint",
+   "path": "RidgeCCA/HatMovingCriticalPoint.lean",
+   "sha256_lf": "0afb3ff587f852abf79d33fe64a2d7ba069b39c3883f08dcd4935b1bfa877a76",
+   "ranges": [
+    [
+     8,
+     8
+    ],
+    [
+     10,
+     13
+    ],
+    [
+     15,
+     62
+    ],
+    [
+     64,
+     64
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.HatMovingCurvature",
+   "path": "RidgeCCA/HatMovingCurvature.lean",
+   "sha256_lf": "77a466313b299c8350d4ab11f75041dffccf39a6939cad083f2d164c7e8dfca2",
+   "ranges": [
+    [
+     9,
+     9
+    ],
+    [
+     11,
+     14
+    ],
+    [
+     16,
+     32
+    ],
+    [
+     34,
+     58
+    ],
+    [
+     60,
+     80
+    ],
+    [
+     82,
+     82
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.FanJohnstoneFiber",
+   "path": "RidgeCCA/FanJohnstoneFiber.lean",
+   "sha256_lf": "1e4153a14ac2bcd661aeada349dd3448ca6de1fb067bc8d34bc3242599ede787",
+   "ranges": [
+    [
+     8,
+     8
+    ],
+    [
+     10,
+     12
+    ],
+    [
+     14,
+     18
+    ],
+    [
+     20,
+     25
+    ],
+    [
+     27,
+     79
+    ],
+    [
+     81,
+     81
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.FanJohnstoneSchurSpectrum",
+   "path": "RidgeCCA/FanJohnstoneSchurSpectrum.lean",
+   "sha256_lf": "2eebefd8f456002dd5a7c8e816b42f7e1923600ccfea43e4d50f3229fe033a0f",
+   "ranges": [
+    [
+     8,
+     8
+    ],
+    [
+     10,
+     13
+    ],
+    [
+     15,
+     25
+    ],
+    [
+     27,
+     32
+    ],
+    [
+     34,
+     37
+    ],
+    [
+     39,
+     84
+    ],
+    [
+     86,
+     86
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.MeasurableRidgeHatEdge",
+   "path": "RidgeCCA/MeasurableRidgeHatEdge.lean",
+   "sha256_lf": "d226090d54d3f78031133d36985ca06fb15aa568090a6315820fe82cb6b646d1",
+   "ranges": [
+    [
+     7,
+     7
+    ],
+    [
+     9,
+     11
+    ],
+    [
+     13,
+     16
+    ],
+    [
+     18,
+     24
+    ],
+    [
+     26,
+     30
+    ],
+    [
+     51,
+     51
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.HatMovingShiftedSlope",
+   "path": "RidgeCCA/HatMovingShiftedSlope.lean",
+   "sha256_lf": "467291a8c913291fd0f9e36d7cd9f39ae9cf520a318d62c9f804fc5e61521b29",
+   "ranges": [
+    [
+     8,
+     8
+    ],
+    [
+     10,
+     13
+    ],
+    [
+     15,
+     17
+    ],
+    [
+     19,
+     47
+    ],
+    [
+     49,
+     73
+    ],
+    [
+     75,
+     75
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.CompanionCriticalPointLimits",
+   "path": "RidgeCCA/CompanionCriticalPointLimits.lean",
+   "sha256_lf": "292f38d2d5a4a7dad5ec08fabce643d26c5b5357ca70777fd061773770e18c86",
+   "ranges": [
+    [
+     8,
+     8
+    ],
+    [
+     10,
+     13
+    ],
+    [
+     15,
+     75
+    ],
+    [
+     77,
+     77
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.HatRegularityNeighborhood",
+   "path": "RidgeCCA/HatRegularityNeighborhood.lean",
+   "sha256_lf": "fc3929b85390d08b09184d910df2da3b1c4c21019fb45b0e1ba860561bff2cfa",
+   "ranges": [
+    [
+     11,
+     11
+    ],
+    [
+     13,
+     16
+    ],
+    [
+     18,
+     83
+    ],
+    [
+     85,
+     85
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.CompanionShiftedEdgeZero",
+   "path": "RidgeCCA/CompanionShiftedEdgeZero.lean",
+   "sha256_lf": "f67ac0e4413eb01071f3a3a345a3db477a0193f46dee972914b609465d33184a",
+   "ranges": [
+    [
+     11,
+     11
+    ],
+    [
+     13,
+     16
+    ],
+    [
+     18,
+     41
+    ],
+    [
+     43,
+     46
+    ],
+    [
+     48,
+     67
+    ],
+    [
+     69,
+     93
+    ],
+    [
+     95,
+     95
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.FanJohnstoneHatRegularity",
+   "path": "RidgeCCA/FanJohnstoneHatRegularity.lean",
+   "sha256_lf": "df919eace7f79a0104fce5c1558b5eadb4df06c3c75ece78f3988f43e705528c",
+   "ranges": [
+    [
+     8,
+     8
+    ],
+    [
+     10,
+     13
+    ],
+    [
+     15,
+     46
+    ],
+    [
+     48,
+     87
+    ],
+    [
+     89,
+     89
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.FanJohnstoneOffsetRegularity",
+   "path": "RidgeCCA/FanJohnstoneOffsetRegularity.lean",
+   "sha256_lf": "1e97273146a0065d697733b52d48f913bf4df2a5bd2285bd4f3e0a4a1a84e6b1",
+   "ranges": [
+    [
+     11,
+     11
+    ],
+    [
+     13,
+     16
+    ],
+    [
+     18,
+     22
+    ],
+    [
+     24,
+     25
+    ],
+    [
+     27,
+     30
+    ],
+    [
+     32,
+     35
+    ],
+    [
+     37,
+     45
+    ],
+    [
+     47,
+     142
+    ],
+    [
+     144,
+     144
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.FanJohnstoneSchurOffsets",
+   "path": "RidgeCCA/FanJohnstoneSchurOffsets.lean",
+   "sha256_lf": "f8c62ea22802aef49843f4f6d85c024c079c6d751d3685ebaf54fd2a0744836b",
+   "ranges": [
+    [
+     9,
+     9
+    ],
+    [
+     11,
+     14
+    ],
+    [
+     39,
+     103
+    ],
+    [
+     105,
+     105
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.FanJohnstoneCanonicalOffsets",
+   "path": "RidgeCCA/FanJohnstoneCanonicalOffsets.lean",
+   "sha256_lf": "380ecf21bac487cfb11585b15797752223e558ef9ea0c1001fc68d8809e69c58",
+   "ranges": [
+    [
+     7,
+     7
+    ],
+    [
+     9,
+     12
+    ],
+    [
+     14,
+     24
+    ],
+    [
+     26,
+     58
+    ],
+    [
+     60,
+     60
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.GaussianCanonicalGramLimits",
+   "path": "RidgeCCA/GaussianCanonicalGramLimits.lean",
+   "sha256_lf": "5d46d0e4a2389f182cdf1ec104541492676090aac948f02ace1afcdf2732c794",
+   "ranges": [
+    [
+     8,
+     8
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     13,
+     14
+    ],
+    [
+     16,
+     36
+    ],
+    [
+     38,
+     74
+    ],
+    [
+     76,
+     76
+    ],
+    [
+     78,
+     102
+    ],
+    [
+     104,
+     105
+    ]
+   ],
+   "close_sections": 1
+  }
+ ],
+ "output_sha256_lf": "bbb0b1b3f006aa2443603e3086e7f92790a32e19113e4f31d68d9776149753cc"
+}

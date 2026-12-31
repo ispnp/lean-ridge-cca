@@ -1,0 +1,130 @@
+{
+ "format": 1,
+ "imports": [
+  "EdgeTruncationInputs",
+  "Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order",
+  "Mathlib.MeasureTheory.VectorMeasure.Integral",
+  "Mathlib.MeasureTheory.Integral.BoundedContinuousFunction",
+  "Mathlib.Tactic"
+ ],
+ "all_imports": [
+  "ManuscriptSchur",
+  "GaussianModeWeightInputs",
+  "EdgeTruncationInputs"
+ ],
+ "sources": [
+  {
+   "module": "RidgeCCA.SeparatedSmoothing",
+   "path": "RidgeCCA/SeparatedSmoothing.lean",
+   "ranges": [
+    [
+     8,
+     11
+    ],
+    [
+     26,
+     45
+    ],
+    [
+     257,
+     257
+    ]
+   ],
+   "close_sections": 1,
+   "sha256_lf": "af3517440ad9d265e088cb8f7694855a292e085bd2e65fe1f3400914b02c5898"
+  },
+  {
+   "module": "RidgeCCA.FixedEdgeCutoffKernel",
+   "path": "RidgeCCA/FixedEdgeCutoffKernel.lean",
+   "ranges": [
+    [
+     9,
+     86
+    ]
+   ],
+   "close_sections": 1,
+   "sha256_lf": "484fd3fd352998d39348c2e13ef73eda35a70d5cecbfe22a240fdc5bef264123"
+  },
+  {
+   "module": "RidgeCCA.LimitingRidgeEdgeMass",
+   "path": "RidgeCCA/LimitingRidgeEdgeMass.lean",
+   "ranges": [
+    [
+     9,
+     20
+    ],
+    [
+     56,
+     56
+    ]
+   ],
+   "close_sections": 1,
+   "sha256_lf": "53e421c65c3d6a6d58d2382d57d32abeef00ef220826a9698fc887983605fb24"
+  },
+  {
+   "module": "RidgeCCA.RidgeMatrixTraceTest",
+   "path": "RidgeCCA/RidgeMatrixTraceTest.lean",
+   "ranges": [
+    [
+     8,
+     62
+    ]
+   ],
+   "close_sections": 1,
+   "sha256_lf": "871ece0609a86c0c6cbe952e606d8c99ac2e03d286a058f8d6f9b19cda8076b0"
+  },
+  {
+   "module": "RidgeCCA.RandomLevelPerturbation",
+   "path": "RidgeCCA/RandomLevelPerturbation.lean",
+   "ranges": [
+    [
+     8,
+     52
+    ]
+   ],
+   "close_sections": 1,
+   "sha256_lf": "7cce1e249061f08ec4dd7f830f2eeae55f47e4d95da44333f01a030f86f6c0a9"
+  },
+  {
+   "module": "RidgeCCA.CutoffSmoothedTrace",
+   "path": "RidgeCCA/CutoffSmoothedTrace.lean",
+   "ranges": [
+    [
+     13,
+     25
+    ],
+    [
+     93,
+     93
+    ]
+   ],
+   "close_sections": 1,
+   "sha256_lf": "aab5776261feba19e0c8687ad83db8b5cea89aaa2dcf9428af6d4f484b5fe563"
+  },
+  {
+   "module": "RidgeCCA.TwoSchurOrderNorm",
+   "path": "RidgeCCA/TwoSchurOrderNorm.lean",
+   "ranges": [
+    [
+     9,
+     59
+    ]
+   ],
+   "close_sections": 1,
+   "sha256_lf": "72482efd49e4f60e5bd08d42ee482e112db60613cabe4778c0cfdb79280d7f98"
+  },
+  {
+   "module": "RidgeCCA.EmpiricalCutoffTail",
+   "path": "RidgeCCA/EmpiricalCutoffTail.lean",
+   "ranges": [
+    [
+     10,
+     102
+    ]
+   ],
+   "close_sections": 1,
+   "sha256_lf": "85315102f88753ffa02f25a83bea8a3975a63058b5af17dd527580422462f71c"
+  }
+ ],
+ "output_sha256_lf": "38eef9a61f1ebf134ecfa23459e75225cabe9dc80dd9a2b86b78773ffe0661f3"
+}

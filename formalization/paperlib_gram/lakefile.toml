@@ -1,0 +1,188 @@
+name = "ridge_cca_paperlib_gram"
+
+defaultTargets = ["GaussianRootConfinement", "GaussianStieltjesBound", "GaussianAveragedLocalLaw", "GaussianLocalPencilCount", "GaussianWeightedTruncation", "GaussianRandomLevelTrace"]
+
+[[lean_lib]]
+name = "GaussianRandomLevelTrace"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "SelectedTruncationForward"
+srcDir = "manuscript_imports"
+roots = ["RidgeCCA.SelectedEdgeTruncation"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "RandomCenterSupportInputs"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "RandomLevelMeasureForwards"
+srcDir = "manuscript_imports"
+roots = ["RidgeCCA.WeakBulkScalarSupport", "RidgeCCA.Tuning", "RidgeCCA.MatrixTraceVariation"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "RandomLevelMeasureBounds"
+srcDir = "../ridge_cca_v20"
+roots = ["RidgeCCA.WeakEdgeMass", "RidgeCCA.BoundaryEdgeIntegral", "RidgeCCA.LimitingBoundaryIntegral", "RidgeCCA.LimitingCutoffTail", "RidgeCCA.RandomLevelBoundary", "RidgeCCA.RandomLevelTraceLimit"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "TruncationSupremum"
+srcDir = "../ridge_cca_v20"
+roots = ["RidgeCCA.EdgeTruncationSupremum"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "GaussianEdgeLimits"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "GaussianWeightedTruncation"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "GaussianModeWeightInputs"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "RadiusRestriction"
+srcDir = "../ridge_cca_v20"
+roots = ["RidgeCCA.LocalCountRadiusRestriction"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "GaussianSchurWindows"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "GaussianBandwidthSources"
+srcDir = "../ridge_cca_v20"
+roots = ["RidgeCCA.EdgeTruncationBandwidth", "RidgeCCA.PowerEdgeBandwidth", "RidgeCCA.QuarticEdgeBandwidth"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "GaussianTruncationBandwidths"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "GaussianLocalPencilCount"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[require]]
+name = "FormalPapers"
+git = "https://github.com/google-deepmind/formal-papers.git"
+rev = "91adefe6461210c45db016e24d90cbff62062886"
+
+[[lean_lib]]
+name = "GramInterface"
+srcDir = "../ridge_cca_v20"
+roots = ["RidgeCCA.GramLawInterface"]
+
+[[lean_lib]]
+name = "GaussianGramLimits"
+
+[[lean_lib]]
+name = "ManuscriptSchur"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "GaussianSchurLimits"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "GaussianSchurCenter"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "SchurCenterConfinement"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "GaussianRootConfinement"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "StieltjesInputs"
+srcDir = "manuscript_imports"
+roots = ["RidgeCCA.FiniteScalarEdgeCalculus", "RidgeCCA.FanJohnstoneOffsetRegularity"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "StieltjesProofs"
+srcDir = "../ridge_cca_v20"
+roots = ["RidgeCCA.FiniteEdgeUpperBranch", "RidgeCCA.FiniteEdgeComplexExpansion", "RidgeCCA.FiniteEdgePhysicalSolution", "RidgeCCA.ConditionalEdgeTransformRegularity", "RidgeCCA.FiniteEdgeLocalizationRadius", "RidgeCCA.FiniteEdgeStieltjesBound", "RidgeCCA.ConditionalEdgeStieltjes"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "GaussianStieltjesBound"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "Audit"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "GaussianAveragedLocalLaw"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "PencilCountInputs"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "EdgeTruncationInputs"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "SchurCountInputs"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "AveragedLawInputs"
+srcDir = "manuscript_imports"
+roots = ["RidgeCCA.SchurResolventWindowCount", "RidgeCCA.FanJohnstoneSchurSpectrum", "RidgeCCA.FanJohnstoneMarginalTransfer", "RidgeCCA.RidgeHatSpectrumContinuity"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "AveragedLawProofs"
+srcDir = "../ridge_cca_v20"
+roots = ["RidgeCCA.EdgeTruncationGrid", "RidgeCCA.EdgeDyadicGrid", "RidgeCCA.FiniteGridLocalLaw", "RidgeCCA.SchurLocalLawCount", "RidgeCCA.AveragedLocalLawAtSize", "RidgeCCA.DyadicSchurCountAtSize", "RidgeCCA.FanJohnstoneAspectScales", "RidgeCCA.FanJohnstoneAveragedFiber", "RidgeCCA.ConditionalStieltjesMeasurable", "RidgeCCA.SchurTraceMeasurable", "RidgeCCA.ConditionalTypicalFibers", "RidgeCCA.ConditionalAveragedLocalLaw", "RidgeCCA.ConditionalSchurFiberTail", "RidgeCCA.ConditionalDyadicSchurCount"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "GaussianPencilIncrements"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "RandomCenterTraceKernel"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "RandomCenterTraceInputs"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "FixedEdgeCutoffForward"
+srcDir = "manuscript_imports"
+roots = ["RidgeCCA.FixedEdgeCutoffKernel", "RidgeCCA.CutoffSmoothedTrace", "RidgeCCA.EmpiricalCutoffTail"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "RandomLevelCutoffProof"
+srcDir = "../ridge_cca_v20"
+roots = ["RidgeCCA.CutoffTraceAtSize"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "MatrixTraceTestForward"
+srcDir = "manuscript_imports"
+roots = ["RidgeCCA.RidgeMatrixTraceTest"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "MatrixWeakLimitAtSize"
+srcDir = "../ridge_cca_v20"
+roots = ["RidgeCCA.MatrixWeakLimitAtSize"]
+moreLeanArgs = ["-DwarningAsError=true"]

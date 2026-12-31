@@ -1,0 +1,75 @@
+{
+ "format": 1,
+ "imports": [
+  "ManuscriptSchur",
+  "Mathlib.MeasureTheory.Integral.BoundedContinuousFunction",
+  "Mathlib.MeasureTheory.VectorMeasure.Integral",
+  "Mathlib.Tactic"
+ ],
+ "all_imports": [
+  "ManuscriptSchur"
+ ],
+ "sources": [
+  {
+   "module": "RidgeCCA.WeakBulkScalarCompact",
+   "path": "RidgeCCA/WeakBulkScalarCompact.lean",
+   "sha256_lf": "9e96190a59ce986f0d096878829e94aeee3931add2c462e88e50e68ea580317f",
+   "ranges": [
+    [
+     9,
+     16
+    ],
+    [
+     33,
+     39
+    ],
+    [
+     136,
+     136
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.WeakBulkScalarSupport",
+   "path": "RidgeCCA/WeakBulkScalarSupport.lean",
+   "sha256_lf": "a640468cf4ac20a0cc3f4aea468bafaeb0c8d49e336804af516b6d58e1a44348",
+   "ranges": [
+    [
+     11,
+     55
+    ],
+    [
+     84,
+     84
+    ]
+   ],
+   "close_sections": 1
+  },
+  {
+   "module": "RidgeCCA.MatrixTraceVariation",
+   "path": "RidgeCCA/MatrixTraceVariation.lean",
+   "sha256_lf": "ff769f579678325d7acf515f5ae6d1cb65002fa31edd41e4c4906219d6015e49",
+   "ranges": [
+    [
+     9,
+     85
+    ]
+   ],
+   "close_sections": 1,
+   "compatibility_edits": [
+    {
+     "before": "variation_le_of_forall_enorm_le",
+     "after": "variation_le_of_forall_eNorm_le",
+     "occurrences": 1
+    },
+    {
+     "before": "toReal_enorm",
+     "after": "toReal_eNorm",
+     "occurrences": 1
+    }
+   ]
+  }
+ ],
+ "output_sha256_lf": "a3bdb0716c9bff5af156b569fa64feb7785a36cba8fd4cd90f1a0966ffa06977"
+}
