@@ -1,6 +1,6 @@
 # Ridge Canonical Correlation Analysis in High Dimensions
 
-Lean proofs for *Ridge Canonical Correlation Analysis in High Dimensions: Optimality and Tuning* by Pratik Patil.
+Lean proofs for *Ridge Canonical Correlation Analysis in High Dimensions: Optimality and Tuning* by Pratik Patil ([arXiv:2612.50207](https://arxiv.org/abs/2612.50207)).
 
 ## Proofs
 
@@ -212,6 +212,20 @@ python3 ../../checks/companion-check-axioms.py Audit.lean ../../companion-audit.
 The packages pin Lean 4.35.0 and 4.36.0 respectively. Keep them together because the second imports source files from the first. Capture the companion audit on the first build of its Audit target. The [companion instructions](formalization/paperlib_gram/README.md) explain how to regenerate the shared modules.
 
 The audits check 2,316 and 45 declarations respectively. The expected axioms are `propext`, `Classical.choice` and `Quot.sound`. The external spectral assumptions appear in the theorem statements.
+
+## Citation
+
+```bibtex
+@misc{patil2026ridgecanonicalcorrelationanalysis,
+  title         = {Ridge Canonical Correlation Analysis in High Dimensions: Optimality and Tuning},
+  author        = {Pratik Patil},
+  year          = {2026},
+  eprint        = {2612.50207},
+  archivePrefix = {arXiv},
+  primaryClass  = {math.ST},
+  url           = {https://arxiv.org/abs/2612.50207}
+}
+```
 
 ## Attribution
 
